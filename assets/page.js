@@ -57,7 +57,7 @@ addEventListener('resize',redraw);redraw();D.fonts&&D.fonts.ready.then(redraw);
 const vo=new IntersectionObserver(es=>{es.forEach(e=>{const o=st.find(q=>q.c==e.target);if(e.isIntersecting&&!o.on&&o.k.length>5&&o.k!='mark')o.t=0;o.on=e.isIntersecting});go()},{rootMargin:'-40px'});st.forEach(o=>vo.observe(o.c));
 window.__still=(t,k)=>{paused=true;cancelAnimationFrame(raf);raf=0;const o=st.find(q=>q.k==k)||st[0];draw(o,t)};
 /* numbers count up once */
-if(!R.matches){const f=D.querySelector('.facts');new IntersectionObserver((e,ob)=>{if(!e[0].isIntersecting)return;ob.disconnect();f.querySelectorAll('dd').forEach(d=>{const v=+d.textContent,s=performance.now();const r=n=>{const u=cl((n-s)/1100);d.textContent=Math.round(v*(1-Math.pow(1-u,3)));if(u<1)requestAnimationFrame(r);else d.textContent=v};requestAnimationFrame(r)})}).observe(f)}
+if(!R.matches){const f=D.querySelector('.facts');new IntersectionObserver((e,ob)=>{if(!e[0].isIntersecting)return;ob.disconnect();f.querySelectorAll('dd').forEach(d=>{const v=+d.textContent,s=performance.now();if(isNaN(v))return;const r=n=>{const u=cl((n-s)/1100);d.textContent=Math.round(v*(1-Math.pow(1-u,3)));if(u<1)requestAnimationFrame(r);else d.textContent=v};requestAnimationFrame(r)})}).observe(f)}
 /* list items arrive one after another */
 D.querySelectorAll('.in,.out').forEach(g=>g.querySelectorAll('li').forEach((l,i)=>l.style.setProperty('--i',i)));
 })();
