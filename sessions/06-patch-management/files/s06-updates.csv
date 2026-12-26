@@ -1,0 +1,7 @@
+update_id,for,hosts,highest_rating,kev_added,class,fix_is_in_use
+UPD-2027-02-A,Windows Server 2019 and 2022,306 servers in rings R0 to R3 and 120 vendor-managed servers,Medium,,P3,after a restart of the host
+UPD-2027-02-B,Windows 11 Enterprise,1790 workstations in rings W0 to W3,Medium,,P3,after a restart of the host
+UPD-2027-02-C,Ubuntu 22.04 and 24.04 (kernel),24 web servers in rings L1 to L3,Medium,,P3,after a restart of the host
+UPD-2027-02-D,Red Hat Enterprise Linux 8 and 9 (shared library),"4 DNS servers, 6 core banking servers, 2 card servers",Medium,,P3,when every program that uses it has started again
+UPD-2027-02-E,Debian 12 (kernel),sftp-01 and sftp-02,Medium,,P4,after a restart of the host
+UPD-2027-02-F,Firmware of the remote access VPN gateways,vpn-01 and vpn-02,High,,P2,after a restart of the device

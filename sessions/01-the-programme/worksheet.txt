@@ -1,0 +1,49 @@
+Exercise 01 deliverable: the five weakest statements of the bank's old policy
+
+Complete Exercise 01 (see the exercise lesson in this session). Then copy the template below into your answer and fill in every line. Choose five of the twelve statements of GMB-POL-VM version 1. Weakest means: two strangers with the same records could not agree whether it was met, or whether it applies. When a statement names a record as its evidence, only that record counts as proof. Use each statement number once. The order of your five does not matter.
+
+Submit the exercise of this session before you open the next session. Later sessions show results of earlier labs.
+
+A good rewrite says who, does what, to which things, by when or how often, and which record shows it. If you would delete a statement, write what stands in its place. There is no single right number of days: choose one and give the reason in a few words.
+
+Use only the fictional bank. Do not include the name, the policy or the data of a real employer. One answer holds at most 20,000 characters, counting spaces and line ends, and no attachment. Text beyond that is lost, and you may see no warning. Keep yours under 18,000.
+
+The worksheet file is for your draft: do not submit it.
+
+STATEMENT A
+- Number of the statement (1-12):
+- What is wrong with it:
+- Measurable rewrite, with the reason for any number:
+- Role that owns it:
+- How it will be measured (record, count or comparison, how often):
+
+STATEMENT B
+- Number of the statement (1-12):
+- What is wrong with it:
+- Measurable rewrite, with the reason for any number:
+- Role that owns it:
+- How it will be measured (record, count or comparison, how often):
+
+STATEMENT C
+- Number of the statement (1-12):
+- What is wrong with it:
+- Measurable rewrite, with the reason for any number:
+- Role that owns it:
+- How it will be measured (record, count or comparison, how often):
+
+STATEMENT D
+- Number of the statement (1-12):
+- What is wrong with it:
+- Measurable rewrite, with the reason for any number:
+- Role that owns it:
+- How it will be measured (record, count or comparison, how often):
+
+STATEMENT E
+- Number of the statement (1-12):
+- What is wrong with it:
+- Measurable rewrite, with the reason for any number:
+- Role that owns it:
+- How it will be measured (record, count or comparison, how often):
+
+NOTES (optional, no marks of their own)
+- A gap that I found in a statement I kept:

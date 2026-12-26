@@ -1,0 +1,5 @@
+Data captured on 2026-12-25.
+NVD: This product uses the NVD API but is not endorsed or certified by the NVD. The titles, families and product names are the words of this course, not of the NVD.
+CVSS: CVSS is owned by FIRST and used by permission. Each score is given with its vector. https://www.first.org/cvss/
+EPSS: Exploit Prediction Scoring System, by the EPSS Special Interest Group at FIRST; model v2026.06.15, scores of 2026-12-24. https://www.first.org/epss/
+KEV: Known Exploited Vulnerabilities catalogue of CISA, version 2026.12.23. CISA does not endorse this course.

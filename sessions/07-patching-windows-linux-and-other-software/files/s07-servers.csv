@@ -1,0 +1,470 @@
+host,operating_system,site,ring,criticality,exposure,service_owner,patching_team,patched_with,january_update
+GMB-DC01,Windows Server 2022,DXB,R3,Critical,internal,IT Infrastructure,Directory services,Meridian Patch,UPD-2027-01-A
+GMB-DC02,Windows Server 2022,DXB,R3,Critical,internal,IT Infrastructure,Directory services,Meridian Patch,UPD-2027-01-A
+GMB-DC03,Windows Server 2022,DXB,R3,Critical,internal,IT Infrastructure,Directory services,Meridian Patch,UPD-2027-01-A
+GMB-DC04,Windows Server 2022,DXB,R3,Critical,internal,IT Infrastructure,Directory services,Meridian Patch,UPD-2027-01-A
+GMB-DC05,Windows Server 2022,AUH,R2,Critical,internal,IT Infrastructure,Directory services,Meridian Patch,UPD-2027-01-A
+GMB-DC06,Windows Server 2022,AUH,R2,Critical,internal,IT Infrastructure,Directory services,Meridian Patch,UPD-2027-01-A
+GMB-FS01,Windows Server 2022,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS02,Windows Server 2022,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS03,Windows Server 2022,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS04,Windows Server 2022,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS05,Windows Server 2022,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS06,Windows Server 2022,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS07,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS08,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS09,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS10,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS11,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS12,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS13,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS14,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS15,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS16,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS17,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS18,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS19,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS20,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS21,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS22,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS23,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS24,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS25,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS26,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS27,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS28,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS29,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS30,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS31,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS32,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS33,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS34,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS35,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS36,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS37,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS38,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS39,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS40,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS41,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS42,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS43,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS44,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS45,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-FS46,Windows Server 2019,AUH,R2,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-PAY01,Windows Server 2022,DXB,R3,Critical,internal,Payments IT,Server,Meridian Patch,UPD-2027-01-A
+GMB-PAY02,Windows Server 2022,DXB,R3,Critical,internal,Payments IT,Server,Meridian Patch,UPD-2027-01-A
+GMB-PAY03,Windows Server 2022,DXB,R3,Critical,internal,Payments IT,Server,Meridian Patch,UPD-2027-01-A
+GMB-PAY04,Windows Server 2022,DXB,R3,Critical,internal,Payments IT,Server,Meridian Patch,UPD-2027-01-A
+GMB-BKP01,Windows Server 2019,DXB,R3,Critical,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-BKP02,Windows Server 2019,DXB,R3,Critical,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-BKP03,Windows Server 2019,DXB,R3,Critical,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-JMP01,Windows Server 2022,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-JMP02,Windows Server 2022,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-JMP03,Windows Server 2022,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-JMP04,Windows Server 2022,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-APP01,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-APP02,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-APP03,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-APP04,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-APP05,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-APP06,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-APP07,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-APP08,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-APP09,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-APP10,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-APP11,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-APP12,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SQL01,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SQL02,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SQL03,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SQL04,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SQL05,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SQL06,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SQL07,Windows Server 2019,DXB,R3,High,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-PRN01,Windows Server 2019,DXB,R1,Low,internal,IT Service Desk,Server,Meridian Patch,UPD-2027-01-A
+GMB-PRN02,Windows Server 2019,DXB,R1,Low,internal,IT Service Desk,Server,Meridian Patch,UPD-2027-01-A
+GMB-RDS01,Windows Server 2019,DXB,R1,High,internet,IT Service Desk,Server,Meridian Patch,UPD-2027-01-A
+GMB-RDS02,Windows Server 2019,DXB,R3,High,internal,IT Service Desk,Server,Meridian Patch,UPD-2027-01-A
+GMB-RDS03,Windows Server 2019,DXB,R3,High,internal,IT Service Desk,Server,Meridian Patch,UPD-2027-01-A
+GMB-RDS04,Windows Server 2019,DXB,R3,High,internal,IT Service Desk,Server,Meridian Patch,UPD-2027-01-A
+GMB-PATCH01,Windows Server 2022,DXB,R1,Critical,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-CA01,Windows Server 2022,DXB,R3,Critical,internal,IT Infrastructure,Directory services,Meridian Patch,UPD-2027-01-A
+GMB-IDM01,Windows Server 2022,DXB,R3,Critical,internal,IT Infrastructure,Identity,Meridian Patch,UPD-2027-01-A
+GMB-SCAN01,Windows Server 2022,DXB,R1,High,internal,Security Engineering,Server,Meridian Patch,UPD-2027-01-A
+GMB-MAIL01,Windows Server 2019,DXB,R1,Medium,internal,IT Collaboration,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV001,Windows Server 2019,DXB,R0,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV002,Windows Server 2019,DXB,R0,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV003,Windows Server 2019,DXB,R0,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV004,Windows Server 2019,DXB,R0,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV005,Windows Server 2019,DXB,R0,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV006,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV007,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV008,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV009,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV010,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV011,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV012,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV013,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV014,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV015,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV016,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV017,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV018,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV019,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV020,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV021,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV022,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV023,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV024,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV025,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV026,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV027,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV028,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV029,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV030,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV031,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV032,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV033,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV034,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV035,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV036,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV037,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV038,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV039,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV040,Windows Server 2019,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV041,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV042,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV043,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV044,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV045,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV046,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV047,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV048,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV049,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV050,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV051,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV052,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV053,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV054,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV055,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV056,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV057,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV058,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV059,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV060,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV061,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV062,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV063,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV064,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV065,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV066,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV067,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV068,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV069,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV070,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV071,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV072,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV073,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV074,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV075,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV076,Windows Server 2019,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV077,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV078,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV079,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV080,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV081,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV082,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV083,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV084,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV085,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV086,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV087,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV088,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV089,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV090,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV091,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV092,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV093,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV094,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV095,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV096,Windows Server 2019,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV097,Windows Server 2022,DXB,R0,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV098,Windows Server 2022,DXB,R0,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV099,Windows Server 2022,DXB,R0,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV100,Windows Server 2022,DXB,R0,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV101,Windows Server 2022,DXB,R0,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV102,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV103,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV104,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV105,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV106,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV107,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV108,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV109,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV110,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV111,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV112,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV113,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV114,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV115,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV116,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV117,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV118,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV119,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV120,Windows Server 2022,DXB,R1,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV121,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV122,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV123,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV124,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV125,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV126,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV127,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV128,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV129,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV130,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV131,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV132,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV133,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV134,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV135,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV136,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV137,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV138,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV139,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV140,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV141,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV142,Windows Server 2022,DXB,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV143,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV144,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV145,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV146,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV147,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV148,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV149,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV150,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV151,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV152,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV153,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV154,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV155,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV156,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV157,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV158,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV159,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV160,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV161,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV162,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV163,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV164,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV165,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV166,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV167,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV168,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV169,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV170,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV171,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV172,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV173,Windows Server 2022,DXB,R3,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV174,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV175,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV176,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV177,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV178,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV179,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV180,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV181,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV182,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV183,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV184,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV185,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV186,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV187,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV188,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV189,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV190,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV191,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV192,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV193,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV194,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV195,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV196,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV197,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV198,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV199,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV200,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV201,Windows Server 2019,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV202,Windows Server 2022,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV203,Windows Server 2022,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV204,Windows Server 2022,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV205,Windows Server 2022,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV206,Windows Server 2022,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV207,Windows Server 2022,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV208,Windows Server 2022,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV209,Windows Server 2022,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV210,Windows Server 2022,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV211,Windows Server 2022,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV212,Windows Server 2022,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-SRV213,Windows Server 2022,AUH,R2,Medium,internal,IT Infrastructure,Server,Meridian Patch,UPD-2027-01-A
+GMB-VND001,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND002,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND003,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND004,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND005,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND006,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND007,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND008,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND009,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND010,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND011,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND012,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND013,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND014,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND015,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND016,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND017,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND018,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND019,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND020,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND021,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND022,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND023,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND024,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND025,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND026,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND027,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND028,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND029,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND030,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND031,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND032,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND033,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND034,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND035,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND036,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND037,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND038,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND039,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND040,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND041,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND042,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND043,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND044,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND045,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND046,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND047,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND048,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND049,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND050,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND051,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND052,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND053,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND054,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND055,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND056,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND057,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND058,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND059,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND060,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND061,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND062,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND063,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND064,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND065,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND066,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND067,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND068,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND069,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND070,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND071,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND072,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND073,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND074,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND075,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND076,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND077,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND078,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND079,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND080,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND081,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND082,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND083,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND084,Windows Server 2019,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND085,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND086,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND087,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND088,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND089,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND090,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND091,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND092,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND093,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND094,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND095,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND096,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND097,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND098,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND099,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND100,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND101,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND102,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND103,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND104,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND105,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND106,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND107,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND108,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND109,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND110,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND111,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND112,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND113,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND114,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND115,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND116,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND117,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND118,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND119,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+GMB-VND120,Windows Server 2022,DXB,none,Medium,internal,IT Infrastructure,Vendor,the vendor,UPD-2027-01-A
+web-01,Ubuntu 22.04 LTS,DXB,L1,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-02,Ubuntu 22.04 LTS,DXB,L1,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-03,Ubuntu 22.04 LTS,DXB,L2,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-04,Ubuntu 22.04 LTS,DXB,L2,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-05,Ubuntu 22.04 LTS,DXB,L2,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-06,Ubuntu 22.04 LTS,DXB,L2,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-07,Ubuntu 22.04 LTS,DXB,L2,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-08,Ubuntu 22.04 LTS,DXB,L2,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-09,Ubuntu 22.04 LTS,DXB,L3,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-10,Ubuntu 22.04 LTS,DXB,L3,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-11,Ubuntu 22.04 LTS,DXB,L3,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-12,Ubuntu 22.04 LTS,DXB,L3,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-13,Ubuntu 22.04 LTS,DXB,L3,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-14,Ubuntu 22.04 LTS,DXB,L3,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-15,Ubuntu 22.04 LTS,DXB,L3,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-16,Ubuntu 22.04 LTS,DXB,L3,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-17,Ubuntu 24.04 LTS,DXB,L1,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-18,Ubuntu 24.04 LTS,DXB,L1,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-19,Ubuntu 24.04 LTS,DXB,L2,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-20,Ubuntu 24.04 LTS,DXB,L2,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-21,Ubuntu 24.04 LTS,DXB,L3,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-22,Ubuntu 24.04 LTS,DXB,L3,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-23,Ubuntu 24.04 LTS,DXB,L3,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+web-24,Ubuntu 24.04 LTS,DXB,L3,Critical,internet,Digital Channels,Linux,Linux ring job,UPD-2027-01-C
+sftp-01,Debian 12,DXB,none,High,internet,Payments IT,Linux,Linux ring job,UPD-2027-01-E
+sftp-02,Debian 12,DXB,none,High,internet,Payments IT,Linux,Linux ring job,UPD-2027-01-E
+cbs-01,Red Hat Enterprise Linux 8,DXB,none,Critical,internal,Core Banking IT,Linux,"by hand, Linux team",UPD-2027-01-D
+cbs-02,Red Hat Enterprise Linux 8,DXB,none,Critical,internal,Core Banking IT,Linux,"by hand, Linux team",UPD-2027-01-D
+cbs-03,Red Hat Enterprise Linux 8,DXB,none,Critical,internal,Core Banking IT,Linux,"by hand, Linux team",UPD-2027-01-D
+cbs-04,Red Hat Enterprise Linux 8,DXB,none,Critical,internal,Core Banking IT,Linux,"by hand, Linux team",UPD-2027-01-D
+cbs-05,Red Hat Enterprise Linux 8,DXB,none,Critical,internal,Core Banking IT,Linux,"by hand, Linux team",UPD-2027-01-D
+cbs-06,Red Hat Enterprise Linux 8,DXB,none,Critical,internal,Core Banking IT,Linux,"by hand, Linux team",UPD-2027-01-D
+card-01,Red Hat Enterprise Linux 9,DXB,none,Critical,internal,Card Services IT,Linux,"by hand, Linux team",UPD-2027-01-D
+card-02,Red Hat Enterprise Linux 9,DXB,none,Critical,internal,Card Services IT,Linux,"by hand, Linux team",UPD-2027-01-D
+dns-01,Red Hat Enterprise Linux 9,DXB,none,Critical,internal,Network Team,Linux,"by hand, Linux team",UPD-2027-01-D
+dns-02,Red Hat Enterprise Linux 9,DXB,none,Critical,internal,Network Team,Linux,"by hand, Linux team",UPD-2027-01-D
+dns-03,Red Hat Enterprise Linux 9,DXB,none,Critical,internal,Network Team,Linux,"by hand, Linux team",UPD-2027-01-D
+dns-04,Red Hat Enterprise Linux 9,DXB,none,Critical,internal,Network Team,Linux,"by hand, Linux team",UPD-2027-01-D
+GMB-LEG01,"Windows Server 2016 (likely, no login)",DXB,none,not rated,internal,none recorded,none,nothing,not known
+GMB-LEG02,"Windows Server 2016 (likely, no login)",DXB,none,not rated,internal,none recorded,none,nothing,not known
+GMB-LEG03,"Windows Server 2016 (likely, no login)",DXB,none,not rated,internal,none recorded,none,nothing,not known
+lnx-old-01,"Ubuntu 20.04 LTS (likely, no login)",DXB,none,not rated,internal,none recorded,none,nothing,not known
+lnx-old-02,"Ubuntu 20.04 LTS (likely, no login)",DXB,none,not rated,internal,none recorded,none,nothing,not known

@@ -1,0 +1,477 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 06 — A patch calendar and a change request | VG 101</title><meta name="description" content="Session 06: Patch management"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/06-patch-management/lab.md">View on GitHub</a></div></div><main><p class="ses">Session 06: Patch management</p><h1>Lab 06 — A patch calendar and a change request</h1><p class="note">Submit your work on <a href="https://eslabs.academy/courses/vg-101">ESLabs Academy</a>. Your instructor marks it there.</p><section class="files"><h2>Files</h2><ul><li><a href="../sessions/06-patch-management/files/s06-updates.csv" download>Lab 06, first part: the updates of February (CSV)</a></li><li><a href="../sessions/06-patch-management/files/s06-roles.csv" download>Lab 06, first part: what the servers of each ring do (CSV)</a></li><li><a href="../sessions/06-patch-management/files/s06-thursday.csv" download>Lab 06, for Task 5: the first Thursday night (CSV)</a></li><li><a href="../sessions/06-patch-management/files/s06-ring1.csv" download>Lab 06, for Task 6: ring R1 on Wednesday morning (CSV)</a></li><li><a href="../sessions/06-patch-management/files/s06-incidents.csv" download>Lab 06, for Task 6: the incident list (CSV)</a></li><li><a href="../sessions/06-patch-management/worksheet.txt" download>Answer template (TXT)</a></li></ul></section><h2 id="objectives">Objectives</h2>
+<p>By the end of this lab you will be able to:</p>
+<ul><li><strong>VG101-S06-O2</strong> Test patches in proportion to risk
+</li>
+<li><strong>VG101-S06-O3</strong> Plan rings, maintenance windows and change approval
+</li>
+<li><strong>VG101-S06-O4</strong> Prepare rollback and communicate downtime
+</li>
+<li><strong>VG101-S06-O5</strong> Verify installation, restart and closure by rescan
+</li>
+</ul>
+<p>Time: about 4 to 4.5 hours, in two or more sittings. No scanner is needed.</p>
+<p>Tasks 1 to 4 are the plan. Tasks 5 and 6 are the results. There are three good places to stop: after Task 2, after Task 4 and after Task 5.</p>
+<h2 id="scenario">Scenario</h2>
+<p>It is Wednesday 10 February 2027, 08:00, at Gulf Meridian Bank, a fictional bank in the UAE. Yesterday was Patch Tuesday. The updates of the month came out at 22:00, and the patching teams are waiting for a plan. You coordinate the cycle.</p>
+<p>Dina Khoury, the change manager, writes to you:</p>
+<blockquote><p>I need three things today. The calendar until the last check of this cycle, with every date compared with the freezes. The test depth for the main groups of servers. And a complete change request for the new firmware of the VPN gateways. I will read it at 16:00.</p>
+</blockquote>
+<p>One week later, Faisal Darwish, who leads the Server team, will ask you for a decision about ring R1. That is Task 6.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p><strong>Files.</strong> All five are attached to this lab. Open the last three only when their task says so. They belong to later days, and a plan made with tomorrow's news is no plan.</p>
+<div class="t"><table><tr><th>File
+</th><th>Open it in
+</th><th>What it holds
+</th></tr>
+<tr><td><code>s06-updates.csv</code>
+</td><td>Task 1
+</td><td>The six updates of this cycle
+</td></tr>
+<tr><td><code>s06-roles.csv</code>
+</td><td>Task 1
+</td><td>What the Windows servers of each ring do
+</td></tr>
+<tr><td><code>s06-thursday.csv</code>
+</td><td>Task 5
+</td><td>Seven Linux servers after the first Thursday night
+</td></tr>
+<tr><td><code>s06-ring1.csv</code>
+</td><td>Task 6
+</td><td>The 60 servers of ring R1 after their night
+</td></tr>
+<tr><td><code>s06-incidents.csv</code>
+</td><td>Task 6
+</td><td>The incident list of the service desk
+</td></tr>
+</table></div>
+<p>The hosts, the updates and all results are invented. The updates have course ids such as UPD-2027-02-A. To keep the files short, they name the update that is on a host, and not a build number or a package release.</p>
+<p><strong>Times.</strong> The files use UTC. The bank's people use Gulf Standard Time (GST), which is UTC + 4 hours. This page gives GST, and calls each window by its GST time. In the notes of the incident list, every time is marked with UTC.</p>
+<p><strong>Nights.</strong> A night window is named by the evening on which it starts. "Tuesday night, 16 February" is really Wednesday 17 February, 01:05 to 04:05.</p>
+<p><strong>Days.</strong> Day 0 of all six updates is Tuesday 9 February. Days are calendar days. Working days are Monday to Friday. Public holidays and Ramadan hours are not modelled.</p>
+<h3 id="the-columns">The columns</h3>
+<div class="t"><table><tr><th>File
+</th><th>Columns
+</th></tr>
+<tr><td><code>s06-updates.csv</code>
+</td><td><code>update_id</code>; <code>for</code> (the system); <code>hosts</code>; <code>highest_rating</code> (of the flaws that it closes); <code>kev_added</code> (empty: not on the KEV list); <code>class</code> (the highest class on any host, by the bank's priority rule; the whole update travels with it); <code>fix_is_in_use</code> (from which moment the fixed version really runs)
+</td></tr>
+<tr><td><code>s06-roles.csv</code>
+</td><td><code>role</code>; <code>what_stops_without_it</code>; <code>ring_r0</code>, <code>ring_r1</code>, <code>ring_r2</code> and <code>ring_r3</code> (number of servers with this role in the ring)
+</td></tr>
+<tr><td><code>s06-thursday.csv</code>
+</td><td><code>host</code>; <code>update_id</code>; <code>job_status</code> (what the installation job reported); <code>installed_at_utc</code>; <code>update_present</code> (the newest update found on the host); <code>last_start_utc</code> (last start of the host); <code>programs_on_old_files</code> (running programs that still use files from before the update). <code>named</code> in this column is the name of the DNS program
+</td></tr>
+<tr><td><code>s06-ring1.csv</code>
+</td><td><code>host</code>; <code>role</code>; <code>console_status</code> (what the patching tool reports, from the exit code of the installer); <code>installed_at_utc</code>; <code>update_present</code>; <code>last_start_utc</code>; <code>checks_passed</code> and <code>check_note</code> (four short checks of the server's work, made on Wednesday morning)
+</td></tr>
+<tr><td><code>s06-incidents.csv</code>
+</td><td><code>incident_id</code>; <code>opened_utc</code>; <code>host</code>; <code>impact</code>; <code>status</code>; <code>notes</code>
+</td></tr>
+</table></div>
+<p><code>update_present</code>, <code>last_start_utc</code> and <code>programs_on_old_files</code> were read from the host itself: for the Linux servers on Friday 12 February at 08:30 GST, and for ring R1 on Wednesday 17 February at 09:00 GST. In <code>s06-thursday.csv</code>, <code>installed_at_utc</code> was read from the host too, from its own list of installed packages. In <code>s06-ring1.csv</code> it comes from the patching tool.</p>
+<h3 id="the-banks-rules-for-a-cycle">The bank's rules for a cycle</h3>
+<p><strong>Class, days and run.</strong></p>
+<div class="t"><table><tr><th>Class
+</th><th>Fix verified within
+</th><th>Run
+</th></tr>
+<tr><td>P2
+</td><td>14 days
+</td><td>Fast
+</td></tr>
+<tr><td>P3
+</td><td>30 days
+</td><td>Standard
+</td></tr>
+<tr><td>P4
+</td><td>90 days
+</td><td>Standard
+</td></tr>
+</table></div>
+<p><strong>Who is in which ring.</strong></p>
+<div class="t"><table><tr><th>Ring
+</th><th>Hosts
+</th><th>Update
+</th></tr>
+<tr><td>R0, R1, R2, R3
+</td><td>10, 60, 140 and 96 Windows servers that the bank manages
+</td><td>UPD-2027-02-A
+</td></tr>
+<tr><td>W0, W1, W2, W3
+</td><td>40, 185, 625 and 1,000 workstations. The 60 of them with the edition Pro get no more updates and are not part of this lab
+</td><td>UPD-2027-02-B
+</td></tr>
+<tr><td>L1, L2, L3
+</td><td>4, 8 and 12 internet banking web servers. L3 is web-09 to web-16 and web-21 to web-24
+</td><td>UPD-2027-02-C
+</td></tr>
+</table></div>
+<p>R3 holds the domain controllers of the data centre, the database servers and the other core servers. The four payments servers belong to R3 too, but they have their own window.</p>
+<p><strong>Dates of the standard run.</strong></p>
+<div class="t"><table><tr><th>Ring or group
+</th><th>When
+</th></tr>
+<tr><td>R0
+</td><td>The next working day after day 0, in office hours
+</td></tr>
+<tr><td>R1
+</td><td>The first Tuesday night after R0's first night
+</td></tr>
+<tr><td>R2
+</td><td>One week after R1
+</td></tr>
+<tr><td>R3 without the payments servers
+</td><td>One week after R2
+</td></tr>
+<tr><td>Payments servers
+</td><td>The first Saturday night after the night of R3
+</td></tr>
+<tr><td>W0, W1, W2, W3
+</td><td>Deadlines: day 1, day 3, day 7 and day 10. The restart is forced on that day after 17:00
+</td></tr>
+<tr><td>L1, L2, L3
+</td><td>L1: the first Thursday night after day 0. L2 and L3: one and two weeks after L1
+</td></tr>
+<tr><td>sftp and DNS servers
+</td><td>sftp-01, dns-01 and dns-02 with L1; sftp-02, dns-03 and dns-04 with L2
+</td></tr>
+<tr><td>Core banking and card servers
+</td><td>The same night as the payments servers, one node at a time
+</td></tr>
+<tr><td>Vendor-managed servers
+</td><td>The vendor's next window. It installs every update that is at least three days old on that day
+</td></tr>
+</table></div>
+<p><strong>Dates of the fast run.</strong> A fast run uses the fast nights: every Tuesday night and every Friday night. The night of day 0 does not count, because no server gets an update on day 0. A pair is never changed in one night: the first device in the first fast night after day 0, the second in the next fast night.</p>
+<p><strong>Windows.</strong></p>
+<div class="t"><table><tr><th>Window
+</th><th>GST
+</th><th>Limit
+</th></tr>
+<tr><td>Tuesday night, Windows servers, and every fast run
+</td><td>Wednesday 01:05 to 04:05
+</td><td>At most 240 servers
+</td></tr>
+<tr><td>Friday night, fast run only
+</td><td>Saturday 01:05 to 04:05
+</td><td>As above
+</td></tr>
+<tr><td>Thursday night, web, sftp and DNS servers
+</td><td>Friday 02:00 to 04:00
+</td><td>At most half of a group at once
+</td></tr>
+<tr><td>Saturday night, payments, core banking, cards. One window for each cycle; if ring R3 moves, this window moves with it
+</td><td>Sunday 00:00 to 04:00
+</td><td>The service owner is on call
+</td></tr>
+<tr><td>Vendor-managed servers
+</td><td>Saturday 18:00 to 24:00, on 21 November 2026, 13 February 2027 and 8 May 2027
+</td><td>Set by the vendor
+</td></tr>
+</table></div>
+<p><strong>Verification.</strong> Every ring or group is verified on the first working day that begins after its window ends. If the window ends before 08:00 on a working day, this is the same day. For a workstation ring, the deadline is the end of its window. The finding must be verified as closed within the days of its class.</p>
+<p><strong>The gate.</strong> The next ring starts only when the one before passes. To pass, at least 95 per cent of its hosts have the update installed <strong>and</strong> in use, <strong>and</strong> no major incident caused by the update is open. A host that fails is repaired in the next window. An incident is <strong>major</strong> when it stops a service for customers or for a whole department.</p>
+<ul><li>The gate is written for the whole ring, and the count never leaves a host out.
+</li>
+<li>If a ring misses the gate, the next ring does not start. Part of the next ring may still go only by a written decision of the change manager with the service owner, for hosts that do not have the role that caused the fault, after the incidents are closed. The missed gate stays on record with its figure.
+</li>
+<li>An incident closes when the service works again and its users have confirmed it. The search for the cause may go on after that.
+</li>
+<li>The sftp and DNS servers have halves and not rings. The second half starts when the first half has been checked and no major incident caused by the update is open. A host of the first half that needs a repair may get it in the window of the second half, one host after the other.
+</li>
+</ul>
+<p><strong>The way back.</strong> The way back is part of the approved change: the change manager and the service owner may start it at any hour while a major incident is open.</p>
+<p><strong>Freezes.</strong> In a freeze, no change is made to the hosts in its scope. Freeze days are GST days, from 00:00 to 24:00.</p>
+<div class="t"><table><tr><th>Freeze
+</th><th>Days
+</th><th>Scope
+</th></tr>
+<tr><td>FZ-01
+</td><td>The last two working days of every month
+</td><td>Payments servers, the workstations of payment operations (ring W3), internet banking web servers, core banking servers, card servers
+</td></tr>
+<tr><td>FZ-02
+</td><td>18 to 22 January 2027
+</td><td>The 60 finance workstations, GMB-APP01 and GMB-APP02
+</td></tr>
+<tr><td>FZ-03
+</td><td>20 and 21 February 2027
+</td><td>Payments, database and core banking servers
+</td></tr>
+</table></div>
+<p>If a freeze blocks a ring:</p>
+<ol><li>Only the hosts in the scope wait. The rest of the ring goes ahead.
+</li>
+<li>The waiting hosts go in the first window of the same kind after the freeze.
+</li>
+<li>If that would miss the limit of the class, they go in the first fast night after the freeze.
+</li>
+</ol>
+<p><strong>Changes and approval.</strong></p>
+<div class="t"><table><tr><th>Type
+</th><th>Used for
+</th><th>Approved by
+</th><th>Latest approval
+</th></tr>
+<tr><td>Standard
+</td><td>A standard run in its own windows
+</td><td>Approved once a year by the change manager
+</td><td>Nothing more to approve. Service owners get the dates by the next working day after day 0
+</td></tr>
+<tr><td>Fast
+</td><td>A fast run. One change record covers all its nights
+</td><td>Change manager and service owner
+</td><td>By the end of the working day before the first fast night. If this is a Tuesday night, that means Monday
+</td></tr>
+<tr><td>Normal
+</td><td>Anything else
+</td><td>Change manager and service owner
+</td><td>3 working days before
+</td></tr>
+</table></div>
+<p><strong>Hours.</strong> One ring in its window costs its team 6 hours. Two groups in the same night count as two, with one exception: the sftp and DNS servers of one night count together as one ring, and so do the core banking and card servers. The Linux team has 40 hours a week for all this work and does L1 to L3, the sftp and DNS servers, and the core banking and card servers. A night belongs to the week of its evening, and a week starts on Monday.</p>
+<h3 id="the-banks-rule-for-test-depth">The bank's rule for test depth</h3>
+<p>Read from the top, and stop at the first line that fits.</p>
+<div class="t"><table><tr><th>Level
+</th><th>Use it when…
+</th><th>What is tested before the group's first window
+</th></tr>
+<tr><td>Deep
+</td><td>the hosts are rated Critical, <strong>or</strong> the way back takes longer than the tolerable interruption
+</td><td>Everything in Normal. The way back is also practised once, with a clock
+</td></tr>
+<tr><td>Normal
+</td><td>the hosts are rated High, <strong>or</strong> they can be reached from the internet
+</td><td>Everything in Light. The service owner also tries the three most important functions
+</td></tr>
+<tr><td>Light
+</td><td>anything else
+</td><td>Install, restart, sign in, and see that the main service runs
+</td></tr>
+</table></div>
+<p>The rule is short on purpose. It looks at the group and not at the content of the update.</p>
+<h3 id="the-five-calendar-lines-that-are-already-done">The five calendar lines that are already done</h3>
+<div class="t"><table><tr><th>Line
+</th><th>Night or deadline
+</th><th>Real time (GST)
+</th><th>Verified on
+</th><th>Due
+</th></tr>
+<tr><td>R0
+</td><td>Wednesday 10 February
+</td><td>Office hours
+</td><td>Thursday 11 February
+</td><td>11 March
+</td></tr>
+<tr><td>W0
+</td><td>Wednesday 10 February
+</td><td>After 17:00
+</td><td>Thursday 11 February
+</td><td>11 March
+</td></tr>
+<tr><td>L1, sftp-01, dns-01, dns-02
+</td><td>Thursday night, 11 February
+</td><td>Friday 12 February, 02:00 to 04:00
+</td><td>Friday 12 February
+</td><td>11 March; sftp-01: 10 May
+</td></tr>
+<tr><td>W1
+</td><td>Friday 12 February
+</td><td>After 17:00
+</td><td>Monday 15 February
+</td><td>11 March
+</td></tr>
+<tr><td>R1
+</td><td>Tuesday night, 16 February
+</td><td>Wednesday 17 February, 01:05 to 04:05
+</td><td>Wednesday 17 February
+</td><td>11 March
+</td></tr>
+</table></div>
+<h2 id="tasks">Tasks</h2>
+<h3 id="task-1-open-the-first-two-files">Task 1. Open the first two files</h3>
+<ol><li>Open <code>s06-updates.csv</code> and <code>s06-roles.csv</code> in Excel or LibreOffice Calc. If a window asks about the separator, choose the comma.
+</li>
+<li>Save them at once as one workbook, for example <code>lab06.xlsx</code>, with one sheet for each file. <strong>Do not save over the CSV files.</strong> Your spreadsheet may show dates in your local form, and a saved CSV would keep the changed form.
+</li>
+<li>On the sheet with the roles, type into an empty cell to the right: <code>=SUM(C2:F16)</code>
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> The result is <strong>306</strong>: all Windows servers in the rings R0 to R3. If not, close the file and open it again with the comma as separator.</p>
+<h3 id="task-2-how-deep-must-the-test-be">Task 2. How deep must the test be?</h3>
+<p><strong>2a.</strong> Give each of these eight groups a level with the bank's rule for test depth. For each one, name the fact that decided.</p>
+<div class="t"><table><tr><th>Group
+</th><th>Rated
+</th><th>Reached from
+</th><th>Tolerable interruption of the service
+</th><th>Way back
+</th><th>Way back, measured
+</th></tr>
+<tr><td>Print servers
+</td><td>Low
+</td><td>inside
+</td><td>120 minutes
+</td><td>Uninstall the update
+</td><td>40 minutes
+</td></tr>
+<tr><td>Servers for report jobs
+</td><td>Medium
+</td><td>inside
+</td><td>120 minutes
+</td><td>Uninstall the update
+</td><td>40 minutes
+</td></tr>
+<tr><td>File servers of the head office
+</td><td>High
+</td><td>inside
+</td><td>120 minutes
+</td><td>Uninstall the update
+</td><td>40 minutes
+</td></tr>
+<tr><td>GMB-RDS01, remote desktop
+</td><td>High
+</td><td>internet
+</td><td>120 minutes
+</td><td>Return to the snapshot
+</td><td>20 minutes
+</td></tr>
+<tr><td>Database servers
+</td><td>High
+</td><td>inside
+</td><td>60 minutes
+</td><td>Uninstall the update
+</td><td>75 minutes
+</td></tr>
+<tr><td>Payments servers
+</td><td>Critical
+</td><td>inside
+</td><td>60 minutes
+</td><td>Return to the snapshot
+</td><td>20 minutes
+</td></tr>
+<tr><td>Internet banking web servers
+</td><td>Critical
+</td><td>internet
+</td><td>None
+</td><td>Return to the snapshot
+</td><td>20 minutes
+</td></tr>
+<tr><td>VPN gateways
+</td><td>High
+</td><td>internet
+</td><td>15 minutes
+</td><td>Previous firmware and saved settings
+</td><td>45 minutes
+</td></tr>
+</table></div>
+<p><strong>2b.</strong> Ring R0 is the only ring without real users. Compare it with ring R1 in <code>s06-roles.csv</code>. Which roles arrive in R1 although no server in R0 has them?</p>
+<p><strong>2c.</strong> Choose <strong>two</strong> of these roles for an extra check. For each one, say what somebody should check, who should do it, when, and why you chose this role before the others.</p>
+<h3 id="task-3-the-calendar">Task 3. The calendar</h3>
+<p>Complete the calendar for the 13 lines of the template. For each line, write:</p>
+<ul><li>the night or the deadline, with its date, and the real time in GST;
+</li>
+<li>the day on which it is verified;
+</li>
+<li>the due date;
+</li>
+<li>the type of change;
+</li>
+<li>the result of your comparison with the freezes: "none", or the freeze, and then what you did and by which line of the rules.
+</li>
+</ul>
+<p>Compare the <strong>real</strong> date with the freeze days, and not only the evening that gives the night its name.</p>
+<p>Then answer two short questions:</p>
+<ol><li>How many hours does the Linux team need in each of the four weeks that start on 8, 15 and 22 February and 1 March? Is one of these weeks too full?
+</li>
+<li>The standard run also has windows for appliances: Friday 19 February for the first of a pair and Friday 26 February for the second. Would they be good enough for the VPN gateways? Give the reason with dates.
+</li>
+</ol>
+<h3 id="task-4-the-change-request">Task 4. The change request</h3>
+<p>Write the change request for the firmware of the two VPN gateways, UPD-2027-02-F. Staff who work from home, and the people of several vendors, use the gateways to reach the bank. The Network Team is the service owner. The Network security team does the work.</p>
+<p>These are the steps for one gateway. The minutes come from an upgrade in October, when somebody used a clock.</p>
+<div class="t"><table><tr><th>Step
+</th><th>Minutes
+</th><th>What users notice
+</th></tr>
+<tr><td>1. Save the settings and copy them to another place
+</td><td>5
+</td><td>Nothing
+</td></tr>
+<tr><td>2. Move the users to the other gateway
+</td><td>3
+</td><td>The connection drops. They sign in again
+</td></tr>
+<tr><td>3. Install the firmware. The device restarts
+</td><td>35
+</td><td>Nothing: the other gateway works
+</td></tr>
+<tr><td>4. Check the gateway with test accounts
+</td><td>15
+</td><td>Nothing
+</td></tr>
+<tr><td>5. Move half of the users back
+</td><td>3
+</td><td>The connection drops. They sign in again
+</td></tr>
+</table></div>
+<p>The way back is to load the previous firmware and the saved settings, and to check the gateway again. It needs 45 minutes: the Network security team practised it once in October, with a clock. There is no test gateway, so the first gateway is also the test. At the bank, a way back must start at the latest 45 minutes before the window closes.</p>
+<p>The gateways offer sign-in with a second factor for staff, and sign-in with a password for vendor accounts. Each gateway can carry all users alone for a night, but not for a full working day.</p>
+<p>Your request needs these parts:</p>
+<ol><li><strong>What, where, when, why now:</strong> both nights with real times; type of change; who approves it, and until which day.
+</li>
+<li><strong>The clock</strong> for one night: when the work ends if every step takes its planned time; how long users are interrupted, compared with the tolerable time from Task 2; the latest time at which the way back can start.
+</li>
+<li><strong>The test:</strong> what you check in step 4, and what must be true after the first night before the second gateway may start.
+</li>
+<li><strong>The way back:</strong> which observation starts it, who decides, the steps, and how you know that it worked.
+</li>
+<li><strong>The notice to the users,</strong> at most 120 words. Write it for people who do not know what firmware is.
+</li>
+</ol>
+<p>The people of the two network teams have no names in this course. Write a role, for example "the leader of the Network Team, or the engineer who is the deputy that night".</p>
+<p><strong>This is a good place to stop.</strong> Write Parts 1 to 3 of your answer now, while the dates are fresh in your mind.</p>
+<h3 id="task-5-friday-12-february-what-may-be-closed">Task 5. Friday 12 February: what may be closed?</h3>
+<p>The Linux team changed seven servers in the first Thursday night. It asks you to close the findings of all seven. Now open <code>s06-thursday.csv</code>.</p>
+<p>For each of the seven servers, decide: <strong>close</strong> or <strong>keep open</strong>. Name the fact that decides. Use the column <code>fix_is_in_use</code> in <code>s06-updates.csv</code>. For each server that stays open, name the next step and the window in which it can happen.</p>
+<p>Then say in one or two sentences what <code>job_status</code> is good for, and what it cannot tell you.</p>
+<p><strong>This is a good place to stop.</strong></p>
+<h3 id="task-6-wednesday-17-february-14-00-the-gate-of-ring-r1">Task 6. Wednesday 17 February, 14:00: the gate of ring R1</h3>
+<p>Faisal writes: "R1 looks good, nearly everything is green. Can I tell the owners of the 140 servers in R2 that we come on Tuesday?" Now open <code>s06-ring1.csv</code> and <code>s06-incidents.csv</code> and add them to your workbook as two more sheets.</p>
+<p><strong>6a. Count.</strong> <code>s06-ring1.csv</code> is the check of the ring: the state on Wednesday at 09:00 GST. The count for the gate uses this moment. Type <code>in_use</code> into cell I1 and this formula into I2, and copy it down to row 61. If your spreadsheet uses semicolons between the parts of a formula, replace each comma with a semicolon.</p>
+<p><code>=IF(AND(E2="UPD-2027-02-A",D2&lt;&gt;"",F2&gt;D2),1,0)</code></p>
+<p>The formula gives 1 if the update is on the host and the host was started after the installation. Before you go on, type <code>=COUNTA(A2:A61)</code> into an empty cell to the right of the table. It must give <strong>60</strong>. Then filter <code>in_use</code> = 0 and look at every line that you see. You must be able to name the reason for each one. If you cannot, check the formula.</p>
+<p>Write down: how many servers the console calls "Installed"; how many have the update in use; the percentage of the 60; and the servers that do not count, with the reason.</p>
+<p><strong>6b. Find the cause.</strong> Some servers did not pass all four checks. Which of these failures come from the update, and which do not? Give the evidence for both. Then test your explanation: is there any server that does not fit it? Explain why.</p>
+<p><strong>6c. Decide.</strong> Faisal needs an answer now: <strong>go, stop or roll back?</strong> Write:</p>
+<ul><li>your decision about ring R2 today, and the rule that decides it;
+</li>
+<li>what happens to the servers of R1 now. Use groups, and put every server in one group;
+</li>
+<li>under what conditions R2, or a part of it, gets the update; who shows that they are met, and who decides;
+</li>
+<li>what your decision means for hosts in the later rings, and how many hosts that is.
+</li>
+</ul>
+<p>Finish 6c before you read on.</p>
+<p><strong>6d. The price of time.</strong> Dina asks this question in every cycle, whatever the answer in 6c is: what does one week cost? Suppose that all of R2 waits one week. Use the calendar rules to find the new dates of R2, of R3, and of the payments servers with the day of their verification. Compare each of them with its due date. What do you find, and what would you do about it?</p>
+<p><strong>6e. Close.</strong> After your decision of 6c is carried out for ring R1, for how many of its servers can the finding of UPD-2027-02-A be closed? Which servers stay open?</p>
+<h2 id="what-to-submit">What to submit</h2>
+<p>Submit the lab of this session before you open the next session. Later sessions show results of earlier labs.</p>
+<p>Copy the template from "Lab 06 deliverable" into your answer and fill in every line. In the calendar, separate the fields with | or with a comma. The template has five parts:</p>
+<ol><li>The test depth (Task 2).
+</li>
+<li>The calendar (Task 3).
+</li>
+<li>The change request (Task 4).
+</li>
+<li>The first Thursday night (Task 5).
+</li>
+<li>Ring R1 (Task 6).
+</li>
+</ol>
+<p>One answer holds at most 20,000 characters, counting spaces and line ends, and no attachment. Keep yours under 18,000. Do not submit the workbook.</p>
+<h2 id="references">References</h2>
+<ul><li><em>Guide to Enterprise Patch Management Planning: Preventive Maintenance for Technology</em>, NIST SP 800-40 Rev. 4 (April 2022), National Institute of Standards and Technology: <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">https://csrc.nist.gov/pubs/sp/800/40/r4/final</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S06-L05.html">← S06-L05 — Is it really in?</a><a href="S07-L01.html">S07-L01 — Many ways to patch Windows →</a></nav></main></body></html>

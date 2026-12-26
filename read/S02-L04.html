@@ -1,0 +1,248 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S02-L04 — Somebody must answer for it | VG 101</title><meta name="description" content="Session 02: Knowing what you own"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/02-knowing-what-you-own/S02-L04-somebody-must-answer-for-it.md">View on GitHub</a></div></div><main><p class="ses">Session 02: Knowing what you own</p><h1>S02-L04 — Somebody must answer for it</h1><h2 id="overview">Overview</h2>
+<p>Some hosts have no owner, and some run systems that get no more security updates. Often it is the same host. This lesson shows how to find a person who can decide, what to do while nobody does, and how to deal with a system after its support has ended.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S02-O4</strong> Assign an accountable owner and handle orphan and end-of-life systems
+</li>
+</ul>
+<h2 id="1-the-server-that-nobody-dares-to-switch-off">1. The server that nobody dares to switch off</h2>
+<p>In a cloud account of Gulf Meridian Bank there is a virtual server with the name vm-guarantee. It is not on the host list. It runs, and it answers on the network. The field "owner" shows the name of an employee who left the bank in 2024. Nobody has signed in since then.</p>
+<p>A flaw has been found on it. The Server team can install the update, but the server must restart, and nobody can say what happens then. Khalid Aziz, who leads the Linux team, says: "Switch it off. If somebody needs it, they will call." Faisal Darwish, who leads the Server team, says: "And if it is the salary run on the last day of the month?"</p>
+<p>What would you do? There are three choices on the table:</p>
+<ol><li><strong>Leave it.</strong> Nobody is angry today. The flaw stays, next month there is another one, and the server becomes older every day.
+</li>
+<li><strong>Switch it off now.</strong> Perhaps nothing happens. Perhaps something stops at three in the morning on the last day of the month.
+</li>
+<li><strong>Find somebody who can decide</strong>, with a date on which the bank will act if nobody is found.
+</li>
+</ol>
+<p>Most organisations take the first choice for years without ever deciding to. It needs no meeting and no signature. The third choice is the subject of this lesson.</p>
+<h2 id="2-who-is-the-owner">2. Who is the owner?</h2>
+<p>The word "owner" is used for at least four different people:</p>
+<div class="t"><table><tr><th>Person
+</th><th>What they do
+</th><th>Can they accept the risk?
+</th></tr>
+<tr><td>The user
+</td><td>Works with the service every day
+</td><td>No
+</td></tr>
+<tr><td>The administrator
+</td><td>Installs, restarts and repairs
+</td><td>No. They carry out decisions
+</td></tr>
+<tr><td>The payer
+</td><td>Has the machine in the budget
+</td><td>Sometimes
+</td></tr>
+<tr><td>The <strong>service owner</strong>
+</td><td>Answers for the service, agrees its downtime and usually owns its risk
+</td><td>Yes
+</td></tr>
+</table></div>
+<p>For the host list you need the fourth person. A good name in this column can answer three questions: <em>May we restart it on Thursday? What happens if we do not? Do you accept this for another month?</em></p>
+<p>Test the name before you write it down. "The IT department" is not an owner: nobody in it feels addressed. A person who left is not an owner. A project that has finished is not an owner. A supplier is not an owner either: the supplier can do work, and the organisation keeps the risk. The best entry is a <strong>role</strong> in a department that still exists, such as "head of Payments IT". People change jobs, and the role stays.</p>
+<h3 id="accountable-is-one-name">Accountable is one name</h3>
+<p>You may write several names for help, and one name for the decision. The person who must answer for the result is called <strong>accountable</strong>. If two departments share a server, let them choose one. If the list shows two names, each will believe that the other one is dealing with it.</p>
+<h2 id="3-a-host-without-an-owner">3. A host without an owner</h2>
+<p>An <strong>orphan host</strong> is a host for which nobody answers. Orphans are normal. They come from finished projects, from employees who leave, from departments that merge and from tests that were never switched off. A new inventory will always find some. This is a success of the inventory, and not a failure.</p>
+<h3 id="search-in-the-right-order">Search in the right order</h3>
+<p>Look for facts on the host and in the records. Begin with those that are quick.</p>
+<ol><li><strong>Who pays?</strong> Look into the purchase records, or the bill of the cloud. Somebody has this machine in a budget.
+</li>
+<li><strong>Who made it?</strong> The platform for virtual machines, the change records and old tickets often keep a name.
+</li>
+<li><strong>What does it do?</strong> What the host's own services say about themselves is a clue: a web page with a title, a shared folder with a name.
+</li>
+<li><strong>Who uses it?</strong> The firewall shows which computers connect to it. Ask their users.
+</li>
+<li><strong>Who signed in last?</strong> Even an old name leads to a department, and the department to a colleague who remembers.
+</li>
+</ol>
+<p>Each step gives you a <em>clue</em>, and not an owner. A payer may know nothing about the service. Ask a precise question: "This server has a shared folder with the name of your department. Do you still use it, and who may decide about it?" Do not send a message to everybody with the question "Does anybody know this server?" Everybody will assume that somebody else will answer.</p>
+<h3 id="the-rule-for-the-time-in-between">The rule for the time in between</h3>
+<p>The search can take weeks. During this time, somebody must be able to decide. This is the bank's rule:</p>
+<blockquote><p>The owner of an orphan is the head of the team that pays for it. If nobody pays, IT Infrastructure is the temporary owner for 30 days. If no other owner is found by then, the host is switched off.</p>
+</blockquote>
+<p>The rule has three useful parts. It names a person <strong>today</strong>, so a flaw can be repaired tomorrow. It has an <strong>end</strong>, so the temporary owner does not become the permanent one without a decision. And it says what happens if nobody speaks. The silence of the organisation then leads to a safe result. Without the last part, silence means that the server stays for ever.</p>
+<p>A temporary owner is a real owner. He or she may agree to a restart, install an update, or close a connection. The bank chose IT Infrastructure because this department runs the data centre. In your organisation it may be another one. The number 30 is also a choice.</p>
+<h3 id="switch-off-and-do-not-destroy">Switch off, and do not destroy</h3>
+<p>"Switched off" is not "deleted". Between the two lies some time in which a mistake can be repaired. A careful end has five steps:</p>
+<ol><li>Announce the date to the departments that the clues point to.
+</li>
+<li>Make a copy of the host, and test that the copy can be read.
+</li>
+<li>Close the network connection first. If somebody calls, you can open it again in a minute.
+</li>
+<li>Switch the host off. Wait long enough to include the end of a month and, if you can, the end of a quarter.
+</li>
+<li>Then delete it, remove its accounts and its firewall rules, and set the line in the list to "retired" with a date.
+</li>
+</ol>
+<p>Step 4 answers Faisal's question about the salary run. If something breaks, it breaks while the bank can still go back.</p>
+<h2 id="4-when-the-maker-stops">4. When the maker stops</h2>
+<p>Every product has an end. <strong>End of support</strong> is the date after which the maker no longer publishes security updates for a version. Many people also say "end of life". On the day after this date, the host works exactly as before. This is the difficulty: nothing breaks, so nothing seems urgent. But new flaws will still be found in the product, and for them you will receive no repair.</p>
+<p>At the time of writing (December 2026), these are three published dates:</p>
+<div class="t"><table><tr><th>Product
+</th><th>Security updates end
+</th></tr>
+<tr><td>Windows 11 version 24H2, Home and Pro
+</td><td>13 October 2026
+</td></tr>
+<tr><td>Windows 11 version 24H2, Enterprise and Education
+</td><td>12 October 2027
+</td></tr>
+<tr><td>Windows Server 2019
+</td><td>9 January 2029
+</td></tr>
+</table></div>
+<p>Look at the first two lines. It is the same product with the same version number, and the dates are one year apart. The <strong>edition</strong>, the form in which the product was sold, decides. A host list that says only "Windows 11" cannot answer the question.</p>
+<h3 id="supported-has-several-meanings">"Supported" has several meanings</h3>
+<p>Makers use many words, so read the maker's own page for your product.</p>
+<ul><li>Some makers have two phases. In the second, often called <strong>extended support</strong>, there are no new functions, but there are still security updates. For your purpose the end of the second phase is the important date.
+</li>
+<li>Some makers sell more time. For Windows Server 2016, Microsoft offers up to three more years of security updates for money. This helps only the organisations that buy it. A host is not covered because an offer exists.
+</li>
+<li>For some free systems, another group continues after the first team stops. Debian 12 left its full support in July 2026, and a separate group provides long-term support until June 2028. Is this enough for you? Many organisations say yes. Write down the decision, and which date you use.
+</li>
+</ul>
+<p>So the list needs more than the name of the system. It needs the version, the edition, the end date, the page where you found it, and whether you have bought more time.</p>
+<h3 id="look-ahead-and-not-only-back">Look ahead, and not only back</h3>
+<p>A list of systems whose support has <em>ended</em> comes too late. To replace a server you need money, a test and an agreed date. This takes months. So ask two questions at every review: <em>what has ended?</em> and <em>what will end in the next period?</em> Choose a period that is longer than your slowest replacement. Many organisations look twelve months ahead.</p>
+<p>CISA shows the same thought in an order from February 2026, BOD 26-02. US federal civilian agencies must find the devices at the edge of their networks that have reached the end of support, or will reach it within the next twelve months. An <strong>edge device</strong> stands at the border between a network and the internet, such as a router or a firewall. Within eighteen months at the latest, the devices must be gone. This order binds only those US agencies. For everybody else, it names a good place to begin: old devices that a stranger can reach.</p>
+<h2 id="5-four-ways-out">5. Four ways out</h2>
+<p>A host with an ended system needs a decision. There are four honest ones, and here they are in the order in which you should try them.</p>
+<div class="t"><table><tr><th>Way
+</th><th>When it fits
+</th><th>What it needs
+</th></tr>
+<tr><td><strong>Retire</strong>
+</td><td>Nobody uses the service any more
+</td><td>An owner who says so
+</td></tr>
+<tr><td><strong>Upgrade or replace</strong>
+</td><td>The service is needed
+</td><td>Money, a test and a date
+</td></tr>
+<tr><td><strong>Buy more time</strong>
+</td><td>The replacement needs months, and the maker sells updates
+</td><td>A contract, and an end date for it too
+</td></tr>
+<tr><td><strong>Isolate, with a written exception</strong>
+</td><td>None of the others is possible yet
+</td><td>A list of allowed connections, a name, an end date and a check
+</td></tr>
+</table></div>
+<p>To <strong>isolate</strong> a host means to allow only the few connections that its job needs, and to block all others. This makes an attack harder. It repairs nothing. So it needs an <strong>exception</strong>: a written permission not to follow a rule in one named case, with a reason, a name and an end date.</p>
+<p>A fifth way is common, and it is not honest: to write "accepted" beside the host, with no date and no name. This is choice number one from the beginning of this lesson with a nicer name.</p>
+<h3 id="which-one-comes-first">Which one comes first?</h3>
+<p>If you have twenty hosts with an ended system and time for five, use the two columns from the last lesson. A device that strangers can reach comes before an internal one. An important one comes before an unimportant one. Then look at the work. Forty identical office computers may need one plan and one weekend, and one old server may need half a year. Start the long one early, even if it is not the first on the list.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>This example continues with the invented server vm-guarantee.</p>
+<h3 id="finding">Finding</h3>
+<p>On Monday 4 January 2027 the review of the cloud account shows vm-guarantee with an owner who left the bank in 2024. The host is internal. Its system, Windows Server 2019, is supported until 9 January 2029. An update for an ordinary flaw is waiting.</p>
+<h3 id="evidence">Evidence</h3>
+<ul><li>The bill of the cloud account shows that the department Treasury Operations pays for the server.
+</li>
+<li>A shared folder on it has the name "Guarantees 2020". The newest file is from November 2026.
+</li>
+<li>The firewall shows two connections in December, both from computers of Treasury Operations, both on the last working day.
+</li>
+<li>The platform shows that the employee who left created the server in 2020.
+</li>
+<li><strong>Not confirmed:</strong> what the two connections did. Treasury Operations has not answered yet.
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<p>A department pays, so the head of Treasury Operations is the owner from today. The temporary rule is not needed. The server is not retired, because a file from November and two connections in December show that somebody uses it. "Nobody signed in since 2024" was true, and it was not the whole truth: a program can use a server without a person who signs in.</p>
+<h3 id="action">Action</h3>
+<p>Mariam Qasim writes to the head of Treasury Operations: "You are now shown as the owner of vm-guarantee, because your department pays for it. It seems to be used on the last working day of the month. May we restart it on Thursday 14 January? Please tell us by Monday 11 January who may decide about this server in the future." She copies nobody, so that it is clear who should answer.</p>
+<h3 id="check">Check</h3>
+<p>By 11 January the list shows a role, and not a former employee. After the restart, somebody in Treasury Operations opens a file in the shared folder. On Friday 29 January, the last working day of the month, Mariam asks whether everything worked. If the department says that the server is not theirs, the search continues, but the owner in the list stays until a better one is found.</p>
+<h2 id="case">Case</h2>
+<p>Al Noor Health is a fictional hospital group in Abu Dhabi with a second hospital in Al Ain. In January 2027 it reviews its host list. Maha Idris, the IT operations manager, must propose what to do with three entries by the end of the week.</p>
+<div class="t"><table><tr><th>Entry
+</th><th>What the list says
+</th><th>What Maha finds
+</th></tr>
+<tr><td>anh-clin-08
+</td><td>Clinical application server, owner: Clinical applications team
+</td><td>Switched off since November 2026. The change record says that it was replaced, and that its data was moved
+</td></tr>
+<tr><td>anh-wks-aan-061 to -108, 48 office computers in Al Ain
+</td><td>Windows 11, owner: Endpoint team
+</td><td>Version 24H2, edition Pro, read from the computers by the tool that installs updates
+</td></tr>
+<tr><td>anh-lab-03
+</td><td>Laboratory instrument server, owner: Server team
+</td><td>Windows Server 2016. The maker of the instrument has tested only this version. No extra support was bought
+</td></tr>
+</table></div>
+<p>It is Friday 22 January 2027. Use the dates in section 4, and one more: support for Windows Server 2016 ended on 12 January 2027.</p>
+<ol><li>Which of the three entries is not a host any more, and what should happen to its line?
+</li>
+<li>What is missing in the entry for the 48 computers, and what does the missing fact change?
+</li>
+<li>The Server team says about anh-lab-03: "We cannot upgrade it, so there is nothing to decide." What do you answer? Name a decision, who takes it, and until when it is valid.
+</li>
+</ol>
+<p><strong>This Case is practice. You do not submit it.</strong> Write your own answers before you read on.</p>
+<h3 id="model-answers">Model answers</h3>
+<p><strong>1. anh-clin-08.</strong> It is retired. The silence is explained by a record, and the record fits the date. Do not delete the line. Set it to "retired", with the date and the number of the change record, and take the host out of all counts. Maha should also ask whether its account in the directory and its firewall rules were removed.</p>
+<p><strong>2. The edition.</strong> "Windows 11" is not enough, and "Windows 11 24H2" is not enough either. Maha's reading from the computers fills the gap: they run Pro. The Pro edition of 24H2 lost its updates on 13 October 2026, while Enterprise has them until 12 October 2027. So these 48 computers have been without security updates for more than three months. The Endpoint team upgrades them to a supported version, or changes the edition. As they are all the same, one tested plan covers them all.</p>
+<p><strong>3. anh-lab-03.</strong> There is a decision: whether the hospital accepts this host without updates, and under which conditions. Possible conditions are that the server may talk only to its instrument and to the one system that receives the results, and that the maker of the instrument gives a date for a newer version. Paid updates from Microsoft are another choice, if the maker of the instrument allows them. The Server team can propose and carry out. It should not accept the risk alone, because the laboratory and its patients carry the harm. The person must have authority over both, for example the hospital director, after the laboratory has explained what a failure means. The decision needs an end date, such as three months. A name without a date would make it permanent. Other dates and conditions are good answers if you can give a reason.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>The owner column says "IT department". You call three people there, and each one says: "Not mine." Is this host an orphan, and what do you do next?
+</li>
+</ol>
+<p>Answer: Yes. The cell is full, but nobody answers for the host. Collect the clues in the order of section 3, and ask one department a precise question. Then replace the entry by one role that can agree to a restart.</p>
+<ol start="2"><li>Why does the bank's rule say what happens after 30 days?
+</li>
+</ol>
+<p>Answer: Without an end, the temporary owner would stay for ever, and nobody would search any more. The rule turns silence into a decision: if nobody needs the host enough to answer for it, it is switched off.</p>
+<ol start="3"><li>A colleague says: "The support ended yesterday, and the server still works. So we have time." Which part is right, and which part is missing?
+</li>
+</ol>
+<p>Answer: The server does still work, and no new danger appeared overnight. But from now on, a new flaw in this system will get no repair from the maker. The missing part is a decision with a date: retire, replace, buy more time, or isolate with an exception.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Accountable</strong> — Of a person: the one who must answer for the result.
+</li>
+<li><strong>Edge device</strong> — A device at the border between a network and the internet, such as a router or a firewall.
+</li>
+<li><strong>Edition</strong> — The form in which a product was sold, such as Pro or Enterprise; support dates can depend on it.
+</li>
+<li><strong>End of support</strong> — The date after which the maker no longer publishes security updates for a version.
+</li>
+<li><strong>Exception</strong> — A written permission not to follow a rule in one named case, with a reason, a name and an end date.
+</li>
+<li><strong>Extended support</strong> — A later phase of support without new functions, but still with security updates.
+</li>
+<li><strong>Isolate</strong> — To allow only the few connections that a host needs for its job, and to block all others.
+</li>
+<li><strong>Orphan host</strong> — A host for which nobody answers.
+</li>
+<li><strong>Service owner</strong> — The bank's name for the application owner: the person or department that answers for a service, agrees its downtime and usually owns its risk.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>An owner is a role that can agree to a restart and accept a risk. A user, a former employee or a finished project cannot.
+</li>
+<li>A rule for orphans needs a name today, an end date, and a result if nobody answers.
+</li>
+<li>Switch off in steps, and keep a copy until the end of a month has passed.
+</li>
+<li>For the end of support you need version, edition, date and whether more time was bought.
+</li>
+<li><strong>At work this week:</strong> find one host whose owner has left, and ask the department that pays for it one precise question.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Windows 11 release information</em>, Microsoft: <a href="https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information">https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information</a>
+</li>
+<li><em>Windows Server release information</em>, Microsoft: <a href="https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info">https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info</a>
+</li>
+<li><em>Debian Releases</em>, Debian: <a href="https://www.debian.org/releases/">https://www.debian.org/releases/</a>
+</li>
+<li><em>BOD 26-02: Mitigating Risk From End-of-Support Edge Devices</em> (February 2026), Cybersecurity and Infrastructure Security Agency: <a href="https://www.cisa.gov/news-events/directives/bod-26-02-mitigating-risk-end-support-edge-devices">https://www.cisa.gov/news-events/directives/bod-26-02-mitigating-risk-end-support-edge-devices</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S02-L03.html">← S02-L03 — How important, and who can reach it?</a><a href="S02-L05.html">S02-L05 — How much do you really see? →</a></nav></main></body></html>

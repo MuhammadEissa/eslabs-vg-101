@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S06-L04 — The way back, and the message before | VG 101</title><meta name="description" content="Session 06: Patch management"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/06-patch-management/S06-L04-the-way-back-and-the-message-before.md">View on GitHub</a></div></div><main><p class="ses">Session 06: Patch management</p><h1>S06-L04 — The way back, and the message before</h1><h2 id="overview">Overview</h2>
+<p>Every change can fail. What matters then was decided days before: how to return, until when, and who may say it. In this lesson you plan the way back with a clock. You also write the short message that people need before their service goes away.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S06-O4</strong> Prepare rollback and communicate downtime
+</li>
+</ul>
+<h2 id="1-five-minutes-to-three">1. Five minutes to three</h2>
+<p>It is Sunday 6 December 2026, 02:55. The window for the payments servers is open from 00:00 to 04:00. GMB-PAY03 received the November update and restarted. Since 02:20 the payments service has not started, and customers cannot pay.</p>
+<p>Two people are on the call. The engineer says: "I have an idea. Give me ten more minutes." He said the same at 02:35 and at 02:45. The service owner says nothing, because nobody has asked her a question.</p>
+<p>These are the facts of the plan:</p>
+<ul><li>The service owner agreed to an interruption of at most <strong>60 minutes</strong>.
+</li>
+<li>Before the change, the team saved the state of the server. To return to it takes <strong>20 minutes</strong>.
+</li>
+<li>The bank has a rule for every window: if a host is not healthy <strong>45 minutes</strong> before the window closes, the way back starts.
+</li>
+</ul>
+<p>Do they wait for the next idea, or do they go back? Until what time may they still wait? Write down a time before you read on.</p>
+<p>There are <strong>two clocks</strong>, and most people see only one.</p>
+<ul><li><strong>The clock of the window.</strong> It closes at 04:00. 45 minutes before is 03:15.
+</li>
+<li><strong>The clock of the service.</strong> It stopped at 02:20, and 60 minutes later is 03:20. The way back needs 20 minutes, so it must start at <strong>03:00</strong>.
+</li>
+</ul>
+<p>The earlier time counts: 03:00. The engineer has five minutes and not ten. At 02:55 the right sentence is: "If it does not run at three, we go back." The service owner knows this too, because the plan says so. Then nobody has to be brave at night.</p>
+<h2 id="2-five-ways-back">2. Five ways back</h2>
+<p>A <strong>rollback</strong> is the prepared steps that return a system to its earlier working state if a change fails. "Prepared" is the important word. Without preparation, it is only a hope. There are five common methods.</p>
+<div class="t"><table><tr><th>Method
+</th><th>Good for
+</th><th>Be careful
+</th></tr>
+<tr><td>Uninstall the update
+</td><td>Windows servers and workstations
+</td><td>Slow on some servers. Needs another restart. Not every update can be removed
+</td></tr>
+<tr><td>Return to a snapshot
+</td><td>Virtual servers without changing data
+</td><td>Everything written after the snapshot is lost
+</td></tr>
+<tr><td>Load the previous version
+</td><td>Network devices, single programs
+</td><td>You need the old file <strong>and</strong> the saved settings, in a place that you can reach
+</td></tr>
+<tr><td>Use the other server
+</td><td>Pairs and groups
+</td><td>The other one must still be unchanged and healthy
+</td></tr>
+<tr><td>Restore the backup
+</td><td>When nothing else works
+</td><td>Takes the longest. Loses all work since the backup
+</td></tr>
+</table></div>
+<p>A <strong>snapshot</strong> is a saved state of a whole server, to which it can return if a change goes wrong. It is fast and comfortable, so people use it everywhere. Two groups at the bank do not get one.</p>
+<p>The first group is the <strong>databases</strong>. New data arrives all the time. If a database returns to the state of 01:00, every booking after 01:00 is gone. For these servers the bank removes the update and keeps the data.</p>
+<p>The second is the <strong>domain controllers</strong>, the servers that check the sign-ins of all staff. Several of them hold the same information and exchange changes all day. If one suddenly returns to yesterday, its information no longer fits the others. Microsoft writes: "Don't take or use snapshots of virtual DCs." The bank takes a broken domain controller out of use and builds a new one. The others answer in the meantime.</p>
+<h3 id="pause-is-not-a-way-back">Pause is not a way back</h3>
+<p>Many tools have a button with the name "Pause". It stops the update from reaching <em>more</em> computers. It does nothing for those that already have it. Microsoft says this about its own update service: "Devices that already installed the update aren't rolled back."</p>
+<p>Take a group of 200 laptops. Seventy have the update, and it breaks the camera. Somebody presses "Pause". Now 130 laptops are protected from the problem, and 70 still have it. For the 70, somebody needs a second plan.</p>
+<h3 id="the-maker-may-help">The maker may help</h3>
+<p>For ordinary errors in Windows updates, Microsoft sometimes publishes a setting that switches off one faulty change and leaves the rest of the update in place. It calls this Known Issue Rollback. When you have a problem after an update, look at the maker's page for the update first. Others may have the same problem, and an answer may already be there. Session 07 shows the tools.</p>
+<h2 id="3-prepare-before-the-window">3. Prepare before the window</h2>
+<p>The bank asks for five things before a window opens.</p>
+<ol><li><strong>A good backup.</strong> On the day of the change, the backup of these servers starts three hours before the window and must finish well before it opens. <em>No good backup, no change.</em> This is true even when nobody plans to use it.
+</li>
+<li><strong>A way back that fits this host,</strong> with its measured time. "About half an hour" is a guess. Somebody must have done it once with a clock.
+</li>
+<li><strong>A sign that starts it.</strong> Not "if there are problems", but: "the payment test fails twice".
+</li>
+<li><strong>A person who decides.</strong> One name for this night, and a deputy.
+</li>
+<li><strong>The last moment at which it can start.</strong> The bank calls this the <strong>point of no return</strong>. After it, a way back can no longer finish inside the window.
+</li>
+</ol>
+<p>The fixed 45 minutes are the bank's choice, because one number is easy to remember at night. If the way back of a group takes longer than 45 minutes, the team must write an earlier time into its plan. And you saw the second clock: a short tolerable interruption can bring the last moment forward.</p>
+<h3 id="a-way-back-that-nobody-has-tried">A way back that nobody has tried</h3>
+<p>Teams often discover three surprises on the worst night of the year. The old version is no longer on the server, because somebody cleaned the disk. The saved settings can only be opened with a password that one person knows, and he is on a plane. Or the way back itself needs a restart, which takes 15 minutes on this old machine. Each of these costs minutes when you have none. Each is found in one quiet practice.</p>
+<h2 id="4-go-stop-or-roll-back">4. Go, stop or roll back</h2>
+<p>After a group has the update, somebody must decide what happens next. There are three words, and they answer different questions:</p>
+<ul><li><strong>Go:</strong> the next group gets the update on its planned date.
+</li>
+<li><strong>Stop:</strong> the next group does not get it for now. The hosts that have it keep it.
+</li>
+<li><strong>Roll back:</strong> the update is removed from hosts that have it.
+</li>
+</ul>
+<p>"Stop" is about hosts that do <strong>not</strong> have the update yet. "Roll back" is about hosts that do. So you may need both, and you may roll back only some of them. Rolling back is not free: on each of these hosts, the flaw is open again. The finding is open, and the due date is the same as before.</p>
+<p>Before you decide, ask three questions.</p>
+<p><strong>Is it the update?</strong> Two things that happen in the same night are not always cause and effect. Look for a pattern. Do the computers with the problem have something in common? Do computers of the same kind <em>without</em> the update have the problem too? The best evidence comes from one careful trial: remove the update from one computer, change nothing else, and look. If the problem disappears, you know much more.</p>
+<p><strong>Whom does it hurt, and how much?</strong> One slow report is different from customers who cannot pay. Ask the service owner, not the server.</p>
+<p><strong>What is the smallest action that helps?</strong> If a problem touches one kind of computer, act on this kind.</p>
+<h3 id="an-example-with-laptops">An example with laptops</h3>
+<p>An update went to 200 laptops in January. Nine people report that their video calls have no picture. The support team finds that all nine have the same camera model. The software list shows 31 laptops of this model: 11 have the update, and 20 do not have it yet.</p>
+<p>The first proposal is to remove the update from all laptops that have it. The better answer looks at three groups:</p>
+<div class="t"><table><tr><th>Group
+</th><th>Action
+</th><th>Reason
+</th></tr>
+<tr><td>11 laptops with this camera and the update
+</td><td>Remove the update from one, and look. If the picture returns, remove it from the others, or give them another camera
+</td><td>The harm is here
+</td></tr>
+<tr><td>20 laptops with this camera, no update yet
+</td><td>Wait
+</td><td>They would get the same problem
+</td></tr>
+<tr><td>All other laptops
+</td><td>Continue
+</td><td>There is no evidence of harm, and waiting keeps the flaw open
+</td></tr>
+</table></div>
+<p>Two of the 11 have not complained. They may not have had a call yet. <strong>Silence is not evidence.</strong></p>
+<p>The example has no company rule about groups. At the bank, "continue" would need the written decision from Lesson S06-L03, because the bank's gate counts the whole ring.</p>
+<p>The people without the update need something as well: a date, an owner and, if the due date comes too close, an approved exception. Otherwise they are forgotten.</p>
+<h2 id="5-the-message-before">5. The message before</h2>
+<p>A <strong>downtime notice</strong> is the short message that tells people, before a change, what will stop, when and for how long. Many such messages are written by technicians for technicians. Here is one, sent to 900 people:</p>
+<blockquote><p>Dear all, please be informed that the monthly cumulative update will be deployed to GMB-APP09 during the maintenance window. Downtime is expected. We apologise for any inconvenience. IT</p>
+</blockquote>
+<p>What does a person in the Dubai office learn from this? Nothing. She does not know what GMB-APP09 is. She does not know when the window is. She cannot see whether this concerns her. Compare:</p>
+<blockquote><p><strong>Travel booking: not available on Wednesday 3 February, 01:05 to 03:05</strong></p>
+<p>You cannot book or change business trips during these two hours. Bookings that you have already made are safe.</p>
+<p><strong>What to do:</strong> save open bookings before Tuesday, 18:00. Unsaved bookings will be lost.</p>
+<p><strong>If you must travel that night:</strong> telephone the travel desk. The number is on the back of your staff card.</p>
+<p><strong>If it does not work after 03:05:</strong> contact the IT Service Desk.</p>
+<p>We are installing a security update. We will write to you again if anything changes.</p>
+</blockquote>
+<p>The second notice has seven parts: <strong>what</strong> stops, <strong>when</strong> with day and time, <strong>how long</strong>, <strong>what still works</strong>, <strong>what you must do</strong>, <strong>what to do if you cannot wait</strong>, and <strong>whom to ask</strong>. The reason comes last, in one sentence. Do not explain the flaw. Nobody outside needs to know which weakness is open in your system until Wednesday.</p>
+<p>Three small habits help:</p>
+<ul><li><strong>Say the time that you promise, and not the time that you hope.</strong> If the work takes 40 minutes and may take 120, write 120. People forgive an early end.
+</li>
+<li><strong>Write to the right people.</strong> The service owner agrees to the downtime. The users get the notice. The IT Service Desk gets both, one day before, because the telephone rings there.
+</li>
+<li><strong>Write a second message at the end.</strong> "The travel booking works again" is one line. If you had to go back, say this too, and say if there will be a new date.
+</li>
+</ul>
+<p>At the bank, the service owners and the IT Service Desk get all dates of an ordinary run on Patch Tuesday or on the next working day. In a fast run, they get one notice for all groups on the day of the approval.</p>
+<h2 id="case">Case</h2>
+<p>Al Noor Health is a fictional hospital group in Abu Dhabi. It is not the bank, and the bank's rules do not apply there. Maha Idris, the IT operations manager, has a weekly window for servers from Sunday 23:00 to Monday 03:00.</p>
+<p>On Sunday 7 February 2027, the server anh-clin-03 gets an update. It holds the medicine list that the nurses of six wards see on their screens. The ward managers agreed to an interruption of at most <strong>30 minutes</strong>. In this time the nurses use a printed list, made at 23:00. The team saved the state of the server at 23:40. To return to it takes <strong>15 minutes</strong>.</p>
+<p>The medicine list went away at 00:20, with the restart. It is now 00:40. It has not come back. The engineer thinks that he can repair it by 01:15.</p>
+<p>On Thursday, this notice went to all staff:</p>
+<blockquote><p>Server anh-clin-03 will be patched on Sunday during the weekly window (AW-01). Short interruptions are possible. IT Operations</p>
+</blockquote>
+<ol><li>At what time should the way back have started, at the latest? What do you do now, at 00:40?
+</li>
+<li>What will be lost when the server returns to the state of 23:40, and how do you deal with it?
+</li>
+<li>Write a better notice for the nurses, in at most 80 words.
+</li>
+<li>The way back works. It is Monday morning. Name two things that must still be done.
+</li>
+</ol>
+<p><strong>This Case is practice. You do not submit it.</strong> Write your own answers before you read on.</p>
+<h3 id="model-answers">Model answers</h3>
+<p><strong>1. The clock.</strong> The interruption started at 00:20 and may last until 00:50. The way back needs 15 minutes, so it should have started at <strong>00:35</strong> at the latest. This moment has passed. Start the way back now. The list returns at about 00:55, five minutes late. Tell the wards at once, and do not wait for 00:50. The engineer's idea would end at 01:15, if it works. Nobody needs to know tonight why it failed.</p>
+<p><strong>2. The lost entries.</strong> Everything that somebody wrote into the list between 23:40 and 00:20 is gone. For medicines this is dangerous, because a dose can be given twice. So somebody asks the six wards which entries they made in these 40 minutes, and they enter them again from paper. A better plan would save the state shortly before the update, or stop entries from this moment on.</p>
+<p><strong>3. A notice.</strong> For example:</p>
+<blockquote><p><strong>Medicine list: not available on Monday 8 February, 00:15 to 00:45</strong></p>
+<p>You cannot open or change the medicine list on your screen during this time. Use the printed list. Your ward gets it at 23:00 on Sunday.</p>
+<p><strong>Please</strong> write every dose on paper, and enter it after 00:45.</p>
+<p><strong>If the list is not back at 00:45:</strong> continue on paper and call the IT night desk.</p>
+<p>All other programs work.</p>
+</blockquote>
+<p>It names the thing that nurses know, the medicine list, and not the server. It gives a real date: the night "Sunday" is already Monday.</p>
+<p><strong>4. Monday morning.</strong> Several answers are good. The flaw is open again on this server, so the finding stays open and needs a new date. The cause must be found on a test system before the next Sunday. The ward managers must hear what happened, and that a second attempt will come. And the plan needs the missing line: the time at which the way back starts.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A window closes at 04:00. A service may be away for 90 minutes and stopped at 01:30. The way back takes 50 minutes. The company's rule says that the way back starts at the latest 45 minutes before the window closes. What is the real last moment?
+</li>
+</ol>
+<p>Answer: 02:10. The service must be back at 03:00, and the way back needs 50 minutes. The clock of the window is later: with a way back of 50 minutes it gives 03:10, and the fixed rule of 45 minutes would give 03:15, which is already too late for this server.</p>
+<ol start="2"><li>"We pressed Pause ten minutes after the first complaint, so the problem is solved." What is missing?
+</li>
+</ol>
+<p>Answer: The computers that already have the update still have the problem. Count them, decide whether to remove the update there, and give the waiting computers an owner and a new date.</p>
+<ol start="3"><li>Why should the notice to users not say which flaw is being closed?
+</li>
+</ol>
+<p>Answer: They cannot do anything with it, and until the change is finished it tells a stranger where the system is weak. The approver needs this information. It belongs in the change request.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Downtime notice</strong> — The short message that tells people, before a change, what will stop, when, for how long and what they should do.
+</li>
+<li><strong>Known Issue Rollback</strong> — Microsoft's method for switching off one faulty change of a Windows update while the rest of the update stays.
+</li>
+<li><strong>Point of no return</strong> — The last moment at which a way back can start and still finish inside the window.
+</li>
+<li><strong>Rollback</strong> — The prepared steps that return a system to its earlier working state if a change fails.
+</li>
+<li><strong>Snapshot</strong> — A saved state of a whole server, to which it can return if a change goes wrong.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Two clocks run in every change: the window and the service. The earlier one decides when you go back.
+</li>
+<li>Choose the way back for the host. Databases and domain controllers do not go back to a snapshot.
+</li>
+<li>Stop protects the hosts without the update. Rollback helps the hosts that have it, and it opens the flaw again.
+</li>
+<li>A good notice says what stops, when, for how long and what to do, in the words of the reader.
+</li>
+<li><strong>At work this week:</strong> read the last downtime notice that you received. Which of the seven parts is missing?
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Virtualizing domain controllers with Hyper-V</em>, Microsoft Learn: <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/virtualized-domain-controllers-hyper-v">https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/virtualized-domain-controllers-hyper-v</a>
+</li>
+<li><em>Windows quality updates and .NET Framework updates</em>, Microsoft Learn: <a href="https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview">https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-overview</a>
+</li>
+<li><em>Use Group Policy to deploy a Known Issue Rollback</em>, Microsoft Learn: <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/group-policy/use-group-policy-to-deploy-known-issue-rollback">https://learn.microsoft.com/en-us/troubleshoot/windows-client/group-policy/use-group-policy-to-deploy-known-issue-rollback</a>
+</li>
+<li><em>Guide to Enterprise Patch Management Planning</em>, NIST SP 800-40 Rev. 4: <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">https://csrc.nist.gov/pubs/sp/800/40/r4/final</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S06-L03.html">← S06-L03 — Rings, windows and permission</a><a href="S06-L05.html">S06-L05 — Is it really in? →</a></nav></main></body></html>

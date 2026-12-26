@@ -1,0 +1,81 @@
+2026-12-02T05:00:00Z J-1201 INFO    SC-02 started. Target list of 2026-03-02. Checks: all. Login: svc-vscan
+2026-12-02T05:30:00Z J-1202 INFO    SC-08 started. Target list of 2026-12-02. Checks: listed only. Login: svc-vscan
+2026-12-02T07:06:00Z J-1202 INFO    SC-08 completed. All targets processed
+2026-12-02T10:13:00Z J-1201 WARNING GMB-WKS-AUH-521 to GMB-WKS-AUH-538: login refused, this account is not on the list of accounts allowed over the network. Checks from the network only
+2026-12-02T10:20:00Z J-1201 WARNING GMB-KSK-AUH-01, GMB-KSK-AUH-02: login refused, the kiosk image has no account for network sign-in. Checks from the network only
+2026-12-02T10:35:00Z J-1201 INFO    Some addresses did not reply. They are marked in the host results
+2026-12-02T10:44:00Z J-1201 INFO    SC-02 completed. All targets processed
+2026-12-04T18:00:00Z J-1203 INFO    SC-06 started. Target list of 2026-11-16. Checks: none. Login: none
+2026-12-04T19:23:00Z J-1203 INFO    SC-06 completed. All targets processed
+2026-12-05T01:00:00Z J-1204 INFO    SC-01 started. Target list of 2026-03-02. Checks: all. Login: svc-vscan
+2026-12-05T01:24:00Z J-1204 WARNING GMB-FS01 and GMB-FS03 to GMB-FS06: login accepted, reading the program list: access denied
+2026-12-05T02:27:00Z J-1204 WARNING GMB-JMP03: login refused, no reason given. Checks from the network only
+2026-12-05T08:02:00Z J-1204 INFO    Some addresses did not reply. They are marked in the host results
+2026-12-05T08:11:00Z J-1204 INFO    SC-01 completed. All targets processed
+2026-12-05T14:00:00Z J-1205 INFO    SC-03 started. Target list of 2026-11-16. Checks: all. Login: svc-vscan
+2026-12-05T16:21:00Z J-1205 INFO    SC-03 completed. All targets processed
+2026-12-06T15:00:00Z J-1206 INFO    SC-09 started. Target list of 2026-12-04. Checks: safe. Login: none
+2026-12-06T15:22:00Z J-1206 INFO    SC-09 completed. All targets processed
+2026-12-06T18:00:00Z J-1207 INFO    SC-04 started. Target list of 2026-11-16. Checks: all. Login: none
+2026-12-06T18:33:00Z J-1207 INFO    edr-01: sign-in page seen, all further checks refused. The page works only with the addresses on its own list
+2026-12-06T18:41:00Z J-1207 WARNING br-rtr-01: contact lost during the checks of the management page
+2026-12-06T18:52:00Z J-1207 WARNING br-rtr-06: contact lost during the checks of the management page
+2026-12-06T19:14:00Z J-1207 INFO    SC-04 completed. All targets processed
+2026-12-06T21:00:00Z J-1208 INFO    SC-05 started. Target list of 2026-11-16. Checks: all. Login: none
+2026-12-06T23:08:00Z J-1208 INFO    SC-05 completed. All targets processed
+2026-12-07T05:30:00Z J-1209 INFO    SC-08 started. Target list of 2026-12-07. Checks: listed only. Login: svc-vscan
+2026-12-07T05:44:00Z J-1209 INFO    SC-08 completed. All targets processed
+2026-12-07T18:00:00Z J-1210 INFO    SC-07 started. Target list of 2026-01-12. Checks: from outside. Login: none
+2026-12-07T20:46:00Z J-1210 INFO    SC-07 completed. All targets processed
+2026-12-09T05:00:00Z J-1211 INFO    SC-02 started. Target list of 2026-03-02. Checks: all. Login: svc-vscan
+2026-12-09T10:52:00Z J-1211 INFO    Some addresses did not reply. They are marked in the host results
+2026-12-09T11:01:00Z J-1211 INFO    SC-02 completed. All targets processed
+2026-12-10T05:30:00Z J-1212 INFO    SC-08 started. Target list of 2026-12-10. Checks: listed only. Login: svc-vscan
+2026-12-10T05:48:00Z J-1212 INFO    SC-08 completed. All targets processed
+2026-12-12T01:00:00Z J-1213 INFO    SC-01 started. Target list of 2026-03-02. Checks: all. Login: svc-vscan
+2026-12-12T01:24:00Z J-1213 WARNING GMB-FS01 and GMB-FS03 to GMB-FS06: login accepted, reading the program list: access denied
+2026-12-12T02:27:00Z J-1213 WARNING GMB-JMP03: login refused, no reason given. Checks from the network only
+2026-12-12T07:59:00Z J-1213 INFO    Some addresses did not reply. They are marked in the host results
+2026-12-12T08:08:00Z J-1213 INFO    SC-01 completed. All targets processed
+2026-12-12T14:00:00Z J-1214 INFO    SC-03 started. Target list of 2026-11-16. Checks: all. Login: svc-vscan
+2026-12-12T16:19:00Z J-1214 INFO    SC-03 completed. All targets processed
+2026-12-16T05:00:00Z J-1215 INFO    SC-02 started. Target list of 2026-03-02. Checks: all. Login: svc-vscan
+2026-12-16T05:10:00Z J-1216 INFO    SC-08 started. Target list of 2026-12-16. Checks: listed only. Login: svc-vscan
+2026-12-16T06:11:00Z J-1216 INFO    SC-08 completed. All targets processed
+2026-12-16T11:11:00Z J-1215 WARNING GMB-WKS-DXB-684 to GMB-WKS-DXB-700: login refused, this account is not on the list of accounts allowed over the network. Checks from the network only
+2026-12-16T11:33:00Z J-1215 INFO    Some addresses did not reply. They are marked in the host results
+2026-12-16T11:42:00Z J-1215 INFO    SC-02 completed. All targets processed
+2026-12-19T01:00:00Z J-1217 INFO    SC-01 started. Target list of 2026-03-02. Checks: all. Login: svc-vscan
+2026-12-19T01:24:00Z J-1217 WARNING GMB-FS01 and GMB-FS03 to GMB-FS06: login accepted, reading the program list: access denied
+2026-12-19T02:27:00Z J-1217 WARNING GMB-JMP03: login refused, no reason given. Checks from the network only
+2026-12-19T06:45:00Z J-1217 WARNING GMB-SRV147 to GMB-SRV153: login refused, the account may not sign in here. Checks from the network only
+2026-12-19T08:08:00Z J-1217 INFO    Some addresses did not reply. They are marked in the host results
+2026-12-19T08:17:00Z J-1217 INFO    SC-01 completed. All targets processed
+2026-12-19T14:00:00Z J-1218 INFO    SC-03 started. Target list of 2026-11-16. Checks: all. Login: svc-vscan
+2026-12-19T16:22:00Z J-1218 INFO    SC-03 completed. All targets processed
+2026-12-23T05:00:00Z J-1219 INFO    SC-02 started. Target list of 2026-03-02. Checks: all. Login: svc-vscan
+2026-12-23T05:10:00Z J-1220 INFO    SC-08 started. Target list of 2026-12-23. Checks: listed only. Login: svc-vscan
+2026-12-23T07:24:00Z J-1220 INFO    SC-08 completed. All targets processed
+2026-12-23T10:07:00Z J-1219 WARNING GMB-WKS-AUH-521 to GMB-WKS-AUH-538: login refused, this account is not on the list of accounts allowed over the network. Checks from the network only
+2026-12-23T10:14:00Z J-1219 WARNING GMB-KSK-AUH-01, GMB-KSK-AUH-02: login refused, the kiosk image has no account for network sign-in. Checks from the network only
+2026-12-23T10:29:00Z J-1219 INFO    Some addresses did not reply. They are marked in the host results
+2026-12-23T10:38:00Z J-1219 INFO    SC-02 completed. All targets processed
+2026-12-26T01:00:00Z J-1221 INFO    SC-01 started. Target list of 2026-03-02. Checks: all. Login: svc-vscan
+2026-12-26T01:24:00Z J-1221 WARNING GMB-FS01 and GMB-FS03 to GMB-FS06: login accepted, reading the program list: access denied
+2026-12-26T02:27:00Z J-1221 WARNING GMB-JMP03: login refused, no reason given. Checks from the network only
+2026-12-26T06:45:00Z J-1221 WARNING GMB-SRV147 to GMB-SRV153: login refused, the account may not sign in here. Checks from the network only
+2026-12-26T08:12:00Z J-1221 INFO    Some addresses did not reply. They are marked in the host results
+2026-12-26T08:21:00Z J-1221 INFO    SC-01 completed. All targets processed
+2026-12-26T14:00:00Z J-1222 INFO    SC-03 started. Target list of 2026-11-16. Checks: all. Login: svc-vscan
+2026-12-26T15:28:00Z J-1222 WARNING cbs-06: login refused, the key of svc-vscan is not known on this host. Checks from the network only
+2026-12-26T16:24:00Z J-1222 INFO    SC-03 completed. All targets processed
+2026-12-29T20:10:00Z J-1223 INFO    SC-01 started. Target list of 2026-12-29. Checks: all. Login: svc-vscan
+2026-12-29T20:14:00Z J-1223 WARNING GMB-FS01 and GMB-FS03 to GMB-FS06: login accepted, reading the program list: access denied
+2026-12-29T21:09:00Z J-1223 WARNING GMB-SRV149 to GMB-SRV153: the host closed the connection
+2026-12-29T21:43:00Z J-1223 INFO    Some addresses did not reply. They are marked in the host results
+2026-12-29T21:52:00Z J-1223 INFO    SC-01 completed. All targets processed
+2026-12-30T05:00:00Z J-1224 INFO    SC-02 started. Target list of 2026-03-02. Checks: all. Login: svc-vscan
+2026-12-30T05:10:00Z J-1225 INFO    SC-08 started. Target list of 2026-12-30. Checks: listed only. Login: svc-vscan
+2026-12-30T06:47:00Z J-1225 INFO    SC-08 completed. All targets processed
+2026-12-30T10:49:00Z J-1224 INFO    Some addresses did not reply. They are marked in the host results
+2026-12-30T10:58:00Z J-1224 INFO    SC-02 completed. All targets processed

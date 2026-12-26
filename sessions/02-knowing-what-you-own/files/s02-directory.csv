@@ -1,0 +1,101 @@
+computer_name,operating_system,last_sign_in,account,managed_by
+GMB-APP01,Windows Server 2019,2026-12-27,enabled,IT Infrastructure
+GMB-APP02,Windows Server 2019,2026-12-28,enabled,IT Infrastructure
+GMB-APP03,Windows Server 2019,2026-12-16,enabled,IT Infrastructure
+GMB-APP04,Windows Server 2019,2026-12-30,enabled,IT Infrastructure
+GMB-APP05,Windows Server 2019,2026-12-22,enabled,IT Infrastructure
+GMB-APP06,Windows Server 2019,2026-12-16,enabled,IT Infrastructure
+GMB-APP07,Windows Server 2019,2026-12-30,enabled,IT Infrastructure
+GMB-APP08,Windows Server 2019,2026-12-20,enabled,IT Infrastructure
+GMB-APP09,Windows Server 2019,2026-12-28,enabled,IT Infrastructure
+GMB-APP10,Windows Server 2019,2026-12-24,enabled,IT Infrastructure
+GMB-APP11,Windows Server 2019,2026-12-26,enabled,Loan Migration Project
+GMB-APP12,Windows Server 2019,2026-12-19,enabled,IT Infrastructure
+GMB-APP13,Windows Server 2016,2026-03-19,disabled,IT Infrastructure
+GMB-APP15,Windows Server 2019,2026-07-14,enabled,IT Infrastructure
+GMB-BKP01,Windows Server 2019,2026-12-17,enabled,IT Infrastructure
+GMB-BKP02,Windows Server 2019,2026-12-26,enabled,IT Infrastructure
+GMB-BKP03,Windows Server 2019,2026-12-19,enabled,IT Infrastructure
+GMB-CA01,Windows Server 2022,2026-12-25,enabled,IT Infrastructure
+GMB-DC01,Windows Server 2022,2026-12-17,enabled,IT Infrastructure
+GMB-DC02,Windows Server 2022,2026-12-16,enabled,IT Infrastructure
+GMB-DC03,Windows Server 2022,2026-12-26,enabled,IT Infrastructure
+GMB-DC04,Windows Server 2022,2026-12-24,enabled,IT Infrastructure
+GMB-FS01,Windows Server 2022,2026-12-31,enabled,IT Infrastructure
+GMB-FS02,Windows Server 2022,2026-12-16,enabled,IT Infrastructure
+GMB-FS03,Windows Server 2022,2026-12-20,enabled,IT Infrastructure
+GMB-FS04,Windows Server 2022,2026-12-23,enabled,IT Infrastructure
+GMB-FS05,Windows Server 2022,2026-12-17,enabled,IT Infrastructure
+GMB-FS06,Windows Server 2022,2026-12-18,enabled,IT Infrastructure
+GMB-IDM01,Windows Server 2022,2026-12-24,enabled,IT Infrastructure
+GMB-JMP01,Windows Server 2022,2026-12-19,enabled,IT Infrastructure
+GMB-JMP02,Windows Server 2022,2026-12-18,enabled,IT Infrastructure
+GMB-JMP03,Windows Server 2022,2026-10-19,enabled,IT Infrastructure
+GMB-JMP04,Windows Server 2022,2026-12-24,enabled,IT Infrastructure
+GMB-MAIL01,Windows Server 2019,2026-12-20,enabled,
+GMB-PATCH01,Windows Server 2022,2026-12-27,enabled,IT Infrastructure
+GMB-PAY01,Windows Server 2022,2026-12-20,enabled,Payments IT
+GMB-PAY02,Windows Server 2022,2026-12-23,enabled,Payments IT
+GMB-PAY03,Windows Server 2022,2026-12-20,enabled,Payments IT
+GMB-PAY04,Windows Server 2022,2026-12-28,enabled,Payments IT
+GMB-PRN01,Windows Server 2019,2026-12-24,enabled,IT Service Desk
+GMB-PRN02,Windows Server 2019,2026-12-29,enabled,IT Service Desk
+GMB-RDS01,Windows Server 2019,2026-12-23,enabled,IT Service Desk
+GMB-RDS02,Windows Server 2019,2026-12-18,enabled,IT Service Desk
+GMB-RDS03,Windows Server 2019,2026-12-31,enabled,IT Service Desk
+GMB-RDS04,Windows Server 2019,2026-12-27,enabled,IT Service Desk
+GMB-RDS05,Windows Server 2016,2026-01-27,disabled,IT Service Desk
+GMB-SCAN01,Windows Server 2022,2026-12-26,enabled,Security Engineering
+GMB-SQL01,Windows Server 2019,2026-12-24,enabled,IT Infrastructure
+GMB-SQL02,Windows Server 2019,2026-12-27,enabled,IT Infrastructure
+GMB-SQL03,Windows Server 2019,2026-12-25,enabled,IT Infrastructure
+GMB-SQL04,Windows Server 2019,2026-12-18,enabled,IT Infrastructure
+GMB-SQL05,Windows Server 2019,2026-12-30,enabled,IT Infrastructure
+GMB-SQL06,Windows Server 2019,2026-12-29,enabled,IT Infrastructure
+GMB-SQL07,Windows Server 2019,2026-12-19,enabled,IT Infrastructure
+GMB-SQL08,Windows Server 2016,2026-05-28,enabled,IT Infrastructure
+GMB-WKS-B13-001,Windows 11 24H2 Enterprise,2026-12-24,enabled,Branch IT
+GMB-WKS-B13-002,Windows 11 24H2 Enterprise,2026-12-30,enabled,Branch IT
+GMB-WKS-B13-003,Windows 11 24H2 Enterprise,2026-12-19,enabled,Branch IT
+GMB-WKS-B13-004,Windows 11 24H2 Enterprise,2026-12-16,enabled,Branch IT
+GMB-WKS-B13-005,Windows 11 24H2 Enterprise,2026-12-21,enabled,Branch IT
+GMB-WKS-B13-006,Windows 11 24H2 Enterprise,2026-12-25,enabled,Branch IT
+GMB-WKS-B13-007,Windows 11 24H2 Enterprise,2026-12-29,enabled,Branch IT
+GMB-WKS-B13-008,Windows 11 24H2 Enterprise,2026-12-19,enabled,Branch IT
+GMB-WKS-B13-009,Windows 11 24H2 Enterprise,2026-12-26,enabled,Branch IT
+GMB-WKS-B13-010,Windows 11 24H2 Enterprise,2026-12-27,enabled,Branch IT
+GMB-WKS-B13-011,Windows 11 24H2 Enterprise,2026-12-21,enabled,Branch IT
+GMB-WKS-B13-012,Windows 11 24H2 Enterprise,2026-12-16,enabled,Branch IT
+GMB-WKS-B13-013,Windows 11 24H2 Enterprise,2026-12-20,enabled,Branch IT
+GMB-WKS-B13-014,Windows 11 24H2 Enterprise,2026-12-23,enabled,Branch IT
+GMB-WKS-B13-015,Windows 11 24H2 Enterprise,2026-12-30,enabled,Branch IT
+GMB-WKS-B13-016,Windows 11 24H2 Enterprise,2026-12-26,enabled,Branch IT
+GMB-WKS-B13-017,Windows 11 24H2 Enterprise,2026-12-20,enabled,Branch IT
+GMB-WKS-B13-018,Windows 11 24H2 Enterprise,2026-12-19,enabled,Branch IT
+GMB-WKS-B13-019,Windows 11 24H2 Enterprise,2026-12-24,enabled,Branch IT
+GMB-WKS-B13-020,Windows 11 24H2 Enterprise,2026-12-24,enabled,Branch IT
+GMB-WKS-B13-021,Windows 11 24H2 Enterprise,2026-12-28,enabled,Branch IT
+GMB-WKS-B13-022,Windows 11 24H2 Enterprise,2026-12-25,enabled,Branch IT
+GMB-WKS-B13-023,Windows 11 24H2 Enterprise,2026-12-25,enabled,Branch IT
+GMB-WKS-B13-024,Windows 11 24H2 Enterprise,2026-12-30,enabled,Branch IT
+GMB-WKS-B13-025,Windows 11 24H2 Enterprise,2026-12-25,enabled,Branch IT
+GMB-WKS-B13-026,Windows 11 24H2 Enterprise,2026-12-19,enabled,Branch IT
+GMB-WKS-B13-027,Windows 11 24H2 Pro,2026-12-31,enabled,Branch IT
+GMB-WKS-B13-028,Windows 11 24H2 Pro,2026-12-24,enabled,Branch IT
+GMB-WKS-B13-029,Windows 11 24H2 Pro,2026-12-16,enabled,Branch IT
+GMB-WKS-B13-030,Windows 11 24H2 Pro,2026-12-19,enabled,Branch IT
+GMB-WKS-B13-031,Windows 11 24H2 Pro,2026-12-23,enabled,Branch IT
+GMB-WKS-B13-032,Windows 11 24H2 Pro,2026-12-19,enabled,Branch IT
+GMB-WKS-B13-033,Windows 11 24H2 Pro,2026-12-26,enabled,Branch IT
+GMB-WKS-B13-034,Windows 11 24H2 Pro,2026-12-27,enabled,Branch IT
+GMB-WKS-B13-035,Windows 11 24H2 Pro,2026-12-29,enabled,Branch IT
+GMB-WKS-B13-036,Windows 11 24H2 Pro,2026-12-31,enabled,Branch IT
+GMB-WKS-B13-037,Windows 11 24H2 Pro,2026-12-20,enabled,Branch IT
+GMB-WKS-B13-038,Windows 11 24H2 Pro,2026-12-31,enabled,Branch IT
+GMB-WKS-B13-039,Windows 11 24H2 Pro,2026-12-16,enabled,Branch IT
+GMB-WKS-B13-040,Windows 11 24H2 Pro,2026-12-16,enabled,Branch IT
+GMB-WKS-B13-041,Windows 11 24H2 Pro,2026-12-19,enabled,Branch IT
+GMB-WKS-B13-042,Windows 11 24H2 Pro,2026-12-23,enabled,Branch IT
+GMB-WKS-B13-043,Windows 11 24H2 Pro,2026-12-30,enabled,Branch IT
+GMB-WKS-B13-044,Windows 11 24H2 Pro,2026-08-20,enabled,Branch IT
+GMB-WKS-B13-045,Windows 11 24H2 Pro,2026-09-03,enabled,Branch IT

@@ -1,0 +1,404 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 07 — What a good patch report hides | VG 101</title><meta name="description" content="Session 07: Patching Windows, Linux and other software"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/07-patching-windows-linux-and-other-software/lab.md">View on GitHub</a></div></div><main><p class="ses">Session 07: Patching Windows, Linux and other software</p><h1>Lab 07 — What a good patch report hides</h1><p class="note">Submit your work on <a href="https://eslabs.academy/courses/vg-101">ESLabs Academy</a>. Your instructor marks it there.</p><section class="files"><h2>Files</h2><ul><li><a href="../sessions/07-patching-windows-linux-and-other-software/files/s07-console-report.txt" download>Lab 07: read this first, the report with the 97 per cent (text)</a></li><li><a href="../sessions/07-patching-windows-linux-and-other-software/files/s07-messages.txt" download>Lab 07: read this second, six messages (text)</a></li><li><a href="../sessions/07-patching-windows-linux-and-other-software/files/s07-servers.csv" download>Lab 07: the 469 servers (CSV)</a></li><li><a href="../sessions/07-patching-windows-linux-and-other-software/files/s07-console.csv" download>Lab 07: the list of the patch console (CSV)</a></li><li><a href="../sessions/07-patching-windows-linux-and-other-software/files/s07-windows.csv" download>Lab 07: evidence read on the Windows servers (CSV)</a></li><li><a href="../sessions/07-patching-windows-linux-and-other-software/files/s07-linux.csv" download>Lab 07: evidence read on the Linux servers (CSV)</a></li><li><a href="../sessions/07-patching-windows-linux-and-other-software/files/s07-software.csv" download>Lab 07: copies of Java and Apache Tomcat (CSV)</a></li><li><a href="../sessions/07-patching-windows-linux-and-other-software/worksheet.txt" download>Answer template (TXT)</a></li></ul></section><h2 id="objectives">Objectives</h2>
+<p>By the end of this lab you will be able to:</p>
+<ul><li><strong>VG101-S07-O2</strong> Patch Linux through package managers, including held packages and restarts
+</li>
+<li><strong>VG101-S07-O3</strong> Handle browsers, runtimes and other third-party software
+</li>
+<li><strong>VG101-S07-O4</strong> Diagnose failed and falsely reported installs
+</li>
+</ul>
+<p>Your plan in Task 6 also uses the safe stops of Lesson S07-L05.</p>
+<p>Time: about 4.5 to 5.5 hours, in three sittings. No scanner is needed.</p>
+<div class="t"><table><tr><th>Sitting
+</th><th>Tasks
+</th><th>Time
+</th><th>Where to stop
+</th></tr>
+<tr><td>1
+</td><td>1 and 2
+</td><td>About 1 hour 15 minutes
+</td><td>After Task 2, when the counts are written down
+</td></tr>
+<tr><td>2
+</td><td>3 and 4
+</td><td>1 hour 15 minutes to 1 hour 45 minutes
+</td><td>After Task 4, when Parts 1 to 4 of the answer are written
+</td></tr>
+<tr><td>3
+</td><td>5 to 7
+</td><td>2 to 2.5 hours
+</td><td>The end. You can also stop after Task 5
+</td></tr>
+</table></div>
+<h2 id="scenario">Scenario</h2>
+<p>It is Tuesday 9 February 2027, 09:30, at Gulf Meridian Bank, a fictional bank in the UAE. IT Infrastructure has sent one sentence for the next board paper: "97 per cent of our servers run the January security updates."</p>
+<p>Mariam Qasim leads vulnerability management. She writes to you:</p>
+<blockquote><p>The scanner still finds the December version on servers that this report calls patched. I do not think that anybody is lying. But I will not put a number in front of the board that I cannot explain. Please find out what is true, and why the figure is different. Then write the plan that repairs it. I have to answer the CISO this week.</p>
+</blockquote>
+<p>The CISO is the chief information security officer, the most senior person responsible for security in the bank.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p><strong>Files.</strong> All seven are attached to this lab.</p>
+<div class="t"><table><tr><th>File
+</th><th>What it holds
+</th></tr>
+<tr><td><code>s07-console-report.txt</code>
+</td><td>The report with the 97 per cent, on one page, with its counting rules
+</td></tr>
+<tr><td><code>s07-messages.txt</code>
+</td><td>Six messages about the January updates. Read them first
+</td></tr>
+<tr><td><code>s07-servers.csv</code>
+</td><td>469 rows: every server that the bank knows
+</td></tr>
+<tr><td><code>s07-console.csv</code>
+</td><td>294 rows: what the patch console has in its own list
+</td></tr>
+<tr><td><code>s07-windows.csv</code>
+</td><td>306 rows: what was read from the Windows servers after a login
+</td></tr>
+<tr><td><code>s07-linux.csv</code>
+</td><td>114 rows: three packages of each Linux server, read after a login
+</td></tr>
+<tr><td><code>s07-software.csv</code>
+</td><td>99 rows: every copy of Java and Apache Tomcat found on the disks of the servers that have them
+</td></tr>
+</table></div>
+<p>The bank, its servers and all results are invented. Workstations and network devices are not part of this lab.</p>
+<h3 id="what-the-names-of-updates-mean">What the names of updates mean</h3>
+<p>Real Windows and Linux systems show a build number or a package release, as in Session 04. The updates of January 2027 did not exist when this course was written. So the files give each update a course name, such as <code>UPD-2027-01-A</code>: the year, the month and a letter for the product. <code>runs_update</code> = <code>UPD-2026-12-A</code> means: the running system has the build number of the December update. Windows updates are <strong>cumulative</strong>: each one holds all the earlier ones.</p>
+<h3 id="the-columns">The columns</h3>
+<div class="t"><table><tr><th>File
+</th><th>Columns
+</th></tr>
+<tr><td>Servers
+</td><td><code>host</code>, <code>operating_system</code>, <code>site</code>, <code>ring</code>, <code>criticality</code>, <code>exposure</code>, <code>service_owner</code>, <code>patching_team</code>, <code>patched_with</code> (the tool or the people that install updates), <code>january_update</code> (the update that this server should run)
+</td></tr>
+<tr><td>Console
+</td><td><code>host</code>, <code>agent_version</code>, <code>last_contact_utc</code>, <code>update</code>, <code>status</code>, <code>exit_code</code>, <code>ended_utc</code> (when the installation program ended)
+</td></tr>
+<tr><td>Windows
+</td><td><code>host</code>, <code>read_on</code>, <code>login</code>, <code>runs_update</code>, <code>last_start_utc</code>, <code>patch_agent</code>, <code>free_gb_on_c</code> (free space on drive C:)
+</td></tr>
+<tr><td>Linux
+</td><td><code>host</code>, <code>read_on</code>, <code>package</code>, <code>newest_from_the_distribution</code>, <code>installed</code>, <code>in_use</code> (what the running system uses), <code>on_hold_since</code>
+</td></tr>
+<tr><td>Software
+</td><td><code>host</code>, <code>product</code>, <code>folder</code>, <code>from_update</code>, <code>in_list_of_programs</code>, <code>used_by_a_running_program</code>
+</td></tr>
+</table></div>
+<ul><li><strong>Agent:</strong> the small program of the patch console on each server.
+</li>
+<li><strong>On hold:</strong> an administrator told the package tool not to change this package.
+</li>
+<li><strong>UTC:</strong> the world's common time. Local time (GST) is four hours later.
+</li>
+<li><strong>Exit code:</strong> the number with which an installation program ends. Here: 0 is success, 3010 is success and a restart is required, 112 is not enough space on the disk, and 1618 is another installation already in progress. Code 1618 comes from the Windows Installer, the part of Windows that installs programs. The invented console of this lab passes on each code as it receives it.
+</li>
+</ul>
+<h3 id="the-banks-rules-for-this-lab">The bank's rules for this lab</h3>
+<p><strong>Three states.</strong> A server is:</p>
+<ul><li><strong>proved</strong> if evidence that was read on the server shows that it runs its January update. For Linux, all three packages must be the newest from the distribution, installed and in use;
+</li>
+<li><strong>missing</strong> if a fact shows that the January update is not there or is not in use;
+</li>
+<li><strong>unknown</strong> if no fact decides.
+</li>
+</ul>
+<p><strong>The rule that decides.</strong> The states proved and missing both need a reading with a date, or a window that proves it. A window can prove that an update is missing: nobody can install an update in a window that ended before the update was released. Without a reading and without such a window, the server is unknown, even if you have a strong suspicion.</p>
+<p>A tool's status, an exit code, a message and a letter are not evidence that a server is proved. But a message or a letter may tell you the date of a window.</p>
+<p><strong>What nobody else may do.</strong> Only the vendor may change the vendor-managed servers, and only in its own windows. The bank has no login to them.</p>
+<p><strong>Fix by.</strong> Every flaw that the January updates close is rated Medium, has an EPSS value below 0.10 and is not on the KEV list. By the bank's priority rule of Session 05 this gives:</p>
+<div class="t"><table><tr><th>Server
+</th><th>Class
+</th><th>Clock started
+</th><th>Fix and prove by
+</th></tr>
+<tr><td><code>Critical</code> or <code>not rated</code>
+</td><td>P3, 30 days
+</td><td>12 January 2027
+</td><td>11 February 2027
+</td></tr>
+<tr><td>All others
+</td><td>P4, 90 days
+</td><td>12 January 2027
+</td><td>12 April 2027
+</td></tr>
+<tr><td>Java and Tomcat on the application and general servers
+</td><td>P4, 90 days
+</td><td>Java 19 January, Tomcat 12 January 2027
+</td><td>Java 19 April, Tomcat 12 April 2027
+</td></tr>
+</table></div>
+<p>If two servers have the same date, the one with <code>exposure</code> = <code>internet</code> goes first.</p>
+<p><strong>Next windows</strong> (GST). A repair of the January update in one of these windows is already approved.</p>
+<div class="t"><table><tr><th>Servers
+</th><th>Next windows
+</th><th>Limit
+</th></tr>
+<tr><td>Windows servers that the bank patches, except the servers in the next two rows
+</td><td>Wed 10 February, 01:05 to 04:05 (tonight); Wed 17 February; Wed 24 February; Wed 3 March, same hours
+</td><td>One domain controller of a site at a time
+</td></tr>
+<tr><td>Test servers (ring R0)
+</td><td>Any working day, 08:00 to 17:00
+</td><td>None
+</td></tr>
+<tr><td>Payments servers
+</td><td>Sun 7 March, 00:00 to 04:00
+</td><td>One at a time
+</td></tr>
+<tr><td>Web servers, name servers
+</td><td>Fri 12 February, 02:00 to 04:00; Fri 19 February, same hours
+</td><td>Half of a group at once
+</td></tr>
+<tr><td>Core banking servers (<code>cbs-</code>)
+</td><td>Sun 7 March, 00:00 to 04:00
+</td><td>One at a time
+</td></tr>
+<tr><td>Vendor-managed servers
+</td><td>Sat 13 February, 18:00 to 24:00
+</td><td>The vendor does the work. It installs every update released up to 10 February
+</td></tr>
+</table></div>
+<ul><li><strong>The special row wins.</strong> If a server fits two rows, the row that names its own kind counts. So a payments server has only the windows of the row "Payments servers".
+</li>
+<li><strong>Working days are Monday to Friday,</strong> and they begin at 08:00.
+</li>
+<li><strong>Another date</strong> needs the change manager, Dina Khoury, the service owner and 3 working days of notice. If you ask today, these are 10, 11 and 12 February. The first possible night starts in the evening of Friday 12 February.
+</li>
+<li><strong>The February update</strong> is released tonight at 22:00. It reaches the Windows rings on 10 February (R0), 17 February (R1), 24 February (R2) and 3 March (R3).
+</li>
+<li><strong>An exception</strong> is a written permission to miss a date. For P3 and P4, the service owner and Mariam Qasim sign it together, for at most 90 and 180 days.
+</li>
+<li><strong>The check</strong> after a window is a scan with a login, on the first working day that begins after the window has ended. A window that ends at 04:05 on a Wednesday is checked on the same Wednesday. A window on a Sunday is checked on Monday.
+</li>
+<li><strong>Free space.</strong> The bank wants at least 20 GB free on drive C: before it starts a Windows update. This is its own figure, the same as in Session 04, and it applies in this lab.
+</li>
+<li><strong>The ring rule.</strong> The next ring starts only if at least 95 per cent of the servers of the ring before it have passed the check and no major incident caused by the update is open. The files of this lab name no such incident, so here the count decides. A server passes if it runs the update after the restart. If a ring does not pass, the change manager stops the run.
+</li>
+</ul>
+<p><strong>Who does what.</strong> Faisal Darwish leads the Server team, and Khalid Aziz leads the Linux team. For other teams write, for example, "lead of Directory services". IT Infrastructure is the temporary owner of the five servers without an owner. In the file they have <code>patched_with</code> = <code>nothing</code>.</p>
+<h2 id="tasks">Tasks</h2>
+<h3 id="task-1-prepare-the-workbook">Task 1. Prepare the workbook</h3>
+<ol><li>Read <code>s07-console-report.txt</code> and <code>s07-messages.txt</code> in a text editor.
+</li>
+<li>Open <code>s07-servers.csv</code> in Excel or LibreOffice Calc. If a window asks about the separator, choose the comma. <strong>If your computer writes 0,5 and not 0.5,</strong> set the point as the decimal sign before you open the files. In Excel, look for "Use system separators" in the options and turn it off. In LibreOffice, choose "English (USA)" as the language in the import window. <strong>In LibreOffice, always tick "Detect special numbers" in the same window.</strong> Without it, the dates arrive as text.
+</li>
+<li>Save it at once as a new workbook, for example <code>lab07.xlsx</code>. <strong>Do not save over the CSV file.</strong> Name the sheet <code>servers</code>.
+</li>
+<li>Add four sheets: <code>console</code>, <code>windows</code>, <code>linux</code> and <code>software</code>. Open each of the other CSV files, copy all its cells and paste them into cell A1 of its sheet.
+</li>
+</ol>
+<p>If your spreadsheet uses semicolons between the parts of a formula, replace each comma in the formulas below with a semicolon.</p>
+<p><strong>Check that everything has arrived.</strong> Type each formula into an empty cell far to the right, for example in column Z of the sheet <code>servers</code>:</p>
+<div class="t"><table><tr><th>Formula
+</th><th>Result
+</th></tr>
+<tr><td><code>=COUNTA(servers!A2:A470)</code>
+</td><td>469
+</td></tr>
+<tr><td><code>=COUNTA(console!A2:A295)</code>
+</td><td>294
+</td></tr>
+<tr><td><code>=COUNTA(windows!A2:A307)</code>
+</td><td>306
+</td></tr>
+<tr><td><code>=COUNTA(linux!A2:A115)</code>
+</td><td>114
+</td></tr>
+<tr><td><code>=COUNTA(software!A2:A100)</code>
+</td><td>99
+</td></tr>
+<tr><td><code>=COUNT(console!C2:C295)</code>
+</td><td>294
+</td></tr>
+</table></div>
+<p>If the last formula gives 0, your spreadsheet has read the times as text. Close the file and open the CSV again as in step 2.</p>
+<p><strong>Checkpoint: make the 97 per cent yourself.</strong> These two formulas follow the report's own rules:</p>
+<ul><li><code>=COUNTIFS(console!C:C,"&gt;="&amp;DATE(2027,1,26),console!E:E,"Installed")</code> gives 268.
+</li>
+<li><code>=COUNTIFS(console!C:C,"&gt;="&amp;DATE(2027,1,26))</code> gives 276.
+</li>
+</ul>
+<p>And 268 ÷ 276 is 97.1 per cent. So the report has no error in its arithmetic. Your job is to find out what these two numbers are.</p>
+<h3 id="task-2-find-the-true-state-of-every-server">Task 2. Find the true state of every server</h3>
+<p>First add one column to the sheet <code>linux</code>. Type <code>gap</code> in H1 and this formula in H2, and copy it down to H115:</p>
+<p><code>=IF(AND(E2=D2,F2=D2),0,1)</code></p>
+<p>Then add these columns to the sheet <code>servers</code>, and copy the formulas down to row 470:</p>
+<div class="t"><table><tr><th>Column
+</th><th>Heading
+</th><th>Formula in row 2
+</th></tr>
+<tr><td>K
+</td><td><code>runs</code>
+</td><td><code>=IF(COUNTIF(windows!A:A,A2)=1,INDEX(windows!D:D,MATCH(A2,windows!A:A,0))&amp;"","")</code>
+</td></tr>
+<tr><td>L
+</td><td><code>linux_gaps</code>
+</td><td><code>=COUNTIFS(linux!A:A,A2,linux!H:H,1)</code>
+</td></tr>
+<tr><td>M
+</td><td><code>first_state</code>
+</td><td><code>=IF(K2=J2,"proved",IF(K2&lt;&gt;"","missing",IF(COUNTIF(linux!A:A,A2)=0,"unknown",IF(L2=0,"proved","missing"))))</code>
+</td></tr>
+<tr><td>N
+</td><td><code>state</code>
+</td><td>Copy column M and paste it here as <strong>values</strong> ("Paste special", then "Values")
+</td></tr>
+</table></div>
+<p><strong>Checkpoint.</strong> <code>=COUNTIF(M2:M470,"unknown")</code> must give 128.</p>
+<p>A formula cannot read a letter or a contract. Filter column N for <code>unknown</code> and look at the 128 servers. They are of more than one kind. For each kind, use the rule that decides. If it gives <code>missing</code>, write <code>missing</code> over <code>unknown</code> in column N.</p>
+<p>Take care with the filter. Type the word into the cells that you see, or type it once and fill it down over the visible cells. Do not paste a block of cells: a paste can also write into the hidden rows. Then remove the filter and test your work:</p>
+<ul><li><code>=COUNTIF(M2:M470,"proved")-COUNTIF(N2:N470,"proved")</code> must give 0.
+</li>
+<li><code>=COUNTIF(N2:N470,"missing")-COUNTIF(M2:M470,"missing")</code> must give the number of servers that you changed.
+</li>
+</ul>
+<p>From now on, use column N. It holds values, so it does not change if you change column M or a sheet behind it. If you correct something there, correct column N by hand.</p>
+<p>Then write down:</p>
+<ol><li>How many of the 469 servers are proved, missing and unknown.
+</li>
+<li>The share that is proved. Show the arithmetic. Then give the highest share that is possible if every unknown server turns out to be good.
+</li>
+<li>The same three counts for each of these four kinds: patched with Meridian Patch, patched by the vendor, Linux, and without an owner. Use the column <code>patched_with</code> for the first two. "Linux" means the 38 servers of the Linux team (<code>patching_team</code> = <code>Linux</code>). "Without an owner" means the five servers with <code>patched_with</code> = <code>nothing</code>. Two of these five run Linux too, but they do not belong to the Linux team.
+</li>
+</ol>
+<p><strong>You can stop here for today.</strong> Save the workbook.</p>
+<h3 id="task-3-find-out-why">Task 3. Find out why</h3>
+<p>Add these columns to the sheet <code>servers</code>:</p>
+<div class="t"><table><tr><th>Column
+</th><th>Heading
+</th><th>Formula in row 2
+</th></tr>
+<tr><td>O
+</td><td><code>counted_as</code>
+</td><td><code>=IF(COUNTIF(console!A:A,A2)=0,"not in the list",IF(INDEX(console!C:C,MATCH(A2,console!A:A,0))&lt;DATE(2027,1,26),"no contact",INDEX(console!E:E,MATCH(A2,console!A:A,0))))</code>
+</td></tr>
+<tr><td>P
+</td><td><code>ended</code>
+</td><td><code>=IF(COUNTIF(console!A:A,A2)=0,"",INDEX(console!G:G,MATCH(A2,console!A:A,0)))</code>
+</td></tr>
+<tr><td>Q
+</td><td><code>last_start</code>
+</td><td><code>=IF(COUNTIF(windows!A:A,A2)=0,"",INDEX(windows!E:E,MATCH(A2,windows!A:A,0)))</code>
+</td></tr>
+<tr><td>R
+</td><td><code>started_after</code>
+</td><td><code>=IF(OR(N(P2)=0,N(Q2)=0),"no time",IF(Q2&gt;P2,"yes","no"))</code>
+</td></tr>
+</table></div>
+<p>Format columns P and Q as date and time. An empty time can show as 0 or as a day in 1899 or 1900: read it as "no time". Column R compares the two times for you: <code>yes</code> means that the server started again after the installation program had ended. You need P, Q and R only for servers whose status is <code>Installed</code>.</p>
+<p><strong>P and Q are in UTC, and the windows on this page are in GST.</strong> Add four hours before you compare a time with a window.</p>
+<p><strong>First, the 268 servers.</strong> Filter column O for <code>Installed</code>. How many of these servers are proved, missing and unknown in column N? This belongs to Part 2 of your answer.</p>
+<p><strong>Windows servers patched with Meridian Patch.</strong> Filter for <code>patched_with</code> = <code>Meridian Patch</code> and <code>state</code> = <code>missing</code>. Put every one of these servers into exactly one group, by what went wrong. Column O gives you a first division. It is not always enough: where the servers of one division do not all tell the same story, divide again. Use P, Q and R, and the columns of the sheets <code>console</code> and <code>windows</code>.</p>
+<p><strong>Linux servers.</strong> Work on the sheet <code>linux</code> with <code>gap</code> = 1. Group the rows by what went wrong. Then count the servers, and not the rows.</p>
+<p>For each group write:</p>
+<ul><li>what went wrong, in one sentence;
+</li>
+<li>how many servers, and their names (a range such as FS01 to FS04 is enough);
+</li>
+<li>the facts that show it, for one server of the group, with its values;
+</li>
+<li>what the servers of the group have in common, if you see something. Write "likely" if the files do not prove it.
+</li>
+</ul>
+<p>Then answer three questions:</p>
+<ol><li>Which servers run the January update although the report does not count them, or counts them as failed? How many are there, and what does this say about the report?
+</li>
+<li>Look at every row of the sheet <code>linux</code> with a date in <code>on_hold_since</code>. What does each hold cost the bank today, and what should happen with it?
+</li>
+<li>Which servers patched with Meridian Patch are still unknown, why, and what do you ask for?
+</li>
+</ol>
+<h3 id="task-4-look-at-java-and-tomcat">Task 4. Look at Java and Tomcat</h3>
+<p>The console does not look at these two products. The Server team updates them by hand. Read message 3 again. Then add two columns:</p>
+<ul><li>On the sheet <code>software</code>, type <code>old</code> in G1 and <code>=IF(ISNUMBER(SEARCH("2027-01",D2)),0,1)</code> in G2. Copy it down to G100.
+</li>
+<li>On the sheet <code>servers</code>, type <code>old_copies</code> in S1 and <code>=COUNTIFS(software!A:A,A2,software!G:G,1)</code> in S2. Copy it down to S470.
+</li>
+</ul>
+<ol><li>Is message 3 true? Check its three numbers against the file, and write what it leaves out.
+</li>
+<li>How many servers have at least one old copy? Divide them into kinds that need <strong>different</strong> work. For each kind write the servers, the work, and whether it is late today.
+</li>
+<li>Count the servers that are proved <strong>and</strong> have no old copy of Java or Tomcat: <code>=COUNTIFS(N2:N470,"proved",S2:S470,0)</code>. What share of the 469 is this?
+</li>
+</ol>
+<p><strong>This is a good place to stop.</strong> Save the workbook, and write Parts 1 to 4 of your answer while the rows are fresh in your mind.</p>
+<h3 id="task-5-find-what-is-urgent">Task 5. Find what is urgent</h3>
+<ol><li>Which servers with the date 11 February are not proved? Filter <code>criticality</code> for <code>Critical</code> and <code>not rated</code>, and <code>state</code> for everything except <code>proved</code>.
+</li>
+<li>Compare each of them with the next windows. Which can be repaired <strong>and</strong> proved by 11 February? Do not forget the check.
+</li>
+<li>For the others, say what you ask for, who signs it, and until when.
+</li>
+</ol>
+<h3 id="task-6-write-the-fix-plan">Task 6. Write the fix plan</h3>
+<p>Write the plan in <strong>at most 8 blocks</strong>. Together they must cover every group of Task 3, every kind of old copy of Task 4 and the servers that are unknown. Join groups if the same people do the same work, or work that is much alike. Put the blocks in the order in which the work should start. Each block has six short lines:</p>
+<ol><li><strong>Group:</strong> what is wrong, and on how many servers.
+</li>
+<li><strong>Owner:</strong> the person or team that does the work, and the service owner if a service stops.
+</li>
+<li><strong>Work:</strong> what they do first, and what they do so that it does not happen again next month.
+</li>
+<li><strong>Date:</strong> the window. If the February update repairs the group at no extra risk, you may wait for it. Say why the date allows this.
+</li>
+<li><strong>Safe stop:</strong> the size of the first batch, the result that stops the work, and the person who decides whether it goes on.
+</li>
+<li><strong>Proof:</strong> what must be read on the server before you count it as proved.
+</li>
+</ol>
+<p>This is a block from another company, so that you see the form and the length:</p>
+<blockquote><ol><li><strong>Group:</strong> the PDF reader is old on 40 office computers, because its licence ended in October.
+</li>
+<li><strong>Owner:</strong> the lead of the Endpoint team. The head of Finance, whose people use the program every day.
+</li>
+<li><strong>Work:</strong> first renew the licence, then install the new version. For next month: a reminder 60 days before a licence ends.
+</li>
+<li><strong>Date:</strong> Thursday 18 March after 17:00. The fix is due on 30 April, so there is time for a second evening.
+</li>
+<li><strong>Safe stop:</strong> 4 computers first. Stop if one of them cannot open and print a form. The lead of the Endpoint team decides.
+</li>
+<li><strong>Proof:</strong> the version of the program, read on each of the 40 computers on the next day.
+</li>
+</ol>
+</blockquote>
+<p>Choose work that fits the cause. "Install again" is not a plan for a server on which the installation will end in the same way.</p>
+<h3 id="task-7-correct-the-message">Task 7. Correct the message</h3>
+<ol><li>Write the text for the board paper that replaces message 1, in at most 120 words. It gives the true figure with its two numbers, says what is unknown, and says what happens next.
+</li>
+<li>Is message 5 right? Test it with the ring rule, column N and the times in column P, and begin with ring R0. The servers were read on 6 February. For this question, take that reading as the position on the day of each check. Write your count, what follows from it, and on which day somebody had to act.
+</li>
+<li>Write two rules for the monthly report, so that the same mistake cannot return.
+</li>
+</ol>
+<h2 id="what-to-submit">What to submit</h2>
+<p>Submit the lab of this session before you open the next session. Later sessions show results of earlier labs.</p>
+<p>Copy the template from "Lab 07 deliverable" into your answer and fill in every line. It has seven parts:</p>
+<ol><li>The report: how the 97 per cent was made, and what is wrong with it as an answer.
+</li>
+<li>The true position, from Task 2.
+</li>
+<li>The causes, from Task 3.
+</li>
+<li>Java and Tomcat, from Task 4.
+</li>
+<li>What is urgent, from Task 5.
+</li>
+<li>The fix plan, from Task 6.
+</li>
+<li>The corrected message, from Task 7.
+</li>
+</ol>
+<p>One answer holds at most 20,000 characters, counting spaces and line ends, and no attachment. Keep yours under 18,000. Do not paste the 469 rows, and do not submit the workbook.</p>
+<h2 id="references">References</h2>
+<ul><li><em>Error codes</em> (Windows Installer), Microsoft: <a href="https://learn.microsoft.com/en-us/windows/win32/msi/error-codes">https://learn.microsoft.com/en-us/windows/win32/msi/error-codes</a>
+</li>
+<li><em>UpdateInstallationState</em>, Microsoft: <a href="https://learn.microsoft.com/en-us/previous-versions/windows/desktop/ms752934%28v=vs.85%29">https://learn.microsoft.com/en-us/previous-versions/windows/desktop/ms752934%28v=vs.85%29</a>
+</li>
+<li><em>apt-mark</em>, Debian manual pages: <a href="https://manpages.debian.org/trixie/apt/apt-mark.8.en.html">https://manpages.debian.org/trixie/apt/apt-mark.8.en.html</a>
+</li>
+<li><em>NIST SP 800-40 Rev. 4: Guide to Enterprise Patch Management Planning</em> (April 2022), National Institute of Standards and Technology: <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">https://csrc.nist.gov/pubs/sp/800/40/r4/final</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S07-L05.html">← S07-L05 — Automation that knows when to stop</a><a href="S08-L01.html">S08-L01 — Who patches what in the cloud →</a></nav></main></body></html>

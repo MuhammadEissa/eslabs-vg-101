@@ -1,0 +1,100 @@
+host,product,folder,from_update,in_list_of_programs,used_by_a_running_program
+GMB-APP01,Java,C:\Program Files\Java,UPD-2026-10-J,yes,yes
+GMB-APP01,Apache Tomcat,D:\Tomcat,UPD-2027-01-T,yes,yes
+GMB-APP02,Java,C:\Program Files\Java,UPD-2026-10-J,yes,yes
+GMB-APP02,Apache Tomcat,D:\Tomcat,UPD-2027-01-T,yes,yes
+GMB-APP03,Java,C:\Program Files\Java,UPD-2026-10-J,yes,yes
+GMB-APP03,Apache Tomcat,D:\Tomcat,UPD-2027-01-T,yes,yes
+GMB-APP04,Java,C:\Program Files\Java,UPD-2026-10-J,yes,yes
+GMB-APP04,Apache Tomcat,D:\Tomcat-old,UPD-2026-11-T,no,yes
+GMB-APP04,Apache Tomcat,D:\Tomcat,UPD-2027-01-T,yes,no
+GMB-APP05,Java,C:\Program Files\Java,UPD-2026-10-J,yes,yes
+GMB-APP05,Apache Tomcat,D:\Tomcat,UPD-2027-01-T,yes,yes
+GMB-APP06,Java,C:\Program Files\Java,UPD-2026-10-J,yes,yes
+GMB-APP06,Apache Tomcat,D:\Tomcat,UPD-2027-01-T,yes,yes
+GMB-APP07,Java,C:\Program Files\Java,UPD-2026-10-J,yes,yes
+GMB-APP07,Apache Tomcat,D:\Tomcat,UPD-2027-01-T,yes,yes
+GMB-APP08,Java,C:\Program Files\Java,UPD-2026-10-J,yes,yes
+GMB-APP08,Apache Tomcat,D:\Tomcat,UPD-2027-01-T,yes,yes
+GMB-APP09,Java,C:\Program Files\Java,UPD-2026-10-J,yes,yes
+GMB-APP09,Apache Tomcat,D:\Tomcat-old,UPD-2026-11-T,no,yes
+GMB-APP09,Apache Tomcat,D:\Tomcat,UPD-2027-01-T,yes,no
+GMB-APP10,Java,C:\Program Files\Java,UPD-2026-10-J,yes,yes
+GMB-APP10,Apache Tomcat,D:\Tomcat,UPD-2027-01-T,yes,yes
+GMB-APP11,Java,C:\Program Files\Java,UPD-2026-10-J,yes,yes
+GMB-APP11,Apache Tomcat,D:\Tomcat,UPD-2027-01-T,yes,yes
+GMB-APP12,Java,C:\Program Files\Java,UPD-2026-10-J,yes,yes
+GMB-APP12,Apache Tomcat,D:\Tomcat,UPD-2027-01-T,yes,yes
+GMB-SRV001,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV002,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV003,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV004,Java,C:\Program Files\Java,UPD-2027-01-J,yes,no
+GMB-SRV004,Java,C:\Apps\FormPrint\jre,UPD-2026-10-J,no,yes
+GMB-SRV005,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV006,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV007,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV008,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV009,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV010,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV011,Java,C:\Program Files\Java,UPD-2027-01-J,yes,no
+GMB-SRV011,Java,C:\Apps\FormPrint\jre,UPD-2026-10-J,no,yes
+GMB-SRV012,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV013,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV014,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV014,Java,C:\Apps\ArchiveViewer\jre,UPD-2027-01-J,no,yes
+GMB-SRV015,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV016,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV017,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV018,Java,C:\Program Files\Java,UPD-2027-01-J,yes,no
+GMB-SRV018,Java,C:\Apps\FormPrint\jre,UPD-2026-10-J,no,yes
+GMB-SRV019,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV020,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV021,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV022,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV023,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV024,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV025,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV026,Java,C:\Program Files\Java,UPD-2027-01-J,yes,no
+GMB-SRV026,Java,C:\Apps\FormPrint\jre,UPD-2026-10-J,no,yes
+GMB-SRV027,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV028,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV029,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV030,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV031,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV032,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV033,Java,C:\Program Files\Java,UPD-2027-01-J,yes,no
+GMB-SRV033,Java,C:\Apps\FormPrint\jre,UPD-2026-10-J,no,yes
+GMB-SRV034,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV035,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV036,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV037,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV038,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV039,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV040,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV041,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV041,Java,D:\Old\java,UPD-2026-07-J,no,no
+GMB-SRV042,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV043,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV044,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV045,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV046,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV047,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV047,Java,D:\Old\java,UPD-2026-07-J,no,no
+GMB-SRV048,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV049,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV050,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV051,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV052,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV052,Java,C:\Apps\ArchiveViewer\jre,UPD-2027-01-J,no,yes
+GMB-SRV053,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV054,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV055,Java,C:\Program Files\Java,UPD-2027-01-J,yes,no
+GMB-SRV055,Java,C:\Apps\FormPrint\jre,UPD-2026-10-J,no,yes
+GMB-SRV056,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV057,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV058,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV058,Java,D:\Old\java,UPD-2026-07-J,no,no
+GMB-SRV059,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV060,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV061,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes
+GMB-SRV062,Java,C:\Program Files\Java,UPD-2027-01-J,yes,yes

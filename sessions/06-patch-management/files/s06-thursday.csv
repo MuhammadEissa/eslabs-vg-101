@@ -1,0 +1,8 @@
+host,update_id,job_status,installed_at_utc,update_present,last_start_utc,programs_on_old_files
+web-01,UPD-2027-02-C,Installed,2027-02-11 22:19,UPD-2027-02-C,2027-02-11 22:27,none
+web-02,UPD-2027-02-C,Installed,2027-02-11 22:58,UPD-2027-02-C,2027-02-11 23:06,none
+web-17,UPD-2027-02-C,No answer,2027-02-11 22:21,UPD-2027-02-C,2027-02-11 22:30,none
+web-18,UPD-2027-02-C,Installed,2027-02-11 23:01,UPD-2027-02-C,2027-02-11 23:09,none
+sftp-01,UPD-2027-02-E,Installed,2027-02-11 22:24,UPD-2027-02-E,2027-01-14 22:33,none
+dns-01,UPD-2027-02-D,Installed,2027-02-11 22:16,UPD-2027-02-D,2027-01-14 22:41,none
+dns-02,UPD-2027-02-D,Installed,2027-02-11 22:49,UPD-2027-02-D,2027-01-14 23:12,named

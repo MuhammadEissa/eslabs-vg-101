@@ -1,0 +1,215 @@
+finding_id,host,patient_care,flaw,fix_id,rating,on_kev_list,first_seen,ticket_closed,proof,proof_date,state,note
+AF-20001,anh-file-01,no,File service: old sign-in method is on,AX-15,High,no,2026-03-09,none,none,none,open,nobody is named for this work
+AF-20002,anh-file-02,no,File service: old sign-in method is on,AX-15,High,no,2026-03-09,none,none,none,open,nobody is named for this work
+AF-20003,anh-file-03,no,File service: old sign-in method is on,AX-15,High,no,2026-03-09,none,none,none,open,nobody is named for this work
+AF-20004,anh-file-04,no,File service: old sign-in method is on,AX-15,High,no,2026-03-09,none,none,none,open,nobody is named for this work
+AF-20005,anh-pha-01,yes,Dispensing program: a stranger in the network can change orders,AX-14,Critical,yes,2026-03-17,none,none,none,with vendor,"known from a letter of the vendor, not from a scan"
+AF-20006,anh-pha-02,yes,Dispensing program: a stranger in the network can change orders,AX-14,Critical,yes,2026-03-17,none,none,none,with vendor,"known from a letter of the vendor, not from a scan"
+AF-20007,anh-pha-03,yes,Dispensing program: a stranger in the network can change orders,AX-14,Critical,yes,2026-03-17,none,none,none,with vendor,"known from a letter of the vendor, not from a scan"
+AF-20008,anh-pha-04,yes,Dispensing program: a stranger in the network can change orders,AX-14,Critical,yes,2026-03-17,none,none,none,with vendor,"known from a letter of the vendor, not from a scan"
+AF-20009,anh-srv-001,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-10-31,scan with login,2026-11-05,closed,
+AF-20010,anh-srv-003,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-09-23,scan with login,2026-10-12,closed,
+AF-20011,anh-srv-008,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-09-22,scan with login,2026-10-09,closed,
+AF-20012,anh-srv-009,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-10-25,scan with login,2026-11-03,closed,
+AF-20013,anh-srv-010,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-09-29,scan with login,2026-10-05,closed,
+AF-20014,anh-srv-014,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-10-03,scan with login,2026-10-04,closed,
+AF-20015,anh-srv-018,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-10-28,scan with login,2026-11-02,closed,
+AF-20016,anh-srv-024,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-10-04,scan with login,2026-10-10,closed,
+AF-20017,anh-srv-025,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-09-28,scan with login,2026-10-04,closed,
+AF-20018,anh-srv-027,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-09-28,scan with login,2026-10-04,closed,
+AF-20019,anh-srv-035,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-09-29,scan with login,2026-10-06,closed,
+AF-20020,anh-srv-036,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-09-20,scan with login,2026-10-08,closed,
+AF-20021,anh-srv-037,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-10-03,scan with login,2026-10-08,closed,
+AF-20022,anh-srv-038,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-10-03,scan with login,2026-10-04,closed,
+AF-20023,anh-srv-043,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-09-30,scan with login,2026-10-07,closed,
+AF-20024,anh-srv-045,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-09-22,scan with login,2026-10-04,closed,
+AF-20025,anh-srv-046,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-09-26,scan with login,2026-10-09,closed,
+AF-20026,anh-srv-050,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-09-20,scan with login,2026-10-04,closed,
+AF-20027,anh-srv-053,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-10-20,scan with login,2026-11-02,closed,
+AF-20028,anh-srv-057,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-10-26,scan with login,2026-11-04,closed,
+AF-20029,anh-srv-058,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-09-28,scan with login,2026-10-08,closed,
+AF-20030,anh-srv-064,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-09-23,scan with login,2026-10-09,closed,
+AF-20031,anh-srv-065,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-09-24,scan with login,2026-10-12,closed,
+AF-20032,anh-srv-066,yes,Remote help service: a stranger in the network can run code,AX-01,High,no,2026-09-14,2026-09-23,scan with login,2026-10-11,closed,
+AF-20033,anh-lab-01,yes,Result sending service: a stranger in the network can stop it,AX-07,High,no,2026-09-21,none,none,none,with vendor,"vendor informed 23 September, no date given"
+AF-20034,anh-lab-02,yes,Result sending service: a stranger in the network can stop it,AX-07,High,no,2026-09-21,none,none,none,with vendor,"vendor informed 23 September, no date given"
+AF-20035,anh-lab-03,yes,Result sending service: a stranger in the network can stop it,AX-07,High,no,2026-09-21,none,none,none,with vendor,"vendor informed 23 September, no date given"
+AF-20036,anh-lab-04,yes,Result sending service: a stranger in the network can stop it,AX-07,High,no,2026-09-21,none,none,none,with vendor,"vendor informed 23 September, no date given"
+AF-20037,anh-lab-05,yes,Result sending service: a stranger in the network can stop it,AX-07,High,no,2026-09-21,none,none,none,with vendor,"vendor informed 23 September, no date given"
+AF-20038,anh-lab-06,yes,Result sending service: a stranger in the network can stop it,AX-07,High,no,2026-09-21,none,none,none,with vendor,"vendor informed 23 September, no date given"
+AF-20039,anh-lab-07,yes,Result sending service: a stranger in the network can stop it,AX-07,High,no,2026-09-21,none,none,none,with vendor,"vendor informed 23 September, no date given"
+AF-20040,anh-lab-08,yes,Result sending service: a stranger in the network can stop it,AX-07,High,no,2026-09-21,none,none,none,with vendor,"vendor informed 23 September, no date given"
+AF-20041,anh-lab-09,yes,Result sending service: a stranger in the network can stop it,AX-07,High,no,2026-09-21,none,none,none,with vendor,"vendor informed 23 September, no date given"
+AF-20042,anh-lab-10,yes,Result sending service: a stranger in the network can stop it,AX-07,High,no,2026-09-21,none,none,none,with vendor,"vendor informed 23 September, no date given"
+AF-20043,anh-lab-11,yes,Result sending service: a stranger in the network can stop it,AX-07,High,no,2026-09-21,none,none,none,with vendor,"vendor informed 23 September, no date given"
+AF-20044,anh-lab-12,yes,Result sending service: a stranger in the network can stop it,AX-07,High,no,2026-09-21,none,none,none,with vendor,"vendor informed 23 September, no date given"
+AF-20045,anh-wks-auh-044,no,Old Windows: no updates since October 2025,AX-09,Critical,no,2026-09-28,none,none,none,accepted,exception EX-ANH-2025-004
+AF-20046,anh-wks-auh-045,no,Old Windows: no updates since October 2025,AX-09,Critical,no,2026-09-28,none,none,none,accepted,exception EX-ANH-2025-004
+AF-20047,anh-wks-auh-046,no,Old Windows: no updates since October 2025,AX-09,Critical,no,2026-09-28,none,none,none,accepted,exception EX-ANH-2025-004
+AF-20048,anh-wks-auh-047,no,Old Windows: no updates since October 2025,AX-09,Critical,no,2026-09-28,none,none,none,accepted,exception EX-ANH-2025-004
+AF-20049,anh-wks-auh-264,no,Old Windows: no updates since October 2025,AX-09,Critical,no,2026-09-28,none,none,none,accepted,exception EX-ANH-2025-004
+AF-20050,anh-wks-auh-265,no,Old Windows: no updates since October 2025,AX-09,Critical,no,2026-09-28,none,none,none,accepted,exception EX-ANH-2025-004
+AF-20051,anh-wks-auh-266,no,Old Windows: no updates since October 2025,AX-09,Critical,no,2026-09-28,none,none,none,accepted,exception EX-ANH-2025-004
+AF-20052,anh-wks-auh-267,no,Old Windows: no updates since October 2025,AX-09,Critical,no,2026-09-28,none,none,none,accepted,exception EX-ANH-2025-004
+AF-20053,anh-wks-auh-268,no,Old Windows: no updates since October 2025,AX-09,Critical,no,2026-09-28,none,none,none,accepted,exception EX-ANH-2025-004
+AF-20054,anh-wks-auh-269,no,Old Windows: no updates since October 2025,AX-09,Critical,no,2026-09-28,none,none,none,accepted,exception EX-ANH-2025-004
+AF-20055,anh-wks-auh-270,no,Old Windows: no updates since October 2025,AX-09,Critical,no,2026-09-28,none,none,none,accepted,exception EX-ANH-2025-004
+AF-20056,anh-wks-auh-271,no,Old Windows: no updates since October 2025,AX-09,Critical,no,2026-09-28,none,none,none,accepted,exception EX-ANH-2025-004
+AF-20057,anh-dc-01,no,Monitoring agent: a user can get full rights,AX-03,Critical,no,2026-10-05,2026-10-14,scan with login,2026-10-23,closed,
+AF-20058,anh-dc-02,no,Monitoring agent: a user can get full rights,AX-03,Critical,no,2026-10-05,2026-10-16,scan with login,2026-10-21,closed,
+AF-20059,anh-dc-03,no,Monitoring agent: a user can get full rights,AX-03,Critical,no,2026-10-05,2026-10-18,scan with login,2026-10-26,closed,
+AF-20060,anh-dc-04,no,Monitoring agent: a user can get full rights,AX-03,Critical,no,2026-10-05,2026-10-18,scan with login,2026-10-24,closed,
+AF-20061,anh-dc-05,no,Monitoring agent: a user can get full rights,AX-03,Critical,no,2026-10-05,2026-10-14,scan with login,2026-10-26,closed,
+AF-20062,anh-dc-06,no,Monitoring agent: a user can get full rights,AX-03,Critical,no,2026-10-05,2026-10-17,scan with login,2026-10-24,closed,
+AF-20063,anh-img-01,yes,Image archive service: a user can read images of others,AX-08,High,no,2026-10-05,none,none,none,with vendor,vendor will do it at the visit of 20 March 2027
+AF-20064,anh-img-02,yes,Image archive service: a user can read images of others,AX-08,High,no,2026-10-05,none,none,none,with vendor,vendor will do it at the visit of 20 March 2027
+AF-20065,anh-img-03,yes,Image archive service: a user can read images of others,AX-08,High,no,2026-10-05,none,none,none,with vendor,vendor will do it at the visit of 20 March 2027
+AF-20066,anh-img-04,yes,Image archive service: a user can read images of others,AX-08,High,no,2026-10-05,none,none,none,with vendor,vendor will do it at the visit of 20 March 2027
+AF-20067,anh-img-05,yes,Image archive service: a user can read images of others,AX-08,High,no,2026-10-05,none,none,none,with vendor,vendor will do it at the visit of 20 March 2027
+AF-20068,anh-img-06,yes,Image archive service: a user can read images of others,AX-08,High,no,2026-10-05,none,none,none,with vendor,vendor will do it at the visit of 20 March 2027
+AF-20069,anh-img-07,yes,Image archive service: a user can read images of others,AX-08,High,no,2026-10-05,none,none,none,with vendor,vendor will do it at the visit of 20 March 2027
+AF-20070,anh-img-08,yes,Image archive service: a user can read images of others,AX-08,High,no,2026-10-05,none,none,none,with vendor,vendor will do it at the visit of 20 March 2027
+AF-20071,anh-img-09,yes,Image archive service: a user can read images of others,AX-08,High,no,2026-10-05,none,none,none,with vendor,vendor will do it at the visit of 20 March 2027
+AF-20072,anh-srv-071,yes,Report service: a user can read files of others,AX-02,High,no,2026-10-12,2026-11-03,scan without login,2026-11-03,closed,
+AF-20073,anh-srv-072,yes,Report service: a user can read files of others,AX-02,High,no,2026-10-12,2026-11-03,scan without login,2026-11-03,closed,
+AF-20074,anh-srv-073,yes,Report service: a user can read files of others,AX-02,High,no,2026-10-12,2026-11-03,scan without login,2026-11-03,closed,
+AF-20075,anh-srv-077,yes,Report service: a user can read files of others,AX-02,High,no,2026-10-12,2026-11-03,scan without login,2026-11-03,closed,
+AF-20076,anh-srv-079,yes,Report service: a user can read files of others,AX-02,High,no,2026-10-12,2026-11-03,scan without login,2026-11-03,closed,
+AF-20077,anh-srv-081,yes,Report service: a user can read files of others,AX-02,High,no,2026-10-12,2026-11-03,scan without login,2026-11-03,closed,
+AF-20078,anh-srv-084,yes,Report service: a user can read files of others,AX-02,High,no,2026-10-12,2026-11-03,scan without login,2026-11-03,closed,
+AF-20079,anh-srv-086,yes,Report service: a user can read files of others,AX-02,High,no,2026-10-12,2026-11-03,scan without login,2026-11-03,closed,
+AF-20080,anh-srv-087,yes,Report service: a user can read files of others,AX-02,High,no,2026-10-12,2026-11-03,scan without login,2026-11-03,closed,
+AF-20081,anh-srv-092,yes,Report service: a user can read files of others,AX-02,High,no,2026-10-12,2026-11-03,scan without login,2026-11-03,closed,
+AF-20082,anh-srv-093,yes,Report service: a user can read files of others,AX-02,High,no,2026-10-12,2026-11-03,scan without login,2026-11-03,closed,
+AF-20083,anh-srv-096,yes,Report service: a user can read files of others,AX-02,High,no,2026-10-12,2026-11-03,scan without login,2026-11-03,closed,
+AF-20084,anh-srv-097,yes,Report service: a user can read files of others,AX-02,High,no,2026-10-12,2026-11-03,scan without login,2026-11-03,closed,
+AF-20085,anh-srv-098,yes,Report service: a user can read files of others,AX-02,High,no,2026-10-12,2026-11-03,scan without login,2026-11-03,closed,
+AF-20086,anh-srv-100,yes,Report service: a user can read files of others,AX-02,High,no,2026-10-12,2026-11-03,scan without login,2026-11-03,closed,
+AF-20087,anh-srv-102,yes,Report service: a user can read files of others,AX-02,High,no,2026-10-12,2026-11-03,scan without login,2026-11-03,closed,
+AF-20088,anh-srv-109,yes,Report service: a user can read files of others,AX-02,High,no,2026-10-12,2026-11-03,scan without login,2026-11-03,closed,
+AF-20089,anh-srv-110,yes,Report service: a user can read files of others,AX-02,High,no,2026-10-12,2026-11-03,scan without login,2026-11-03,closed,
+AF-20090,anh-wks-auh-198,yes,Image viewer: a file can run code,AX-06,High,no,2026-10-26,none,none,none,open,old version came with the new setup of 19 October
+AF-20091,anh-wks-auh-199,yes,Image viewer: a file can run code,AX-06,High,no,2026-10-26,none,none,none,open,old version came with the new setup of 19 October
+AF-20092,anh-wks-auh-200,yes,Image viewer: a file can run code,AX-06,High,no,2026-10-26,none,none,none,open,old version came with the new setup of 19 October
+AF-20093,anh-wks-auh-201,yes,Image viewer: a file can run code,AX-06,High,no,2026-10-26,none,none,none,open,old version came with the new setup of 19 October
+AF-20094,anh-wks-auh-202,yes,Image viewer: a file can run code,AX-06,High,no,2026-10-26,none,none,none,open,old version came with the new setup of 19 October
+AF-20095,anh-wks-auh-203,yes,Image viewer: a file can run code,AX-06,High,no,2026-10-26,none,none,none,open,old version came with the new setup of 19 October
+AF-20096,anh-wks-auh-204,yes,Image viewer: a file can run code,AX-06,High,no,2026-10-26,none,none,none,open,old version came with the new setup of 19 October
+AF-20097,anh-wks-auh-205,yes,Image viewer: a file can run code,AX-06,High,no,2026-10-26,none,none,none,open,old version came with the new setup of 19 October
+AF-20098,anh-wks-auh-206,yes,Image viewer: a file can run code,AX-06,High,no,2026-10-26,none,none,none,open,old version came with the new setup of 19 October
+AF-20099,anh-wks-auh-207,yes,Image viewer: a file can run code,AX-06,High,no,2026-10-26,none,none,none,open,old version came with the new setup of 19 October
+AF-20100,anh-wks-auh-208,yes,Image viewer: a file can run code,AX-06,High,no,2026-10-26,none,none,none,open,old version came with the new setup of 19 October
+AF-20101,anh-wks-auh-209,yes,Image viewer: a file can run code,AX-06,High,no,2026-10-26,none,none,none,open,old version came with the new setup of 19 October
+AF-20102,anh-wks-auh-210,yes,Image viewer: a file can run code,AX-06,High,no,2026-10-26,none,none,none,open,old version came with the new setup of 19 October
+AF-20103,anh-wks-auh-211,yes,Image viewer: a file can run code,AX-06,High,no,2026-10-26,none,none,none,open,old version came with the new setup of 19 October
+AF-20104,anh-wks-auh-038,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-14,scan with login,2026-12-03,closed,
+AF-20105,anh-wks-auh-051,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-18,scan with login,2026-11-28,closed,
+AF-20106,anh-wks-auh-054,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-15,scan with login,2026-12-03,closed,
+AF-20107,anh-wks-auh-061,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-13,scan with login,2026-11-27,closed,
+AF-20108,anh-wks-auh-065,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-14,scan with login,2026-11-25,closed,
+AF-20109,anh-wks-auh-066,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-12,scan with login,2026-11-25,closed,
+AF-20110,anh-wks-auh-082,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-21,scan with login,2026-12-20,closed,computer was off for weeks after the ticket
+AF-20111,anh-wks-auh-085,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-18,scan with login,2026-12-04,closed,
+AF-20112,anh-wks-auh-090,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-20,scan with login,2026-12-02,closed,
+AF-20113,anh-wks-auh-091,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-16,scan with login,2026-12-03,closed,
+AF-20114,anh-wks-auh-273,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-18,scan with login,2026-11-27,closed,
+AF-20115,anh-wks-auh-278,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-13,scan with login,2026-12-01,closed,
+AF-20116,anh-wks-auh-282,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-16,scan with login,2026-11-25,closed,
+AF-20117,anh-wks-auh-285,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-16,scan with login,2026-11-27,closed,
+AF-20118,anh-wks-auh-294,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-18,scan with login,2026-11-25,closed,
+AF-20119,anh-wks-auh-314,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-13,scan with login,2026-11-26,closed,
+AF-20120,anh-wks-auh-329,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-12,scan with login,2026-12-03,closed,
+AF-20121,anh-wks-auh-337,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-19,scan with login,2026-11-30,closed,
+AF-20122,anh-wks-auh-340,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-19,scan with login,2026-11-25,closed,
+AF-20123,anh-wks-auh-350,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-19,scan with login,2026-11-27,closed,
+AF-20124,anh-wks-auh-357,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-15,scan with login,2026-11-29,closed,
+AF-20125,anh-wks-auh-376,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-15,scan with login,2026-12-23,closed,computer was off for weeks after the ticket
+AF-20126,anh-wks-auh-383,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-16,scan with login,2026-11-24,closed,
+AF-20127,anh-wks-auh-387,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-12,scan with login,2026-12-18,closed,computer was off for weeks after the ticket
+AF-20128,anh-wks-auh-404,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-13,scan with login,2026-12-04,closed,
+AF-20129,anh-wks-auh-423,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-20,scan with login,2026-12-23,closed,computer was off for weeks after the ticket
+AF-20130,anh-wks-auh-424,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-19,scan with login,2026-11-24,closed,
+AF-20131,anh-wks-auh-426,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-18,scan with login,2026-12-01,closed,
+AF-20132,anh-wks-auh-430,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-19,scan with login,2026-12-03,closed,
+AF-20133,anh-wks-auh-460,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-19,scan with login,2026-11-28,closed,
+AF-20134,anh-wks-auh-461,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-20,scan with login,2026-12-02,closed,
+AF-20135,anh-wks-auh-474,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-16,scan with login,2026-11-24,closed,
+AF-20136,anh-wks-auh-476,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-15,scan with login,2026-11-27,closed,
+AF-20137,anh-wks-auh-478,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-21,scan with login,2026-11-28,closed,
+AF-20138,anh-wks-auh-494,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-19,scan with login,2026-12-05,closed,
+AF-20139,anh-wks-auh-498,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-17,scan with login,2026-11-28,closed,
+AF-20140,anh-wks-auh-500,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-18,scan with login,2026-12-02,closed,
+AF-20141,anh-wks-auh-501,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-18,scan with login,2026-12-02,closed,
+AF-20142,anh-wks-adm-005,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-17,scan with login,2026-11-24,closed,
+AF-20143,anh-wks-adm-010,no,Office browser: a web page can run code,AX-04,High,no,2026-11-09,2026-11-14,scan with login,2026-11-29,closed,
+AF-20144,anh-wks-auh-011,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20145,anh-wks-auh-016,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20146,anh-wks-auh-017,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20147,anh-wks-auh-026,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20148,anh-wks-auh-108,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20149,anh-wks-auh-112,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20150,anh-wks-auh-118,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20151,anh-wks-auh-128,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20152,anh-wks-auh-143,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20153,anh-wks-auh-149,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20154,anh-wks-auh-158,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20155,anh-wks-auh-171,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20156,anh-wks-auh-177,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20157,anh-wks-auh-194,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20158,anh-wks-aan-008,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20159,anh-wks-aan-013,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20160,anh-wks-aan-021,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20161,anh-wks-aan-022,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20162,anh-wks-aan-027,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20163,anh-wks-aan-039,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20164,anh-wks-aan-048,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20165,anh-wks-aan-050,yes,PDF reader: a file can run code,AX-05,High,no,2026-11-16,none,none,none,"installed, not restarted",new version starts with the next restart
+AF-20166,anh-fw-01,no,Firewall sign-in page: a stranger can get in,AX-11,Medium,yes,2026-12-09,none,none,none,open,"fix available since 7 December, needs a restart"
+AF-20167,anh-fw-02,no,Firewall sign-in page: a stranger can get in,AX-11,Medium,yes,2026-12-09,none,none,none,open,"fix available since 7 December, needs a restart"
+AF-20168,anh-wks-auh-040,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20169,anh-wks-auh-090,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20170,anh-wks-auh-292,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20171,anh-wks-auh-304,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20172,anh-wks-auh-313,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20173,anh-wks-auh-314,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20174,anh-wks-auh-316,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20175,anh-wks-auh-321,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20176,anh-wks-auh-340,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20177,anh-wks-auh-350,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20178,anh-wks-auh-359,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20179,anh-wks-auh-388,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20180,anh-wks-auh-390,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20181,anh-wks-auh-434,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20182,anh-wks-auh-455,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20183,anh-wks-auh-457,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20184,anh-wks-auh-458,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20185,anh-wks-auh-496,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20186,anh-wks-auh-501,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20187,anh-wks-adm-003,no,Meeting program: a link can run code,AX-12,High,no,2026-12-10,none,none,none,open,"update is in the tool, not sent yet"
+AF-20188,anh-bkp-01,no,Backup console: a stranger in the network can delete backups,AX-10,Critical,no,2026-12-14,none,none,none,open,fix available since 11 December
+AF-20189,anh-bkp-02,no,Backup console: a stranger in the network can delete backups,AX-10,Critical,no,2026-12-14,none,none,none,open,fix available since 11 December
+AF-20190,anh-bkp-03,no,Backup console: a stranger in the network can delete backups,AX-10,Critical,no,2026-12-14,none,none,none,open,fix available since 11 December
+AF-20191,anh-bkp-04,no,Backup console: a stranger in the network can delete backups,AX-10,Critical,no,2026-12-14,none,none,none,open,fix available since 11 December
+AF-20192,anh-bkp-05,no,Backup console: a stranger in the network can delete backups,AX-10,Critical,no,2026-12-14,none,none,none,open,fix available since 11 December
+AF-20193,anh-bkp-06,no,Backup console: a stranger in the network can delete backups,AX-10,Critical,no,2026-12-14,none,none,none,open,fix available since 11 December
+AF-20194,anh-bkp-07,no,Backup console: a stranger in the network can delete backups,AX-10,Critical,no,2026-12-14,none,none,none,open,fix available since 11 December
+AF-20195,anh-bkp-08,no,Backup console: a stranger in the network can delete backups,AX-10,Critical,no,2026-12-14,none,none,none,open,fix available since 11 December
+AF-20196,anh-bkp-09,no,Backup console: a stranger in the network can delete backups,AX-10,Critical,no,2026-12-14,none,none,none,open,fix available since 11 December
+AF-20197,anh-bkp-10,no,Backup console: a stranger in the network can delete backups,AX-10,Critical,no,2026-12-14,none,none,none,open,fix available since 11 December
+AF-20198,anh-bkp-11,no,Backup console: a stranger in the network can delete backups,AX-10,Critical,no,2026-12-14,none,none,none,open,fix available since 11 December
+AF-20199,anh-bkp-12,no,Backup console: a stranger in the network can delete backups,AX-10,Critical,no,2026-12-14,none,none,none,open,fix available since 11 December
+AF-20200,anh-bkp-13,no,Backup console: a stranger in the network can delete backups,AX-10,Critical,no,2026-12-14,none,none,none,open,fix available since 11 December
+AF-20201,anh-bkp-14,no,Backup console: a stranger in the network can delete backups,AX-10,Critical,no,2026-12-14,none,none,none,open,fix available since 11 December
+AF-20202,anh-clin-01,yes,Database component: a user can change data,AX-13,High,no,2026-12-16,none,none,none,open,"ward managers asked on 21 December, no reply"
+AF-20203,anh-clin-02,yes,Database component: a user can change data,AX-13,High,no,2026-12-16,none,none,none,open,"ward managers asked on 21 December, no reply"
+AF-20204,anh-clin-03,yes,Database component: a user can change data,AX-13,High,no,2026-12-16,none,none,none,open,"ward managers asked on 21 December, no reply"
+AF-20205,anh-clin-04,yes,Database component: a user can change data,AX-13,High,no,2026-12-16,none,none,none,open,"ward managers asked on 21 December, no reply"
+AF-20206,anh-clin-05,yes,Database component: a user can change data,AX-13,High,no,2026-12-16,none,none,none,open,"ward managers asked on 21 December, no reply"
+AF-20207,anh-clin-06,yes,Database component: a user can change data,AX-13,High,no,2026-12-16,none,none,none,open,"ward managers asked on 21 December, no reply"
+AF-20208,anh-clin-07,yes,Database component: a user can change data,AX-13,High,no,2026-12-16,none,none,none,open,"ward managers asked on 21 December, no reply"
+AF-20209,anh-clin-09,yes,Database component: a user can change data,AX-13,High,no,2026-12-16,none,none,none,open,"ward managers asked on 21 December, no reply"
+AF-20210,anh-clin-10,yes,Database component: a user can change data,AX-13,High,no,2026-12-16,none,none,none,open,"ward managers asked on 21 December, no reply"
+AF-20211,anh-clin-11,yes,Database component: a user can change data,AX-13,High,no,2026-12-16,none,none,none,open,"ward managers asked on 21 December, no reply"
+AF-20212,anh-clin-12,yes,Database component: a user can change data,AX-13,High,no,2026-12-16,none,none,none,open,"ward managers asked on 21 December, no reply"
+AF-20213,anh-clin-13,yes,Database component: a user can change data,AX-13,High,no,2026-12-16,none,none,none,open,"ward managers asked on 21 December, no reply"
+AF-20214,anh-clin-14,yes,Database component: a user can change data,AX-13,High,no,2026-12-16,none,none,none,open,"ward managers asked on 21 December, no reply"

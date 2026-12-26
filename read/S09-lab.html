@@ -1,0 +1,331 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 09 — An emergency in four releases | VG 101</title><meta name="description" content="Session 09: Emergencies and exceptions"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/09-emergencies-and-exceptions/lab.md">View on GitHub</a></div></div><main><p class="ses">Session 09: Emergencies and exceptions</p><h1>Lab 09 — An emergency in four releases</h1><p class="note">Submit your work on <a href="https://eslabs.academy/courses/vg-101">ESLabs Academy</a>. Your instructor marks it there.</p><section class="files"><h2>Files</h2><ul><li><a href="../sessions/09-emergencies-and-exceptions/files/s09-software.csv" download>Lab 09: programs on the Windows servers (CSV)</a></li><li><a href="../sessions/09-emergencies-and-exceptions/files/s09-connections.csv" download>Lab 09: connections inside the bank, February 2027 (CSV)</a></li><li><a href="../sessions/09-emergencies-and-exceptions/files/s09-release-1.txt" download>Lab 09: release 1, open at the start (TXT)</a></li><li><a href="../sessions/09-emergencies-and-exceptions/files/s09-release-2.txt" download>Lab 09: release 2, open after your answers to release 1 (TXT)</a></li><li><a href="../sessions/09-emergencies-and-exceptions/files/s09-release-3.txt" download>Lab 09: release 3, open after your answers to release 2 (TXT)</a></li><li><a href="../sessions/09-emergencies-and-exceptions/files/s09-release-3-data.csv" download>Lab 09: data file for release 3, open together with it (CSV)</a></li><li><a href="../sessions/09-emergencies-and-exceptions/files/s09-release-4.txt" download>Lab 09: release 4, open after your answers to release 3 (TXT)</a></li><li><a href="../sessions/09-emergencies-and-exceptions/worksheet.txt" download>Answer template (TXT)</a></li></ul></section><h2 id="objectives">Objectives</h2>
+<p>By the end of this lab you will be able to:</p>
+<ul><li><strong>VG101-S09-O1</strong> Decide when a vulnerability is an emergency
+</li>
+<li><strong>VG101-S09-O2</strong> Run the first 72 hours: find, contain, patch, look for compromise
+</li>
+<li><strong>VG101-S09-O3</strong> Choose and test compensating controls when no patch exists
+</li>
+<li><strong>VG101-S09-O4</strong> Write an exception with an owner, a reason and an end date
+</li>
+<li><strong>VG101-S09-O5</strong> Communicate under uncertainty
+</li>
+</ul>
+<p>Time: 5 to 6 hours, in two to four sittings. No scanner is needed.</p>
+<div class="t"><table><tr><th>Sitting
+</th><th>What you do
+</th><th>Time
+</th></tr>
+<tr><td>1
+</td><td>This page, the files, Release 1
+</td><td>90 to 105 minutes
+</td></tr>
+<tr><td>2
+</td><td>Release 2
+</td><td>60 to 70 minutes
+</td></tr>
+<tr><td>3
+</td><td>Release 3
+</td><td>65 to 80 minutes
+</td></tr>
+<tr><td>4
+</td><td>Release 4 and the look back
+</td><td>90 to 105 minutes
+</td></tr>
+</table></div>
+<p>You can do one release in each sitting, or two together. Stop <strong>between</strong> two releases, and not in the middle of one: write the answers to the release first, and leave the next file closed.</p>
+<h2 id="scenario">Scenario</h2>
+<p>You work for Gulf Meridian Bank, a fictional bank in the UAE. It is March 2027. You are the analyst on duty for vulnerabilities, and you report to Mariam Qasim, who leads vulnerability management.</p>
+<p>A call comes in on Monday morning. The story then goes on for three days. You receive it in four parts, called <strong>releases</strong>. Each release is one file. It tells you what people at the bank know at that moment, and it asks for your decisions.</p>
+<p>In real work, early information is often wrong or incomplete. The same is true here. You must decide with what you have, write down why, and correct yourself later. <strong>You are marked for your reasons, and not for a lucky guess.</strong></p>
+<p>The product, its maker and the vulnerability in this lab are invented. The id of the vulnerability, INV-2027-001, is an id of this course and not a CVE ID.</p>
+<p><strong>Two clocks.</strong> This lab has two kinds of time.</p>
+<ul><li><strong>Story time</strong> is the time at the bank, such as Monday 15 March, 07:30. It stands at the top of each release. When a question asks for a time, such as "until when do you wait for this person?", answer in story time.
+</li>
+<li><strong>Your own clock</strong> is the real time at your desk. You need it for two things: the time limit of a release, and one line in your log.
+</li>
+</ul>
+<p>A pause changes nothing in the story. If you go on two days later, the next release still begins at its own story time. The time limit counts only the minutes in which you work. When you come back, read your log first. This reading does not count.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p><strong>Files.</strong> All seven are attached to this lab.</p>
+<div class="t"><table><tr><th>File
+</th><th>When you open it
+</th></tr>
+<tr><td><code>s09-software.csv</code>
+</td><td>At the start
+</td></tr>
+<tr><td><code>s09-connections.csv</code>
+</td><td>At the start
+</td></tr>
+<tr><td><code>s09-release-1.txt</code>
+</td><td>At the start
+</td></tr>
+<tr><td><code>s09-release-2.txt</code>
+</td><td>When your answers to release 1 are written
+</td></tr>
+<tr><td><code>s09-release-3.txt</code>, together with <code>s09-release-3-data.csv</code>
+</td><td>When your answers to release 2 are written
+</td></tr>
+<tr><td><code>s09-release-4.txt</code>
+</td><td>When your answers to release 3 are written
+</td></tr>
+</table></div>
+<p>Nothing stops you from opening a file early. If you do, the lab becomes a reading exercise, and you lose the practice that you came for.</p>
+<h3 id="the-two-files-that-are-open-from-the-start">The two files that are open from the start</h3>
+<p><code>s09-software.csv</code> lists programs that wait for connections from other computers. The bank's scanner read them with a login on Saturday 13 March 2027, on the 306 Windows servers that the bank patches itself. Programs that do not wait for connections are in the list only if they belong to one of the same products. Vendor-managed servers are not in this file. The file is shortened for this lab. Other programs, such as those in the examples of the lessons, are not in it.</p>
+<div class="t"><table><tr><th>Column
+</th><th>Letter
+</th><th>Meaning
+</th></tr>
+<tr><td><code>host</code>
+</td><td>A
+</td><td>The server
+</td></tr>
+<tr><td><code>login</code>
+</td><td>B
+</td><td><code>ok</code>, or <code>refused</code> if the scanner could not sign in. Then the rest of the row is empty
+</td></tr>
+<tr><td><code>program</code>
+</td><td>C
+</td><td>The name that the program shows
+</td></tr>
+<tr><td><code>publisher</code>
+</td><td>D
+</td><td>The maker that the program names
+</td></tr>
+<tr><td><code>version</code>
+</td><td>E
+</td><td>The version, with a <code>v</code> in front
+</td></tr>
+<tr><td><code>main_file</code>
+</td><td>F
+</td><td>The file that runs
+</td></tr>
+<tr><td><code>listens_on_port</code>
+</td><td>G
+</td><td>The TCP port on which it waits. Empty if it does not wait
+</td></tr>
+<tr><td><code>read_on</code>
+</td><td>H
+</td><td>The day of the scan
+</td></tr>
+</table></div>
+<p><code>s09-connections.csv</code> shows who connected to whom inside the bank in February 2027. The internal firewall and the switches recorded it. It is an extract: it holds only some kinds of traffic.</p>
+<div class="t"><table><tr><th>Column
+</th><th>Letter
+</th><th>Meaning
+</th></tr>
+<tr><td><code>source_address</code>
+</td><td>A
+</td><td>The address that opened the connection. Addresses that begin with 10.99. belong to the bank's VPN
+</td></tr>
+<tr><td><code>source_host</code>
+</td><td>B
+</td><td>The name of this computer. Empty for the VPN
+</td></tr>
+<tr><td><code>destination_host</code>
+</td><td>C
+</td><td>The host that was asked
+</td></tr>
+<tr><td><code>port</code>
+</td><td>D
+</td><td>The TCP port on the destination
+</td></tr>
+<tr><td><code>days_used</code>
+</td><td>E
+</td><td>On how many days of February this connection was seen
+</td></tr>
+<tr><td><code>first_seen</code>, <code>last_seen</code>
+</td><td>F, G
+</td><td>The first and the last of these days
+</td></tr>
+</table></div>
+<p>A port is a numbered entrance on a host through which one program can receive messages.</p>
+<h3 id="open-the-files">Open the files</h3>
+<ol><li>Open each CSV file in a spreadsheet. Your spreadsheet must split the columns at the comma. If all text is in one column, use the import function and choose "comma" as the separator.
+</li>
+<li>Save each one as a spreadsheet file (<code>.xlsx</code> or <code>.ods</code>) under a new name. Do not save over the CSV file.
+</li>
+<li>Some countries write formulas with a semicolon in place of each comma. If a formula gives an error, try <code>;</code> in place of <code>,</code>.
+</li>
+<li>If you sort, select all columns first. Otherwise the rows are mixed up. A filter is safer: choose Data, then the filter command (Filter or AutoFilter). Useful columns to filter are <code>main_file</code> in <code>s09-software.csv</code> and <code>port</code> in <code>s09-connections.csv</code>.
+</li>
+</ol>
+<p><strong>Checkpoint.</strong> Type these formulas in an empty cell of the right file:</p>
+<div class="t"><table><tr><th>File
+</th><th>Formula
+</th><th>Result
+</th></tr>
+<tr><td><code>s09-software.csv</code>
+</td><td><code>=COUNTA(A2:A745)</code>
+</td><td>744
+</td></tr>
+<tr><td><code>s09-software.csv</code>
+</td><td><code>=COUNTIF(F2:F745,"hbagent.exe")</code>
+</td><td>305
+</td></tr>
+<tr><td><code>s09-connections.csv</code>
+</td><td><code>=COUNTA(C2:C390)</code>
+</td><td>389
+</td></tr>
+<tr><td><code>s09-connections.csv</code>
+</td><td><code>=COUNTIF(D2:D390,1433)</code>
+</td><td>12
+</td></tr>
+</table></div>
+<p>If a number differs, import the file again before you go on.</p>
+<h3 id="the-banks-rules-that-you-need">The bank's rules that you need</h3>
+<p>All of these rules are the bank's own choice. Other organisations choose other rules.</p>
+<p><strong>The priority rule of the bank.</strong></p>
+<ol><li><strong>Start.</strong>
+<ul><li>On the KEV list: <strong>P1</strong> on an internet-facing host, <strong>P2</strong> on an internal host.
+</li>
+<li>Otherwise, a CVSS score of 7.0 or more, <strong>or</strong> a missing CVSS score, <strong>or</strong> a missing EPSS value: <strong>P2</strong> on an internet-facing host, <strong>P3</strong> on an internal host.
+</li>
+<li>Anything else: <strong>P4</strong>.
+</li>
+</ul>
+</li>
+<li><strong>Raise by one class, once,</strong> if the EPSS value is 0.10 or more, or if the host's criticality is <code>Critical</code> or <code>not rated</code>. A raise never makes a P1.
+</li>
+</ol>
+<p>The KEV list is the list of known exploited vulnerabilities of CISA, an agency of the United States. It holds only flaws with a CVE ID. A declared emergency is always P1.</p>
+<p><strong>The emergency test of the bank.</strong> Declare an emergency when three things are true together:</p>
+<ul><li>(a) the flaw is on one of our hosts, or may be;
+</li>
+<li>(b) an attacker could use it before the normal plan would close it;
+</li>
+<li>(c) the damage could reach a Critical service, our customers or the control of other systems.
+</li>
+</ul>
+<p>"Not known" counts as "yes" until somebody has checked it. You propose an emergency to the vulnerability management lead, who takes the proposal to the CISO. The CISO, the most senior person responsible for security, declares it. The decision names a time at which people look at it again, and it can be ended.</p>
+<p><strong>An emergency change.</strong> The change manager and the CISO approve it by phone. It is written up within 1 working day.</p>
+<p><strong>The people on call, in this order.</strong> The SOC shift lead has already called you.</p>
+<ol><li>Mariam Qasim, vulnerability management lead
+</li>
+<li>Dina Khoury, change manager
+</li>
+<li>The CISO
+</li>
+</ol>
+<p>Each person has 30 minutes to answer before the next one is called. If somebody else calls for you, two calls may run at the same time. Dina Khoury and the CISO are both needed for an emergency change. The SOC is the team that watches for attacks, day and night. Karim Nassar leads it.</p>
+<p><strong>P1.</strong> The fix is due on day 3. Day 0 is the day on which the bank first saw the flaw. An exception for P1 is approved by the CISO. It starts on the due date and lasts at most 14 days.</p>
+<p><strong>How much a host matters.</strong> This is a part of the bank's host list, in the order of the names:</p>
+<div class="t"><table><tr><th>Hosts
+</th><th>What they do
+</th><th>Criticality
+</th></tr>
+<tr><td>GMB-APP01 to APP12
+</td><td>Run the core applications of the departments
+</td><td>High
+</td></tr>
+<tr><td>GMB-BKP01 to BKP03
+</td><td>Keep the backups of all servers
+</td><td>Critical
+</td></tr>
+<tr><td>GMB-DC01 to DC06
+</td><td>Domain controllers: check the sign-in of every user
+</td><td>Critical
+</td></tr>
+<tr><td>GMB-FS01 to FS46
+</td><td>Keep the files of the departments
+</td><td>High
+</td></tr>
+<tr><td>GMB-JMP01 to JMP04
+</td><td>Jump servers: administrators sign in there first, and then go on to the payments, core banking and card servers
+</td><td>High
+</td></tr>
+<tr><td>GMB-PAY01 to PAY04
+</td><td>Send and receive the payments of the customers
+</td><td>Critical
+</td></tr>
+<tr><td>GMB-RDS01 to RDS04
+</td><td>Remote desktop servers: give staff a Windows desktop over the network
+</td><td>High
+</td></tr>
+<tr><td>GMB-SQL01 to SQL07
+</td><td>Hold the databases of the applications
+</td><td>High
+</td></tr>
+<tr><td>GMB-SRV001 to SRV213
+</td><td>Other servers
+</td><td>Medium
+</td></tr>
+<tr><td>GMB-VND001 to VND120
+</td><td>Servers that a vendor manages for the bank
+</td><td>Medium
+</td></tr>
+</table></div>
+<h2 id="tasks">Tasks</h2>
+<p><strong>Your log.</strong> Copy the template from "Submit your work" into a document. This is your log. For each release, do these five steps in this order:</p>
+<ol><li>Open the file or files of the release, and read all of it once.
+</li>
+<li>Work on the questions at the end of the file. The file says how much time you have after the first reading. If the time ends, write what you have. Speed earns no marks and costs none.
+</li>
+<li>Write each answer with its reason: name the record or the sentence that you use.
+</li>
+<li>Write the line "What I assume". An assumption is something that you treat as true, although nobody has shown it yet. Two or three are enough.
+</li>
+<li>Write the date and the time on your own clock. It shows that these answers were finished before you read on. Only then open the next release.
+</li>
+</ol>
+<p><strong>Never change an earlier answer.</strong> If you see later that it was wrong, add a line that starts with <code>Correction</code> to the release in which you noticed it. A wrong assumption costs no marks if it was reasonable and you marked it as an assumption. A mistake that you find and correct yourself keeps part of its marks.</p>
+<p><strong>Task 1. Release 1 (26 marks).</strong> Answer questions 1a, 1b and 1c.</p>
+<p><strong>Task 2. Release 2 (20 marks).</strong> Answer questions 2a, 2b and 2c.</p>
+<p><strong>Task 3. Release 3 (22 marks).</strong> Answer questions 3a and 3b.</p>
+<p><strong>Task 4. Release 4 (26 marks).</strong> Answer questions 4a, 4b and 4c.</p>
+<p><strong>Task 5. Look back (6 marks).</strong> Read your own log from the start. Then answer three questions, in at most 150 words together:</p>
+<ul><li>Which of your assumptions turned out to be wrong, and how did you find out?
+</li>
+<li>Was your decision reasonable when you made it? Say which facts you had at that time.
+</li>
+<li>What would you do differently in the next emergency, and why?
+</li>
+</ul>
+<h2 id="what-to-submit">What to submit</h2>
+<p>Submit the lab of this session before you open the next session. Later sessions show results of earlier labs.</p>
+<p>Submit the finished template as text, in the box "Submit your work" of this lab. Keep the names of the parts and the numbers of the questions.</p>
+<p>The box takes 20,000 characters. If you keep these lengths, your log fits, and you never have to shorten an earlier answer. Your word processor counts the characters. Spaces count too.</p>
+<div class="t"><table><tr><th>Part
+</th><th>Marks
+</th><th>At most, characters
+</th></tr>
+<tr><td>Release 1
+</td><td>26
+</td><td>3,700
+</td></tr>
+<tr><td>Release 2
+</td><td>20
+</td><td>3,900
+</td></tr>
+<tr><td>Release 3
+</td><td>22
+</td><td>3,900
+</td></tr>
+<tr><td>Release 4
+</td><td>26
+</td><td>5,500
+</td></tr>
+<tr><td>Look back
+</td><td>6
+</td><td>1,000
+</td></tr>
+</table></div>
+<p>Check the length of a release before you open the next one. Shorten it then, and not later.</p>
+<ul><li>Write short lines. A reader must find each decision and its reason.
+</li>
+<li>Name hosts by their full name, such as GMB-SRV001.
+</li>
+<li>Do not upload your spreadsheets.
+</li>
+<li>Do not paste data of a real organisation. Everything in this lab is invented, and your answers must be too.
+</li>
+</ul>
+<p>Lab 09 is marked out of 100, and the pass mark is 70.</p>
+<h2 id="references">References</h2>
+<ul><li><em>Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile</em>, NIST SP 800-61 Rev. 3: <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">https://csrc.nist.gov/pubs/sp/800/61/r3/final</a>
+</li>
+<li><em>Guide to Enterprise Patch Management Planning</em>, NIST SP 800-40 Rev. 4: <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">https://csrc.nist.gov/pubs/sp/800/40/r4/final</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S09-L05.html">← S09-L05 — Say what you know, and what you do not know</a><a href="S10-L01.html">S10-L01 — Metrics that are hard to trick →</a></nav></main></body></html>

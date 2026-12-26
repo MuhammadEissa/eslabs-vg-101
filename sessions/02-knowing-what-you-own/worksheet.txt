@@ -1,0 +1,53 @@
+Lab 02 deliverable: one list from four exports
+
+Complete Lab 02 (see the lab lesson in this session). Then copy the template below into your answer and fill in every line.
+
+Submit the lab of this session before you open the next session. Later sessions show results of earlier labs.
+
+Write short lines. Do not paste the whole list. The workbook is for your own work: do not submit it.
+
+Use only the fictional bank. Do not include the name, the hosts or the data of a real employer. One answer holds at most 20,000 characters, counting spaces and line ends, and no attachment. Text beyond that is lost, and you may see no warning. Keep yours under 18,000.
+
+PART 1. THE LIST
+- Hosts on the list:
+- Other names that you replaced (one line for each: other name -> name that stays, and the evidence):
+- Network devices in the register that you matched by kind (one line for each: serial number -> host):
+- Retired machines (name, and the evidence):
+- Machines to confirm (name or serial number, why it is not on the list, which team you ask, and the question):
+
+PART 2. SIX CASES (for each: what the sources say / what you put on the list / the rule and the reason)
+- GMB-PRN02, on the list or not:
+- GMB-SQL05, operating system:
+- GMB-BKP03, on the list or not, and how many machines today:
+- GMB-JMP03, on the list or not, and operating system:
+- GMB-WKS-B13-015, edition of Windows 11:
+- GMB-APP03 and GMB-APP04, one machine or two:
+
+PART 3. IMPORTANCE AND EXPOSURE
+- Internet-facing hosts on the list, and how you counted them:
+- Hosts for which the register is wrong about exposure, and in which direction:
+- GMB-CA01: rating / exposure / the test that decided the rating:
+- GMB-SQL04: rating / exposure / the test that decided the rating:
+- GMB-MAIL01: rating / exposure / the test that decided the rating:
+- GMB-PRN02: rating / exposure / the test that decided the rating:
+- sftp-02: rating / exposure / the test that decided the rating:
+- web-21: rating / exposure / the test that decided the rating:
+- GMB-RDS01: rating / exposure / the test that decided the rating:
+- br-rtr-13: rating / exposure / the test that decided the rating:
+
+PART 4. OWNERS AND END OF SUPPORT
+- Hosts without a usable owner in the column "owner" (host -> owner by Rule 4, and why):
+- For each host with a temporary owner: until which date / what the export shows about it / whom you ask first, and why / what you propose:
+- Support already ended on 31 December 2026 (system, number of hosts, one action):
+- Support ends by 31 March 2027 (system, end date, number of hosts, one action):
+
+PART 5. COVERAGE
+- Directory (division, and percentage with one decimal):
+- Agent:
+- Scanner:
+- Register:
+- Hosts that the agent should show and does not (host, and the reason that the export shows):
+- Most important hosts that the directory or the scanner should show and does not, and why they matter:
+- Hosts that only one source shows, and which source:
+- Why rows divided by hosts is wrong, with one example from the files:
+- What none of the four percentages can tell the bank:

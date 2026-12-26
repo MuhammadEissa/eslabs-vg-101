@@ -1,0 +1,38 @@
+day,start_utc,end_utc,kind,what
+2026-08-17,,,change,Branch 10 moved to its new building and received the network 10.60.10.0/24
+2026-09-30,,,change,"The maker of the branch routers, model BR-2, ended its support. There will be no more repairs"
+2026-11-30,,,change,Treasury and trade finance workstations: sign-in over the network is limited to two named administrator accounts
+2026-12-01,at 21:05,at 00:05,window,"MW-01, server ring R3 (data centre: domain controllers, file, database, application and other core servers)"
+2026-12-05,at 20:00,at 24:00,window,"MW-04, payments, core banking and card management"
+2026-12-05,,,change,Letter of a vendor: a new filter protects GMB-VND012 to GMB-VND023. It lets in the vendor and the bank's application servers
+2026-12-06,at 18:41,at 18:55,incident,IT Service Desk: branch 01 had no connection. The router had restarted by itself
+2026-12-06,at 18:52,at 19:07,incident,IT Service Desk: branch 06 had no connection. The router had restarted by itself
+2026-12-09,,,change,Test servers GMB-SRV001 to GMB-SRV005 and GMB-SRV097 to GMB-SRV101 updated in office hours
+2026-12-15,at 21:05,at 00:05,window,"MW-01, server ring R1"
+2026-12-16,,,change,10.10.1.157 to 10.10.1.163: the group of local administrators was cleaned. Five accounts removed
+2026-12-18,at 17:00,at 20:00,window,"MW-05, appliances and branch routers, first part"
+2026-12-21,,,change,cbs-06 was built again from the standard image after a disk fault
+2026-12-22,,,change,"10.10.1.169 to 10.10.1.174 moved behind an internal firewall. Rules copied for application, backup and monitoring"
+2026-12-22,at 21:05,at 00:05,window,"MW-01, server ring R2"
+2026-12-25,at 17:00,at 20:00,window,"MW-05, appliances and branch routers, second part"
+2026-12-29,,,change,10.10.1.157 to 10.10.1.163: svc-vscan has its read rights again. Done at 13:00 UTC
+2026-12-29,at 21:05,at 00:05,window,"MW-01, server ring R3 (data centre: domain controllers, file, database, application and other core servers)"
+2026-12-30,,,freeze,"FZ-01, two days, 30 and 31 December: payments, payment operations, internet banking, core banking, card management"
+2027-01-01,at 18:00,at 20:00,scan,SC-06
+2027-01-02,at 01:00,at 09:00,scan,"SC-01, and again on 9, 16, 23 and 30 January"
+2027-01-02,at 14:00,at 17:00,scan,"SC-03, and again on 9, 16, 23 and 30 January"
+2027-01-02,at 20:00,at 24:00,window,"MW-04, payments, core banking and card management"
+2027-01-03,at 15:00,at 17:00,scan,SC-09
+2027-01-03,at 18:00,at 21:00,scan,SC-04
+2027-01-03,at 21:00,at 24:00,scan,SC-05
+2027-01-04,at 18:00,at 22:00,scan,SC-07
+2027-01-05,at 21:05,at 00:05,window,"MW-01 is open for changes to servers, and again on 12, 19 and 26 January"
+2027-01-06,at 05:00,at 12:00,scan,"SC-02 part A, and again on 27 January"
+2027-01-07,at 22:00,at 24:00,window,"MW-03, web servers, partner file exchange and internal DNS, and again on 14, 21 and 28 January"
+2027-01-08,at 21:05,at 00:05,window,"MW-07 may be used for urgent changes to servers, and again on 15, 22 and 29 January"
+2027-01-13,at 05:00,at 12:00,scan,SC-02 part B
+2027-01-18,,,freeze,"FZ-02, 18 to 22 January: the 60 finance workstations, GMB-APP01 and GMB-APP02"
+2027-01-20,at 05:00,at 12:00,scan,SC-02 part C
+2027-01-22,at 17:00,at 20:00,window,"MW-05, appliances and the routers of branches 01 to 07"
+2027-01-28,,,freeze,"FZ-01, 28 and 29 January: payments, payment operations, internet banking, core banking, card management"
+2027-01-29,at 17:00,at 20:00,window,"MW-05, appliances and the routers of branches 08 to 14"

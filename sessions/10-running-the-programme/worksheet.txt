@@ -1,0 +1,64 @@
+Capstone deliverable: the Al Noor Health programme pack
+
+Complete the capstone (see the lab lesson in this session). Then copy the template below into your answer and fill in every part. The file s10-pack-template.txt holds the same text.
+
+Use the rules for counting that the capstone prints, and only its files. Use no name, system or data of a real employer or a real hospital. You cannot attach files. Do not submit the workbook, but keep it until you have your mark.
+
+One answer holds at most 20,000 characters, counting spaces and line ends. Text beyond that is lost, and you may see no warning. Keep yours under 18,000. Each part has a limit in words. The words of the form and the sign "|" do not count. Your instructor reads up to the limit and then stops.
+
+AL NOOR HEALTH - PROGRAMME PACK
+Date: 28 January 2027
+
+PART 1. THE EIGHT FIGURES (at most 25 words for each reason)
+F1 scanned in December: ... of ... = ... per cent | the report says: ... | reason for the difference: ...
+F2 scanned, Critical systems:
+F3 login of the scanner works:
+F4 December update works:
+F5 out of support:
+F6 proved gone within 30 days:
+F7 not proved gone on 31 December: ... of 214 | of these first seen before 2 October: ...
+F8 valid exceptions: ... of 10 | numbers of the valid ones: ...
+
+PART 2. THE FIGURE OF 94 PER CENT, AND OUR METRICS (at most 350 words)
+Who is in the 88, and who is not:
+The groups that are not in it (fix, number), and how many are on systems for patients:
+Can the 83 be called closed?
+The figure in the way of the third quarter, and what this means:
+How it came about:
+METRIC 1: name | above | below | which systems people would like to leave out | how it could be made to look better | the second number
+METRIC 2:
+METRIC 3:
+
+PART 3. THE WORK LIST, 1 TO 28 FEBRUARY (at most 550 words)
+Our rule (at most five sentences):
+Hours used: Server ... of 30 | Endpoint ... of 20 | Infrastructure ... of 18 | Clinical engineering ... of 16
+Full lines, for jobs that restart a system or change who can reach it:
+Job | date or night | who agrees, and by when | what the staff do meanwhile | proof
+Short lines, for the other chosen jobs:
+Job | last day | proof
+Jobs that wait:
+Job or rest | reason | date to look again
+
+PART 4. THREE CAUSES (at most 200 words)
+Cause | evidence with a number | one measure | who | the number that shows it in three months
+
+PART 5. THE ROADMAP, 1 FEBRUARY 2027 TO 31 JANUARY 2028 (at most 400 words)
+Hours, Endpoint, 1 March to 30 September: A ... | B ... | C ... | D ... | E ... | free ... | missing ...
+Hours, Server, 1 March to 31 January: A ... | B ... | C ... | D ... | E ... | free ... | missing ...
+What we ask for, both teams together:
+From - to | what is true at the end | owner | how to check it
+
+PART 6. EVIDENCE FOR THE AUDITOR (at most 350 words)
+Point | what we can show | where (file and column) | what it does not show | shown, shown in part, or not shown
+A (7.1):
+B (7.3):
+C (7.5):
+D (7.6):
+E (7.7):
+AF-20060:
+AF-20080:
+AF-20110:
+
+PART 7. FOR THE DIRECTOR (at most 300 words)
+
+END OF PACK

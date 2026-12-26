@@ -1,0 +1,121 @@
+LAB 09, RELEASE 3 OF 4
+Tuesday 16 March 2027, 10:00 GST
+
+Leave your earlier answers as they are, and go on from the facts below.
+Open this file together with s09-release-3-data.csv.
+
+----------------------------------------------------------------------------
+3.1  What happened since Monday, 15:00
+----------------------------------------------------------------------------
+  - First, the SOC copied the memory and the logs of all hosts that it can sign
+    in to. That is every host except GMB-VND017. Only after that:
+  - 17:10  All ports of 203.0.113.15 are closed from the internet.
+  - 18:05  The broker service on GMB-JMP01 and GMB-JMP02 is stopped and set to
+           "disabled". Both servers still run, and administrators can still
+           sign in to them with the normal remote desktop of Windows.
+  - 19:30  GMB-RDS02 to 04: the web gateway is off. The broker's list and the
+           internal firewall allow port 47110 only from the two main offices.
+  - 20:15  GMB-VND017: the internal firewall allows port 47110 only from
+           GMB-APP07. The vendor's VPN accounts are closed.
+  - The changes are part of CHG-2027-0201. GMB-RDS01 is still connected to the
+    bank's network, because administrators work on it.
+
+----------------------------------------------------------------------------
+3.2  Notice 3 of the maker, 16 March 2027, 07:00 GST: what to look for
+----------------------------------------------------------------------------
+  The broker starts only two programs by itself: msbworker.exe, and once a day
+  msbclean.exe. Ask your security team to look at every entry of these kinds
+  that you cannot explain:
+  - msbroker.exe started any other program;
+  - a new local account on the server;
+  - a connection from the server to an address outside that you do not know;
+  - a time in which the broker's log was stopped.
+  None of these is a proof by itself. An administrator may have done it.
+  There is still no fix.
+
+----------------------------------------------------------------------------
+3.3  The records. Karim Nassar's team collected them
+----------------------------------------------------------------------------
+  s09-release-3-data.csv covers Monday 8 March, 00:00 UTC, to Tuesday 16 March,
+  00:00 UTC. The times are UTC. GST is UTC plus 4 hours.
+  Your spreadsheet must show 163 entries. Normal ones are included. They are:
+  - every program that the broker started;
+  - every new local account;
+  - every connection from these hosts to an address outside the bank;
+  - from the broker's log, every stop and start, and where a log begins late;
+  - the connections in to port 47110 on the two jump servers and GMB-VND017.
+  Left out: the connections in to port 47110 on GMB-RDS01 to 04, because there
+  are thousands. The SOC compared all of them with the address list. Each one
+  came from a workstation in one of the two main offices.
+
+  Columns: A time_utc, B host, C record (which kind of record), D entry.
+  To see a time in GST, put this formula in cell E2 and copy it down:
+      =TEXT(A2+TIME(4,0,0),"yyyy-mm-dd hh:mm")
+  E2 must then show 2027-03-08 07:17. If a cell shows an error, ####, or letters
+  in place of numbers, your spreadsheet read column A as text or uses other
+  letters for the date: add the 4 hours by hand for the entries that matter.
+
+  Which records exist for this whole time?
+  Host         Broker log       Program starts   Accounts   Connections
+  GMB-RDS01    complete         yes, EDR agent   yes        yes
+  GMB-RDS02    complete         yes, EDR agent   yes        yes
+  GMB-RDS03    complete         yes, EDR agent   yes        yes
+  GMB-RDS04    complete         yes, EDR agent   yes        yes
+  GMB-JMP01    complete         yes, EDR agent   yes        yes
+  GMB-JMP02    complete         yes, EDR agent   yes        yes
+  GMB-VND017   from 15 March    none             none       from 15 March
+
+  "Complete" means that the file was not cut and not overwritten. If the
+  service was stopped, the log shows the stop and the start.
+  On GMB-VND017, the vendor sent what he had. He is looking for older logs. Its
+  connections come from the internal firewall, which keeps single connections
+  for one day. The list of February that you have is a sum for the month.
+
+----------------------------------------------------------------------------
+3.4  Changes on these hosts, 8 to 16 March, from the change records
+----------------------------------------------------------------------------
+  CHG-2027-0118  9 March   GMB-RDS02  The broker starts a report script,
+                                      helpdesk-report.exe, every working day at
+                                      18:30 UTC
+  CHG-2027-0121  10 March  GMB-JMP01  Local account adm-temp3 for the supplier
+                                      of the backup program, until 31 March
+  CHG-2027-0124  14 March  GMB-RDS04  Restart between 21:00 and 21:30 UTC
+  CHG-2027-0201  15 March  all seven  The controls of this emergency
+
+  Outside addresses that the bank knows: 192.0.2.44 is the licence server of the
+  maker. GMB-RDS01 to 04 ask it once a day.
+
+----------------------------------------------------------------------------
+3.5  What could be done now
+----------------------------------------------------------------------------
+  Id  Action                                       What it means
+  P   Isolate a host with the EDR agent or on      10 min. The host keeps
+      the network: only the SOC can reach it       running, with its memory
+  Q   Switch a host off                            5 min. Its memory is lost
+  R   Delete an account that nobody knows, and     15 min
+      go on using the host
+  S   Watch for two more days, and change          No interruption
+      nothing
+  T   Return a host to a snapshot of last week     40 min. The present state of
+                                                   the disk is lost
+
+============================================================================
+YOUR DECISIONS FOR RELEASE 3. Time after the first reading: 45 minutes.
+All answers together: at most 3,900 characters.
+============================================================================
+3a  (14 marks) Give each of the seven hosts one of three states:
+      - signs found
+      - nothing unexplained in complete records
+      - cannot say
+    For each host, name the entry or the gap that decides, with its time in GST
+    if there is one. Say how you explained entries that look strange and are
+    not.
+
+3b  (8 marks) What do you propose now for each host on which you found signs,
+    and for the systems that can be reached from it? Give the order of the
+    steps, the person who leads from here, and what must not be done. When did
+    it begin, as far as the records show? Which sentence that somebody could
+    have said on Monday evening is now wrong?
+
+Write your answers in your log NOW, with the time on your own clock.
+Do not open release 4 before.

@@ -1,0 +1,18 @@
+GULF MERIDIAN BANK (fictional)
+Vulnerability and patch management policy
+Document: GMB-POL-VM, version 1
+Date: 5 March 2023
+Signed by: the head of IT Infrastructure
+
+1. This policy applies to all production systems and to the systems that support them.
+2. The head of IT Infrastructure signs and dates the last page of this policy every March, even when nothing in it changes.
+3. Security engineering scans every domain controller and every bank-managed member server once a week, with an account that can log in.
+4. Security engineering opens a ticket for every finding rated Critical within 2 working days of the scan. The ticket names the team that must fix it.
+5. Findings rated High or Critical are fixed within 14 days.
+6. Urgent updates are installed as soon as the business allows it.
+7. The Server team installs the monthly Windows updates on every bank-managed member server within 30 days of their release, and Directory services does the same on every domain controller. The installation date in the change record is the evidence.
+8. At least 95 per cent of servers are up to date at the end of every month.
+9. A service owner who does not like the date of a restart may refuse it once for each monthly update. The change manager writes the refusal and the new date in the change record.
+10. The change manager approves every change to a server before it starts. The approval time and the start time in the change record are the evidence.
+11. No server runs software with a known flaw for more than 30 days. The patching tool's list of installed updates is the evidence.
+12. An exception to this policy needs the signature of the head of the department that asks for it. The signed paper form is kept in a binder at Security engineering.

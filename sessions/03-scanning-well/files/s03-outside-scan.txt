@@ -1,0 +1,30 @@
+Scanning provider: result of the external scan SC-07 for Gulf Meridian Bank
+
+Job in the bank's list:   J-1210
+Scanned on:               2026-12-07, 18:00 to 20:46 UTC
+Scanned from:             scan.asv-provider.example.net (203.0.113.30)
+Address list:             sent by the bank on 2026-01-12, not changed since then
+Result:                   completed, every address on the list answered
+
+Addresses on the list:
+  203.0.113.12
+  203.0.113.13
+  203.0.113.14
+  203.0.113.16
+  203.0.113.17
+  203.0.113.46
+  203.0.113.47
+  203.0.113.48
+  203.0.113.49
+  203.0.113.50
+  203.0.113.51
+  203.0.113.52
+  203.0.113.53
+  203.0.113.54
+  203.0.113.55
+  203.0.113.56
+  203.0.113.57
+  203.0.113.58
+  203.0.113.59
+
+We scan the addresses that you send us. We do not look for other addresses of the bank.

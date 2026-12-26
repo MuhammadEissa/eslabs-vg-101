@@ -1,0 +1,253 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S01-L03 — Who finds, who fixes, who decides | VG 101</title><meta name="description" content="Session 01: The programme"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/01-the-programme/S01-L03-who-finds-who-fixes-who-decides.md">View on GitHub</a></div></div><main><p class="ses">Session 01: The programme</p><h1>S01-L03 — Who finds, who fixes, who decides</h1><h2 id="overview">Overview</h2>
+<p>The Linux team at Gulf Meridian Bank wants to restart eight internet banking web servers tonight. The business side says: "Not this week. We have a campaign." Who has the right to decide? This lesson gives each part of the work to the role that can carry it: security, IT operations, application owners and risk owners.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S01-O3</strong> Assign roles between security, IT operations, application owners and risk owners
+</li>
+</ul>
+<h2 id="1-not-this-week">1. "Not this week"</h2>
+<p>It is a Thursday at Gulf Meridian Bank. (This happened before the bank divided its web servers into fixed update groups.) Khalid Aziz leads the Linux team. Eight web servers, web-17 to web-24, need a security update and a restart. All 24 internet banking web servers can be reached from the internet, so the update matters. Khalid can restart the servers four at a time. The other servers carry the customers, so nobody should notice.</p>
+<p>The department that runs internet banking is called Digital Channels. Its manager asks Khalid to wait. A marketing campaign starts tomorrow, and she does not want any risk to the service.</p>
+<p>Khalid asks Mariam Qasim, who leads vulnerability management: "You are security. Can you tell them that they must accept it?" The manager writes to Mariam too: "You are security. Can you approve the delay?"</p>
+<p>Both messages make the same mistake. They ask security to take a decision that is not security's to take.</p>
+<ul><li>If Mariam orders the restart and the campaign fails, she has taken a business decision without knowing the business.
+</li>
+<li>If Mariam approves the delay and an attacker gets in, she has accepted a risk that is not hers. Next time everybody will ask her, because it was easy.
+</li>
+</ul>
+<p>Mariam answers with a question to Digital Channels: "The flaw can be reached from the internet, and an attacker who used it could change what customers see. If we wait seven days, that risk belongs to your service. Will you sign for it? Or can we do four servers tonight and four next Thursday, and stop if you see a problem?"</p>
+<p>That answer does three things. It explains the risk in the language of the business. It names the person who must carry it. And it offers a choice that is better than yes or no. Digital Channels takes the second option.</p>
+<h2 id="2-four-kinds-of-role">2. Four kinds of role</h2>
+<p>Job titles differ in every organisation. The four kinds of role below do not. If you can fill them, you can place almost any task.</p>
+<div class="t"><table><tr><th>Role
+</th><th>Core duty
+</th><th>At the bank
+</th></tr>
+<tr><td>Security
+</td><td>Finds, checks, advises, reports
+</td><td>Security engineering, with Mariam's vulnerability management team
+</td></tr>
+<tr><td>IT operations
+</td><td>Changes systems safely and keeps them running
+</td><td>Server, Linux, Endpoint, Network security and other teams
+</td></tr>
+<tr><td>Application owner
+</td><td>Speaks for one service: agrees downtime, tests that it still works
+</td><td>The service owner, for example Digital Channels for internet banking
+</td></tr>
+<tr><td>Risk owner
+</td><td>Decides whether the business will live with a risk, and answers for the result
+</td><td>Usually the service owner. For risks that reach beyond one service, a senior person such as the CISO
+</td></tr>
+</table></div>
+<p><strong>Security</strong> here means the people who run the vulnerability programme. They find, check and explain. They do not install, and they do not decide for the business.</p>
+<p><strong>IT operations</strong> is the group of teams that run systems day by day. At the bank, each kind of system has its own team. The Server team patches Windows servers. The Linux team patches Linux servers. The Endpoint team patches workstations. Directory services patches the domain controllers, the servers that check every staff sign-in. This course calls the team that makes the change the <strong>patching team</strong>.</p>
+<p>An <strong>application owner</strong> is the person or department that answers for one application or service. The bank uses the name <strong>service owner</strong> for this role, because some services consist of many applications. Owners may not know how a patch works. They do know which hour of the month is dangerous for customers, and they can say whether the service works after the change.</p>
+<p>A <strong>risk owner</strong> is the person with the authority to accept a risk for the organisation, and who answers for the result. "With the authority" is the important part. An administrator who says "we can live with that" is not a risk owner. The person must be senior enough to pay the price if the decision goes wrong.</p>
+<p>Two more names appear at the bank. The <strong>CISO</strong>, the chief information security officer, is the most senior person responsible for security. The <strong>change manager</strong> runs the process that approves changes to important systems and keeps the calendar of changes. At the bank this is Dina Khoury. She does not decide whether a flaw is serious. She decides whether a change is ready: tested, planned, with a way back, and not in conflict with another change. Each change has a <strong>change record</strong>. It normally holds the hosts, the approval and its time, the start time, the time of installation on each host, and any date that a service owner refused.</p>
+<h3 id="why-the-service-owner-is-often-the-risk-owner">Why the service owner is often the risk owner</h3>
+<p>Imagine the news on the day after an attack on internet banking. Who must speak to customers? Who loses the income? The service owner. The person who will suffer from the risk should be the person who weighs it, because that person will weigh it honestly.</p>
+<p>But one service owner cannot see everything. A flaw in one service can open the way to others. So such a risk goes higher, to somebody who sees the whole bank. At this bank that is the CISO, who then acts as a risk owner and not as an adviser. A simple test helps: <strong>if this goes wrong, does the damage stay inside this service?</strong> If it does, the service owner can decide. If it does not, or if the flaw is serious and its time limit has passed, the decision goes up.</p>
+<h2 id="3-one-accountable-name-the-raci-table">3. One accountable name: the RACI table</h2>
+<p>A common tool for sharing out work is the <strong>RACI table</strong>. It lists tasks in rows and roles in columns, and it puts one or more letters in each cell:</p>
+<ul><li><strong>R, responsible:</strong> does the work.
+</li>
+<li><strong>A, accountable:</strong> answers for the result. Exactly one role in each row.
+</li>
+<li><strong>C, consulted:</strong> gives information or an opinion <em>before</em> the work or the decision.
+</li>
+<li><strong>I, informed:</strong> is told <em>afterwards</em>, or while it happens.
+</li>
+</ul>
+<p>The difference between R and A is the difference between doing and answering. The Server team installs the update, so it is responsible. If the update was not installed, somebody must explain why. That somebody is accountable. One role can hold both letters.</p>
+<p>This is a RACI table for one ordinary fix at the bank. It is a teaching example.</p>
+<div class="t"><table><tr><th>Task
+</th><th>Security
+</th><th>Patching team
+</th><th>Service owner
+</th><th>Change manager
+</th><th>CISO
+</th></tr>
+<tr><td>Find and confirm the flaw
+</td><td>A, R
+</td><td>C
+</td><td>I
+</td><td>
+</td><td>
+</td></tr>
+<tr><td>Set priority and due date, by the rule in the policy
+</td><td>A, R
+</td><td>I
+</td><td>C
+</td><td>I
+</td><td>
+</td></tr>
+<tr><td>Agree the hour of downtime
+</td><td>I
+</td><td>R
+</td><td>A
+</td><td>C
+</td><td>
+</td></tr>
+<tr><td>Approve the change record
+</td><td>
+</td><td>R
+</td><td>C
+</td><td>A
+</td><td>
+</td></tr>
+<tr><td>Install, and roll back if needed
+</td><td>I
+</td><td>A, R
+</td><td>I
+</td><td>I
+</td><td>
+</td></tr>
+<tr><td>Confirm that the service still works
+</td><td>
+</td><td>C
+</td><td>A, R
+</td><td>
+</td><td>
+</td></tr>
+<tr><td>Prove that the flaw is gone
+</td><td>A, R
+</td><td>C
+</td><td>I
+</td><td>
+</td><td>
+</td></tr>
+<tr><td>Go past the due date and accept that risk: ordinary flaw
+</td><td>C
+</td><td>C
+</td><td>A, R
+</td><td>I
+</td><td>
+</td></tr>
+<tr><td>Go past the due date and accept that risk: serious flaw
+</td><td>C
+</td><td>C
+</td><td>R
+</td><td>I
+</td><td>A
+</td></tr>
+</table></div>
+<p>Read it downwards, and it becomes a set of promises. The Security column contains no installation. The Patching team column contains no acceptance of risk. The Service owner column contains the two things that only the business knows: when it can stop, and what it can bear.</p>
+<p><strong>Who decides the priority and the date?</strong> Nobody bargains over them for each flaw. Management approves a policy with a rule, such as "this kind of flaw, this many days". Security applies the rule and answers for applying it correctly. If a service owner wants a later date, that is a different decision, and it is in the last two rows. For an ordinary flaw, the owner accepts the risk. At the bank, the vulnerability management lead also signs the record. For a serious flaw at this bank, the owner asks for the later date, and the CISO must agree before the risk is accepted.</p>
+<p><strong>Three tests for your own table:</strong></p>
+<ol><li><strong>One A in every row.</strong> Two accountable roles means that each waits for the other. No accountable role means that nobody will even notice the gap.
+</li>
+<li><strong>No A without power.</strong> Do not make a team accountable for something that it cannot control. If security is accountable for "all servers patched", it will be blamed for work that it is not allowed to do.
+</li>
+<li><strong>Few C and I letters.</strong> Every C is a person who must answer before you can continue. Six consulted roles can turn a one-day fix into a two-week fix.
+</li>
+</ol>
+<h2 id="4-four-mistakes-that-look-like-good-service">4. Four mistakes that look like good service</h2>
+<p>These mistakes come from helpful people. That makes them hard to see.</p>
+<p><strong>Security accepts the risk.</strong> A service owner does not answer, so security writes "risk accepted" and closes the ticket. It feels practical. But security has just promised the business that the business agreed. If you get no answer, ask one level higher. Silence is not acceptance.</p>
+<p><strong>The fixer checks the fix.</strong> The patching team installs the update, confirms its own work and closes the ticket. You saw in the last lesson how an honest team can miss a restart. Keep fixing and proving in different hands. The principle is called <strong>separation of duties</strong>: no single person should control every step of an important task. In a very small team, two people can exchange roles. Khalid's colleague can check what Khalid installed.</p>
+<p><strong>The owner is a team mailbox.</strong> "Owner: IT" is not an owner. A mailbox cannot answer a question, and a department with 60 people will assume that person 61 is doing it. Write a role that one person holds today: "Linux team lead". Roles are better than personal names in a policy, because people change jobs. In a ticket, write both.</p>
+<p><strong>The supplier has it.</strong> Suppliers patch some systems. At the bank, 120 application servers are managed by their vendors. The vendor's engineers do the installation, so the vendor is responsible for that work. But the vendor does not lose customers if the server is attacked. The risk owner is still inside the bank. A contract can move the <em>work</em> outside. The <em>answer</em> stays inside. So the bank still needs an owner for each of those servers, and that owner needs evidence from the vendor.</p>
+<h2 id="5-placing-a-task-that-nobody-has-placed">5. Placing a task that nobody has placed</h2>
+<p>New tasks arrive every week, and no table covers them all. Use three questions, in this order.</p>
+<ol><li><strong>Who has the knowledge and the access to do it?</strong> That role is responsible.
+</li>
+<li><strong>Who suffers if the risk becomes real?</strong> That role decides about the <em>risk</em>: act now, or accept it and wait.
+</li>
+<li><strong>Who would notice if the work was not done?</strong> That role should check. It must be somebody other than the role in question 1.
+</li>
+</ol>
+<p>The three questions do not name the accountable role, because that follows from the table: <strong>the role that has the power to choose how the task is done answers for its result.</strong> Often it is the same as the responsible role.</p>
+<p>Here are three tasks from one week at the bank.</p>
+<p><strong>A browser update breaks an old internal web page.</strong> The Endpoint team can remove the update from the machines that need the page. So the Endpoint team is responsible for that change. But older browsers have known flaws, and the page belongs to a department. That department is the service owner. It must decide: keep the old browser for a short time and carry the risk, or stop using the page. Security explains the risk. Security does not choose.</p>
+<p><strong>A database server cannot restart during working hours.</strong> The Server team proposes a night. The service owner agrees or offers another hour. Dina, the change manager, checks that nothing else is planned for that night. If the owner refuses every hour, the refusal is not a scheduling problem any more. It is a decision to keep the vulnerability, and it must be written down as one, with a name.</p>
+<p><strong>A scan disturbs a printer in a branch.</strong> Security runs the scanner, so security is responsible for stopping the scan and changing its settings. IT operations repairs the printer. Who is accountable for the scan? Security, because it had the power to choose the time and the method. The branch suffered, so the branch decides about the <em>risk</em>: may the next scan run in working hours, or not? One role answers for the task, and the other decides about the risk. A programme earns trust when security answers for its own mistakes in the same way that it asks others to.</p>
+<p>Notice the pattern in all three. The argument seems to be about technology, but the real question is "who decides?" When you answer that question first, the technical part is often short.</p>
+<h3 id="small-organisations">Small organisations</h3>
+<p>You may work in a place with three IT people and no CISO. The four kinds of role still exist. One person simply has several roles. That works if you follow two rules:</p>
+<ul><li><strong>Say in which role you speak.</strong> "As the administrator, I can do it on Friday. As the owner of the payroll system, I ask for Sunday."
+</li>
+<li><strong>Never fix and prove the same change yourself, and never accept a risk alone.</strong> Ask the general manager to accept it. The general manager is the risk owner, even if nobody has ever used that name.
+</li>
+</ul>
+<h3 id="what-to-write-down">What to write down</h3>
+<p>For each important system, you need five answers, and they fit on one line:</p>
+<pre><code>System:        Internet banking web servers (web-01 to web-24)
+Service owner: Digital Channels
+Patching team: Linux team
+Downtime:      Agreed by Digital Channels, at most half the servers at once
+Risk owned:    Digital Channels. A serious flaw left open past its limit
+               also needs the CISO</code></pre>
+<p>Write these lines before you need them. At three in the morning, during an emergency, is a bad time to discover that nobody knows who can say "yes, stop the service".</p>
+<p>The line also makes a gap visible. If you cannot fill in the owner, you have found something more important than a missing patch. You have found a system that nobody will defend, repair or switch off. Session 02 shows what to do with it.</p>
+<h2 id="6-how-to-ask-for-a-decision">6. How to ask for a decision</h2>
+<p>A role on paper does not help if you ask the question badly. Owners are not experts in vulnerabilities, and they do not need to be. They need four sentences.</p>
+<ol><li><strong>What can happen, in the words of the business.</strong> Not "remote code execution on a host in the DMZ". Say "somebody on the internet could take control of the page where customers sign in".
+</li>
+<li><strong>How likely it is, honestly.</strong> "We know of attacks using this flaw", or "we do not know of any attack yet". Do not make it bigger than it is. You can do that once.
+</li>
+<li><strong>What you need, with the cost.</strong> "We need four servers for thirty minutes tonight. Customers stay on the other servers."
+</li>
+<li><strong>The choice, and the date.</strong> "Please choose by 15:00: tonight, or next Thursday with your signature for the risk until then."
+</li>
+</ol>
+<p>Compare the two messages below. Both are about the same servers.</p>
+<blockquote><p><strong>Message 1.</strong> We have a critical finding on your servers. Security policy requires immediate action. Please confirm.</p>
+</blockquote>
+<blockquote><p><strong>Message 2.</strong> A flaw in the internet banking web servers could let somebody on the internet change the page that customers see. We have not seen attacks yet. We need to restart the servers four at a time tonight from 02:00. Customers should not notice. If you prefer to wait until next Thursday, I need your written agreement, because the risk until then is yours. Please answer by 15:00 today.</p>
+</blockquote>
+<p>Message 1 asks for obedience, and it does not even say what to confirm. Message 2 asks for a decision and gives the owner everything needed to take it. Owners who are treated as decision makers start to act like decision makers.</p>
+<p>If the owner chooses to wait, do not argue for a week. Write the decision down: what the risk is, who accepted it, until which day, and what protects the service in the meantime. Then put the end date in the calendar. A decision to wait is acceptable. A decision to wait <em>for ever, without knowing it</em> is not. Session 09 teaches how to write such a record.</p>
+<p>One warning. Do not use the signature as a weapon. "Sign here, or it is your fault" will get you a signature and an enemy. The purpose is that somebody with the right knowledge really thinks about the choice. Many owners, when they read message 2, choose to act tonight. That is a very good result, and no signature was needed.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A service owner does not reply to three requests about a serious flaw. A security analyst wants to write "risk accepted by the owner, no reply". What should the analyst do instead?
+</li>
+</ol>
+<p>Answer: Ask one level higher, and record that the question is still open. Silence is not acceptance. Only a person with the authority can accept the risk, and only by a real decision.</p>
+<ol start="2"><li>In a RACI table, one row has an A for the Server team and an A for the service owner. What will probably happen?
+</li>
+</ol>
+<p>Answer: Each will expect the other to answer for the result, so problems will be found late. Give the row exactly one A. If the row really contains two tasks, split it into two rows.</p>
+<ol start="3"><li>A supplier patches a server under contract. Who owns the risk if the supplier is two months late?
+</li>
+</ol>
+<p>Answer: The service owner inside the organisation. The contract gives the work to the supplier. It does not give away the consequences.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Application owner</strong> — The person or department that answers for one application or service; the bank calls this role the service owner.
+</li>
+<li><strong>Change record</strong> — The record of one change: the hosts, the approval and its time, the start time, the time of installation on each host, and any date that was refused.
+</li>
+<li><strong>Change manager</strong> — The person who runs the process that approves changes to important systems and keeps the calendar of changes.
+</li>
+<li><strong>CISO</strong> — Chief information security officer: the most senior person responsible for security in an organisation.
+</li>
+<li><strong>IT operations</strong> — The group of teams that run systems day by day and make changes to them.
+</li>
+<li><strong>Patching team</strong> — The team that makes the change on a system; at the bank, a different team for each kind of system.
+</li>
+<li><strong>RACI table</strong> — A table of tasks and roles that shows who is responsible, accountable, consulted and informed for each task.
+</li>
+<li><strong>Risk owner</strong> — The person with the authority to accept a risk for the organisation, and who answers for the result.
+</li>
+<li><strong>Separation of duties</strong> — The principle that no single person should control every step of an important task.
+</li>
+<li><strong>Service owner</strong> — The bank's name for the application owner: the person or department that answers for a service, agrees its downtime and usually owns its risk.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Security finds, checks and advises. IT operations changes systems. The application owner speaks for the service. The risk owner decides what the business will live with.
+</li>
+<li>Every task has exactly one accountable role, and that role must have the power to act.
+</li>
+<li>Keep fixing and proving in different hands.
+</li>
+<li>A contract moves the work to a supplier. The risk stays with you.
+</li>
+<li><strong>At work this week:</strong> choose one important system and fill in five answers: system, service owner, patching team, who agrees downtime, who accepts risk. Ask about every line that you cannot fill.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Guide to Enterprise Patch Management Planning: Preventive Maintenance for Technology</em>, NIST SP 800-40 Rev. 4 (April 2022), National Institute of Standards and Technology, for the ways to respond to risk: <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">https://csrc.nist.gov/pubs/sp/800/40/r4/final</a>
+</li>
+</ul>
+<p>The role model, the RACI example and the three placing questions in this lesson were written for this course.</p>
+<nav class="pn" aria-label="Lessons"><a href="S01-L02.html">← S01-L02 — The lifecycle and its handovers</a><a href="S01-L04.html">S01-L04 — Policy rules that can be measured →</a></nav></main></body></html>

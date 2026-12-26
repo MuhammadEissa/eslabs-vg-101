@@ -1,0 +1,260 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S08-L04 — What is inside: SBOM and VEX | VG 101</title><meta name="description" content="Session 08: Beyond the server"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/08-beyond-the-server/S08-L04-what-is-inside-sbom-and-vex.md">View on GitHub</a></div></div><main><p class="ses">Session 08: Beyond the server</p><h1>S08-L04 — What is inside: SBOM and VEX</h1><h2 id="overview">Overview</h2>
+<p>A flaw becomes known in a library that no list of your company names. The library may be hidden inside twenty programs. This lesson shows you two documents that answer the question "Do we have it, and does it matter?": the list of what is inside a program, and the maker's word about one flaw in it. It also shows you when you must not believe them.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S08-O4</strong> Use an SBOM and VEX to find affected software
+</li>
+</ul>
+<h2 id="1-do-we-have-it">1. "Do we have it?"</h2>
+<p>On Sunday evening a flaw becomes known in a library with the name QuickParse. The library, the programs and the companies in this lesson are invented. QuickParse reads files in one common format. A stranger can send a crafted file and take over the program that reads it. The flaw is rated Critical. A fixed release, 2.8.1, is out.</p>
+<p>On Monday morning the head of IT operations asks you one question: "Do we have it?" You look at three lists:</p>
+<div class="t"><table><tr><th>Where you look
+</th><th>What you find
+</th></tr>
+<tr><td>The list of installed programs
+</td><td>Nothing with this name
+</td></tr>
+<tr><td>The report of the network scan
+</td><td>Nothing
+</td></tr>
+<tr><td>The list of bought software
+</td><td>140 names, and QuickParse is not one of them
+</td></tr>
+</table></div>
+<p>May you answer "No"?</p>
+<p>You may not. A <strong>library</strong> is a collection of ready-made functions that several programs share. Developers build it into their programs. Nobody installs it, so it stands on no list of installed programs. Nobody buys it, so it stands on no invoice. It is inside a file of another program. In December 2021 many companies had this experience with Log4j, a library for writing logs: the flaw was public in one day, and the search inside their own programs took much longer.</p>
+<p>So your honest answer on Monday is: "I cannot tell yet." To do better, you need a list of what is <em>inside</em> each program, before the bad Sunday comes.</p>
+<h2 id="2-a-list-of-ingredients">2. A list of ingredients</h2>
+<p>A <strong>software bill of materials</strong>, or <strong>SBOM</strong>, is this list. CISA, the US agency, calls it "a list of ingredients that make up software components". You know such a list from food. You read on a packet that a cake contains nuts. The baker did not make the nuts. You still want to know.</p>
+<p>An SBOM is a file, made for programs to read. Two formats are common: <strong>CycloneDX</strong> and <strong>SPDX</strong>. A small extract in the CycloneDX format looks like this:</p>
+<pre><code>{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "metadata": { "component": { "type": "application", "name": "InvoiceDesk", "version": "5.2.0" } },
+  "components": [
+    { "type": "library", "bom-ref": "a", "name": "report-maker", "version": "3.0.4" },
+    { "type": "library", "bom-ref": "b", "name": "quickparse",   "version": "2.6.0" }
+  ],
+  "dependencies": [
+    { "ref": "a", "dependsOn": [ "b" ] }
+  ]
+}</code></pre>
+<p>Read it from the top. The file describes InvoiceDesk 5.2.0. It has two <strong>components</strong>, which are the parts that the list names. The last part, <code>dependencies</code>, says how the parts belong together. Each part has a <code>bom-ref</code>, a short name that is used only inside this file. <code>a</code> needs <code>b</code>. So report-maker uses quickparse.</p>
+<p>This last part is worth your attention. The developers of InvoiceDesk chose report-maker. They may never have heard of quickparse. It came with report-maker, and nobody told them. A component that comes only because another one needs it is an <strong>indirect dependency</strong>. Most components of a modern program are of this kind, and most surprises too.</p>
+<p>It also tells you who can repair it. The developers of InvoiceDesk cannot simply write "quickparse 2.8.1" into their program and hope. Report-maker must work with the new release. If report-maker is a product of another company, that company must deliver.</p>
+<p>A good SBOM belongs to <strong>one</strong> version of a program. When the program changes, the list changes. In 2026, CISA and offices of many other countries published which facts an SBOM must hold at least. Among them are the name, the version and the identifiers of each component, how the components depend on each other, and the time at which the list was made. The same document says that a new build should bring a new SBOM.</p>
+<h2 id="3-one-thing-many-names">3. One thing, many names</h2>
+<p>You have the lists of 40 programs now. You search them all for "QuickParse". You find it in five. Are you finished?</p>
+<p>Not yet. Computers compare letters, and people give names. The same library may be written <code>quickparse</code>, <code>quick-parse</code>, <code>QuickParse Core</code> or <code>org.quickparse:qp-core</code>. So an SBOM should not hold only a name. It should also hold an <strong>identifier</strong>, a name with a fixed form. You will meet two kinds.</p>
+<p><strong>The purl</strong> (package URL) says where a package comes from. The form is always the same: the kind of store, the group, the name, the version.</p>
+<pre><code>pkg:maven/org.quickparse/qp-core@2.6.0</code></pre>
+<p><code>maven</code> is the usual store for Java. For a Python package you would see <code>pkg:pypi/…</code>, and for JavaScript <code>pkg:npm/…</code>. A purl names one package exactly.</p>
+<p><strong>The CPE</strong> is older. It is used by the NVD, the US database of vulnerabilities. It names the vendor, the product and the version:</p>
+<pre><code>cpe:2.3:a:quickparse:quickparse:2.6.0:*:*:*:*:*:*:*</code></pre>
+<p>A CPE names the product as a whole. One product can have ten packages. So one flaw may be published for the CPE of the <em>product</em>, while your SBOM lists <em>packages</em> with their purls. A program that compares only one kind finds only half.</p>
+<p>Three things go wrong when you search, and you should expect all three:</p>
+<div class="t"><table><tr><th>What goes wrong
+</th><th>Example
+</th><th>What you do
+</th></tr>
+<tr><td>You find too little
+</td><td>The SBOM of one supplier uses only the CPE name
+</td><td>Search with more than one name
+</td></tr>
+<tr><td>You find too much
+</td><td><code>quickparse-icons</code> is a set of pictures by another author
+</td><td>Read each hit: same maker, same package?
+</td></tr>
+<tr><td>You count twice
+</td><td>One tool wrote the package once with a purl and once with a CPE
+</td><td>Count programs, not lines
+</td></tr>
+</table></div>
+<p>The third one is harmless for safety and harmful for trust. If you tell a team "you have two flaws" and they see one library, they will not believe your next list.</p>
+<h2 id="4-what-the-list-does-not-say">4. What the list does not say</h2>
+<p>An SBOM answers one question: what is inside? People expect more from it. It does <strong>not</strong> say these four things.</p>
+<p><strong>It does not say whether the list is complete.</strong> The tool that made it may have missed a part. A supplier may have delivered a component without a list of its own. A good SBOM says openly what it does not know. "Not on the list" and "not in the program" are two different sentences. If the list has a hole, the honest result is again "cannot tell yet", and the next step is a question to the supplier.</p>
+<p><strong>It does not say whether this version is running.</strong> You may hold the SBOM of version 5.3 while the server runs 5.2. Before you use a list, connect it with what really runs. For a container image, this is the job of the digest from the second lesson.</p>
+<p><strong>It does not say whether the flawed code is used.</strong> This is the hard one. InvoiceDesk contains quickparse. But perhaps it uses the library only to <em>write</em> files, and the flaw is in the code that <em>reads</em> them. Then the flawed code is present and a stranger cannot reach it. Such code is called <strong>not reachable</strong>: no path leads from the attacker's data to the flawed part.</p>
+<p><strong>It does not say that everything is fine.</strong> An SBOM is a list. It is not a certificate.</p>
+<p>Why not simply update everything that contains the library? You should, over time. But on Monday morning you have five programs, three of them from suppliers, and people for two. The third question, "is it used?", decides the order. You cannot answer it from the list. Somebody who knows the code must answer, and must sign the answer.</p>
+<h2 id="5-the-makers-word-about-one-flaw">5. The maker's word about one flaw</h2>
+<p>This signed answer has a common form. You met it in Session 04: <strong>VEX</strong>, the Vulnerability Exploitability eXchange. It is a small document in which a maker says whether its product is affected by a known flaw. Session 04 named the four statuses. Here is what each one means for your work:</p>
+<div class="t"><table><tr><th>Status
+</th><th>The maker says
+</th><th>You do
+</th></tr>
+<tr><td><code>affected</code>
+</td><td>The flaw matters in this product
+</td><td>Follow the action in the statement
+</td></tr>
+<tr><td><code>not_affected</code>
+</td><td>The flaw does not matter here, and this is why
+</td><td>Check the statement, as below
+</td></tr>
+<tr><td><code>fixed</code>
+</td><td>This version contains the fix
+</td><td>Check that you <em>run</em> this version
+</td></tr>
+<tr><td><code>under_investigation</code>
+</td><td>We do not know yet
+</td><td>Treat it as affected, and ask for a date
+</td></tr>
+</table></div>
+<p>A statement in OpenVEX, one of the formats for VEX, has a few fields: the flaw, the product with its exact version, the status, a time, and a reason. For <code>not_affected</code> the format demands a reason. Five short words are allowed for it, called <strong>justifications</strong>. These are the three that you will see most:</p>
+<div class="t"><table><tr><th>Justification
+</th><th>In plain words
+</th><th>A question that tests it
+</th></tr>
+<tr><td><code>component_not_present</code>
+</td><td>The library is not in this product
+</td><td>Does the SBOM say the same?
+</td></tr>
+<tr><td><code>vulnerable_code_not_present</code>
+</td><td>The library is there, but the flawed part was left out
+</td><td>Which part is missing?
+</td></tr>
+<tr><td><code>vulnerable_code_not_in_execute_path</code>
+</td><td>The flawed part is there, and our program never calls it
+</td><td>Is this also true for add-ons and settings?
+</td></tr>
+</table></div>
+<p>The other two say that an attacker cannot control the flawed code, or that a protection is built in that nobody can switch off.</p>
+<h3 id="five-conditions-before-you-cross-out-an-entry">Five conditions before you cross out an entry</h3>
+<p>A <code>not_affected</code> can save a team a week. It can also hide an open door for a year. So the bank has a rule. A VEX statement rules an entry out only if <strong>all five</strong> are true:</p>
+<ol><li>The status is <code>not_affected</code>.
+</li>
+<li>The statement is about the build that runs, or about the exact version of the supplied component in it.
+</li>
+<li>It gives a reason, and the reason is also true for your own installation, with its settings and add-ons.
+</li>
+<li>It does not contradict the SBOM.
+</li>
+<li>It is the latest statement about this product.
+</li>
+</ol>
+<p>In every other case the entry stays open and is treated as affected. This rule is the bank's own choice. It is strict on purpose, and it costs some work that turns out to be unnecessary.</p>
+<p>Condition 3 has two halves. The maker writes the first one, the reason. The second half is your own work, because the maker knows the product as it was delivered and not what you did with it. Ask the person who looks after the program two questions: what did we switch on, and what did we add?</p>
+<p>Condition 2 fails most often. A maker checks version 8.1 and says "not affected". You run version 8.3. Perhaps the answer is the same. But between the two versions the maker added a function, and nobody has looked again. Ask, as you would ask a silent provider.</p>
+<p>Condition 5 is easy to forget, because a wrong old statement is not deleted. The OpenVEX format is made so that a later statement about the same product and flaw takes the place of the earlier one. So collect all, and sort by time.</p>
+<p>And an entry that is ruled out is <strong>not deleted</strong>. It stays on the list with the statement next to it. The next version of the program, a new setting or a new add-on can make the reason untrue. Then you look again.</p>
+<p>One more word about honesty. A VEX statement is a claim of a person. It is as good as the person's work. If your own developers write it, they should write down what they checked: "searched all calls of the function, none found" is a reason that a colleague can repeat. "We think it is fine" is not.</p>
+<h2 id="6-what-to-ask-for">6. What to ask for</h2>
+<p>You cannot write SBOMs for programs that you bought. The maker can. So ask for them when you have the strongest position: before you sign.</p>
+<ul><li>An SBOM for each version, in CycloneDX or SPDX, with identifiers and not only names.
+</li>
+<li>The place where you find the new one after an update.
+</li>
+<li>A VEX statement, or a plain letter with the same facts, within a number of days after a serious flaw becomes known.
+</li>
+<li>An honest note about parts whose content the supplier does not know.
+</li>
+</ul>
+<p>For your own programs, let the build make the SBOM automatically, and store it next to the image or the installation file. A list that somebody writes by hand once a year is wrong in the second month.</p>
+<p>Then the next Monday looks different. You search 40 lists with two or three names. You find five programs. You connect them with what runs, and one falls away, because it was retired. You read the VEX statements, and one entry is ruled out with a good reason. Three are left, with owners. It is ten o'clock, and your answer is: "Yes, in three places, and here is who is working on them."</p>
+<h2 id="worked-example">Worked example</h2>
+<p>The products, the flaw and the makers in this example are invented.</p>
+<h3 id="finding">Finding</h3>
+<p>On Monday 1 February 2027 the bank searches its SBOMs for QuickParse, releases before 2.8.1. The program ScanFlow, which sorts scanned letters on GMB-SRV060, contains <code>qp-core</code> 2.7.0.</p>
+<h3 id="evidence">Evidence</h3>
+<ul><li>The SBOM belongs to ScanFlow 8.3. The file version on the server is also 8.3, so the list fits.
+</li>
+<li>The part <code>dependencies</code> shows: ScanFlow needs "Letter Reader", and Letter Reader needs qp-core. Both are products of the same maker.
+</li>
+<li>The maker has published a VEX statement of 27 January: <code>not_affected</code>, <code>vulnerable_code_not_in_execute_path</code>, product ScanFlow <strong>8.1</strong>. The text says: "ScanFlow 8.1 reads only pictures."
+</li>
+<li>The release notes of 8.3 say: "New: letters can now also arrive as QuickParse files."
+</li>
+<li><strong>Not confirmed:</strong> whether the bank has switched the new function on.
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<p>The statement does not rule the entry out. It is about another version (condition 2), and the release notes give a good reason to believe that it is no longer true. The entry is treated as affected. The host is internal and rated Medium, the flaw is Critical and not on the KEV list, and its EPSS value is missing: P3, due on 3 March.</p>
+<h3 id="action">Action</h3>
+<p>The Server team looks into the settings on the same day: the new function is on, and no department uses it. The service owner agrees to switch it off until the fix comes, until 3 March at the latest. Mariam Qasim asks the maker two questions, with an answer by Friday 5 February: is 8.3 affected, and when does a version with qp-core 2.8.1 arrive?</p>
+<h3 id="check">Check</h3>
+<p>A test letter in the new format is refused. The entry stays open, because a switched-off function is a mitigation and not a fix. When the maker delivers 8.4, the team checks its SBOM before the installation: qp-core must be 2.8.1 or later. After the installation, the function may be switched on again.</p>
+<h2 id="case">Case</h2>
+<p>Al Noor Health is a fictional hospital group. Its laboratory uses a program with the name LabTrack, which prints labels for blood samples. The program and all documents are invented. LabTrack runs on a server that its supplier looks after. On Tuesday 2 February 2027 Maha Idris asks you whether the QuickParse flaw is in it. You have these facts:</p>
+<ul><li>The supplier sent an SBOM for LabTrack 4.4. The server runs LabTrack 4.4.
+</li>
+<li>A search for "quickparse" in the SBOM finds nothing.
+</li>
+<li>The SBOM lists 61 components. One of them is "PrintBridge 2.0", with the note: "third-party component, no information about its parts".
+</li>
+<li>The supplier's website shows a VEX statement of 28 January for LabTrack 4.4: <code>not_affected</code>. The fields for the reason are empty.
+</li>
+<li>A nurse tells you that the label program "can also read lists that the ward sends as a file".
+</li>
+</ul>
+<ol><li>May you tell Maha "We do not have it"? Say what the SBOM shows and what it does not show.
+</li>
+<li>Does the VEX statement rule the entry out by the bank's five conditions? Which condition decides?
+</li>
+<li>Write the message to the supplier. It must be short enough to be read, and a clear answer must be possible.
+</li>
+</ol>
+<p><strong>This Case is practice. You do not submit it.</strong> Write your own answers before you read on.</p>
+<h3 id="model-answers">Model answers</h3>
+<p><strong>1. Not yet.</strong> The SBOM fits the running version, and that is good. It shows no QuickParse in 60 of the 61 components. About the parts of PrintBridge it says openly that it knows nothing. So the right words are: "Not found, with one hole. Cannot tell yet." The remark of the nurse makes the hole more important, because the program reads files that come from somewhere else. It does not prove anything.</p>
+<p><strong>2. No.</strong> Conditions 1 and 2 are true: the status is <code>not_affected</code>, and the statement is about version 4.4. Condition 3 fails: there is no reason, so you cannot check either whether it is true for your own installation. In OpenVEX, a statement with this status is not even complete without a reason. Condition 4 is not broken, because the SBOM does not say the opposite, and you know of no later statement (condition 5). One failed condition is enough: the entry stays open and is treated as affected.</p>
+<p><strong>3. The message.</strong> Many texts are good. This one has everything it needs: "We run LabTrack 4.4. Your SBOM lists PrintBridge 2.0 without its parts. Please answer until Friday 5 February: (a) Does PrintBridge 2.0 contain QuickParse, and in which release? (b) If yes, can a file from a ward reach it? (c) If LabTrack is affected, when will you deliver a fixed version, and what do you recommend until then? Please also add the reason to your VEX statement of 28 January." A message that only says "Are you affected?" will get the answer "No", and you know as much as before. Do not change anything on the server yourself. It is a system of the supplier in a laboratory, and the next lesson explains why this matters.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>You search all SBOMs for the name of a library and find nothing. Name two reasons why the library may still be there.
+</li>
+</ol>
+<p>Answer: The SBOM may use another name or another kind of identifier, for example a CPE and not a purl. Or the list has a hole: a supplied component came without a list of its parts, or the SBOM belongs to another version than the one that runs.</p>
+<ol start="2"><li>A maker writes <code>not_affected</code> with <code>component_not_present</code>. Your SBOM of the same version lists the component. What do you do?
+</li>
+</ol>
+<p>Answer: The two documents contradict each other, so the statement does not rule the entry out. Treat the program as affected, and send the maker both facts. One of the two documents is wrong, and the maker must say which.</p>
+<ol start="3"><li>A flaw is ruled out by a good VEX statement. Why do you keep the entry on the list?
+</li>
+</ol>
+<p>Answer: The reason is true for one version and one way of use. A new version, a new setting or an add-on can make it untrue. The entry with its statement reminds you to look again at that moment.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>SBOM</strong> — Software bill of materials: a list of the components inside one version of a program, made for programs to read.
+</li>
+<li><strong>Component</strong> — A part of a program that an SBOM names, such as a library.
+</li>
+<li><strong>CycloneDX</strong> — A common file format for SBOMs; it can also hold VEX information.
+</li>
+<li><strong>SPDX</strong> — Another common file format for SBOMs.
+</li>
+<li><strong>Indirect dependency</strong> — A component that is in a program only because another component needs it.
+</li>
+<li><strong>purl</strong> — Package URL: an identifier that names the store, the name and the version of a package in a fixed form.
+</li>
+<li><strong>CPE</strong> — Common Platform Enumeration: an identifier that names the vendor, the product and the version, used by the NVD.
+</li>
+<li><strong>VEX</strong> — Vulnerability Exploitability eXchange: a common form in which a maker says if its product is affected by a known vulnerability.
+</li>
+<li><strong>Justification</strong> — In VEX, the short standard reason why a product is not affected.
+</li>
+<li><strong>Not reachable</strong> — Said of flawed code that is present but that no data of an attacker can get to.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>A library stands on no list of installed programs. An SBOM lists what is inside one version of one program.
+</li>
+<li>Search with more than one name, read every hit, and count programs and not lines.
+</li>
+<li>An SBOM does not say whether the flawed code is used. A VEX statement does, and it is a claim that you check.
+</li>
+<li>"Not affected" counts only for the version that runs, with a reason that is true for you, without a contradiction, and if it is the latest word.
+</li>
+<li>This week: choose one bought program and ask its maker for the SBOM of the version that you run.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>2026 Minimum Elements for a Software Bill of Materials (SBOM)</em>, Cybersecurity and Infrastructure Security Agency and partners: <a href="https://www.cisa.gov/sites/default/files/2026-07/2026_cisa_sbom_minimum_elements_508c.pdf">https://www.cisa.gov/sites/default/files/2026-07/2026_cisa_sbom_minimum_elements_508c.pdf</a>
+</li>
+<li><em>Software Bill of Materials</em> (with an explanation of VEX), Cybersecurity and Infrastructure Security Agency: <a href="https://www.cisa.gov/topics/information-communications-technology-supply-chain-security/sbom">https://www.cisa.gov/topics/information-communications-technology-supply-chain-security/sbom</a>
+</li>
+<li><em>OpenVEX Specification</em>, OpenVEX project: <a href="https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md">https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md</a>
+</li>
+<li><em>Package-URL Specification</em>, Ecma International TC54: <a href="https://github.com/package-url/purl-spec">https://github.com/package-url/purl-spec</a>
+</li>
+<li><em>CycloneDX specification</em>, OWASP and Ecma International: <a href="https://cyclonedx.org/specification/overview/">https://cyclonedx.org/specification/overview/</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S08-L03.html">← S08-L03 — Appliances and firmware</a><a href="S08-L05.html">S08-L05 — Systems that you may not patch yourself →</a></nav></main></body></html>

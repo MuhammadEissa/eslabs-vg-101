@@ -1,0 +1,321 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S05-L03 — The same flaw on three hosts | VG 101</title><meta name="description" content="Session 05: Deciding what to fix first"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/05-deciding-what-to-fix-first/S05-L03-the-same-flaw-on-three-hosts.md">View on GitHub</a></div></div><main><p class="ses">Session 05: Deciding what to fix first</p><h1>S05-L03 — The same flaw on three hosts</h1><h2 id="overview">Overview</h2>
+<p>One flaw is on three servers, and there is time for one of them tonight. The score cannot help, because it is the same three times. This lesson adds the three things that make the hosts different: how important the host is, who can reach it, and what already stands in the way.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S05-O3</strong> Add asset criticality, exposure and existing controls
+</li>
+</ul>
+<h2 id="1-one-flaw-three-servers-one-evening">1. One flaw, three servers, one evening</h2>
+<p>Faisal Darwish leads the Server team at Gulf Meridian Bank. On Wednesday afternoon he has one flaw on three servers. The flaw is invented for this lesson. It is in a service that answers other computers on the network. A person who can send something to this service can take over the server, without a password. The score is 9.8 in CVSS v3.1. EPSS is 0.02, and the flaw is not on the KEV list. The three servers run the same version, so all these numbers are the same three times.</p>
+<p>One person is free tonight. He can update one server and test it. Which one?</p>
+<div class="t"><table><tr><th>Server
+</th><th>What it does
+</th><th>Who can reach it
+</th></tr>
+<tr><td>GMB-SRV100
+</td><td>Test server
+</td><td>Computers inside the bank
+</td></tr>
+<tr><td>GMB-PAY02
+</td><td>Runs the payments application
+</td><td>Computers inside the bank
+</td></tr>
+<tr><td>GMB-RDS01
+</td><td>Lets staff open a Windows desktop from outside
+</td><td>Anybody on the internet
+</td></tr>
+</table></div>
+<p>Most people answer in five seconds: GMB-RDS01. Few can say which rule they used. "Because it is on the internet" is a good reason. But now remove that server from the table. Which of the other two comes first? "The payments server." Why? This is a different reason. It is about importance.</p>
+<p>You already use these reasons. The aim of this lesson is to use them in the same way every time, so that Faisal, Mariam and a new colleague get the same answer.</p>
+<p>Three questions make the difference between a flaw and a flaw <em>here</em>:</p>
+<ol><li><strong>How important is this host to us?</strong> This is asset criticality.
+</li>
+<li><strong>Who can reach the flaw?</strong> This is exposure.
+</li>
+<li><strong>What already stands on the path?</strong> These are the existing controls.
+</li>
+</ol>
+<p>A CVSS base score contains none of the three.</p>
+<h2 id="2-how-important-is-the-host">2. How important is the host?</h2>
+<p>Session 02 showed how to rate a host and how to find its exposure. Here is the short form, because now you use both facts to order the work.</p>
+<p><strong>Asset criticality</strong> is a rating of how much harm the organisation suffers if a host stops, tells its secrets or gives wrong results. It belongs to the host. It has nothing to do with flaws: a host with no flaw at all has the same criticality.</p>
+<p>The bank uses four ratings: Low, Medium, High and Critical. These words are the same as the severity ratings of CVSS, and this causes real confusion in meetings. Say "a Critical <em>flaw</em>" or "a Critical <em>host</em>", and never only "a Critical".</p>
+<p>The bank's written test has three questions. Take the highest rating whose test is met:</p>
+<div class="t"><table><tr><th>Question
+</th><th>Example of an answer
+</th><th>Rating by the test
+</th></tr>
+<tr><td>What stops if this host stops, and after how long?
+</td><td>"Customers cannot pay, after one hour"
+</td><td>Critical
+</td></tr>
+<tr><td>What can somebody read on it?
+</td><td>"Personnel files and contracts"
+</td><td>High
+</td></tr>
+<tr><td>What can somebody reach <strong>from</strong> it?
+</td><td>"Every server: it checks all sign-ins"
+</td><td>Critical
+</td></tr>
+</table></div>
+<p>The third question is the one that people forget. A domain controller, the server that checks every staff sign-in, stores few documents. But whoever controls it controls the accounts of the whole bank. At the bank, domain controllers are therefore rated Critical, and a file server full of documents is rated High.</p>
+<p>Now the two internal servers from section 1. GMB-PAY02, the payments server, is rated Critical. GMB-SRV100, the test server, is rated Medium. In fact the bank gives Medium to all its 213 general servers, and only ten of them are test servers. A rating for a whole group is quick and rough. It is good enough to begin with, and you should know that it is rough.</p>
+<h3 id="a-host-that-nobody-has-rated">A host that nobody has rated</h3>
+<p>What do you do with a host that has no rating? The easy way is to leave the cell empty and to sort the list. The host then goes to the bottom. This is wrong, for the same reason as with a missing score. "Not rated" means that nobody has looked. A host that nobody knows is often a host that nobody updates.</p>
+<p>The bank treats an unrated host like a Critical one until somebody rates it. This has a useful effect. The easiest way for an owner to get rid of the extra pressure is to answer three questions about the host.</p>
+<h2 id="3-who-can-reach-it">3. Who can reach it?</h2>
+<p><strong>Exposure</strong> is how far a vulnerable thing can be reached by someone who could attack it. The bank keeps it simple, with two values for a host:</p>
+<ul><li><strong>internet</strong>: a stranger anywhere in the world can send something to this host;
+</li>
+<li><strong>internal</strong>: only somebody who is already inside the bank's network can.
+</li>
+</ul>
+<p>The difference is one door. A stranger on the internet can try at any hour, and an attacker inside has already passed a first door: a stolen account, an infected laptop or a dishonest employee. So internal findings are not harmless, but they can wait longer.</p>
+<h3 id="three-mistakes-about-exposure">Three mistakes about exposure</h3>
+<p><strong>"The vector says network, so it is on the internet."</strong> You met this in the first lesson. <code>AV:N</code> says that the attack works over a network. It does not say which network can reach <em>your</em> host.</p>
+<p><strong>"It has an internal address, so it is internal."</strong> GMB-RDS01 has an internal address like any other server. A rule on the firewall, the device that decides which connections may pass, sends connections from outside to it. The address does not show this. A scan from outside does.</p>
+<p><strong>"The plan says internal, so it is internal."</strong> A plan shows what somebody intended. Firewall rules are added for a test and are never removed. That is why the bank has its public addresses scanned from outside every month. If the scan and the host list disagree, the scan is right until somebody proves otherwise.</p>
+<h3 id="reaching-the-host-and-reaching-the-flaw">Reaching the host, and reaching the flaw</h3>
+<p>Exposure of the host is the first step. For an important case, take a second one: can the attacker reach <strong>the flaw</strong> on that host? A server may show one web page to the internet and have a flaw in a program that only a signed-in user can start. A stranger cannot start that program. The flaw then helps an attacker who has already come in some other way.</p>
+<p>So write down two things for each finding: the exposure of the host, and the <strong>path</strong> that an attacker must use to reach this flaw. The bank's own rule, which you meet in the next lesson, uses only the first of the two: the exposure of the host. This is a simplification. It keeps the rule short, and it sometimes puts a finding higher than a careful person would.</p>
+<p>The bank's list has a few simple words for paths: a web request, a network service, remote administration, a signed-in user, or a file that a user opens. The path matters most when we come to the third question.</p>
+<h2 id="4-what-already-stands-in-the-way">4. What already stands in the way?</h2>
+<p>A <strong>control</strong> is anything that prevents an attack, makes it harder or shows it to you. A firewall is a control. A second factor at sign-in is a control. The question is not "do we have controls?" Every organisation has many. The question is: does one of them stand <strong>on the path to this flaw</strong>?</p>
+<p>Picture a house with a strong front door and an open window at the back. The door is real, and it is expensive. For a thief at the window, it does not exist.</p>
+<p>Test each claim with three questions:</p>
+<ol><li><strong>Path.</strong> Must the attacker pass through this control to reach this flaw? If there is another way, the control does not count.
+</li>
+<li><strong>Effect.</strong> Does it stop this attack, or does it only record it?
+</li>
+<li><strong>Proof.</strong> When did somebody last test that it works, on this host?
+</li>
+</ol>
+<p>Here are three claims that you may hear at the bank, with the answers:</p>
+<div class="t"><table><tr><th>Claim
+</th><th>Path?
+</th><th>Result
+</th></tr>
+<tr><td>"The web application firewall protects the internet banking web servers" (it checks web requests before the site sees them)
+</td><td>Yes, for a flaw in how the site reads a web request. No, for a flaw in the remote login service of the same server
+</td><td>Counts for the first flaw only
+</td></tr>
+<tr><td>"Administrators must go through the jump servers" (the only way to open a remote session on the payments servers)
+</td><td>Yes, for a flaw in remote administration. No, for a flaw in the service that payment programs use
+</td><td>Counts for the first flaw only
+</td></tr>
+<tr><td>"All staff sign in with a second factor"
+</td><td>No, for a flaw that needs no sign-in at all
+</td><td>Does not count
+</td></tr>
+</table></div>
+<p>You see the pattern. The same control counts for one flaw and not for another, <strong>on the same host</strong>. A sentence such as "this server is protected" is therefore never complete. Protected against what?</p>
+<h3 id="what-a-control-may-change">What a control may change</h3>
+<p>Suppose that a control passes the three questions. What may it change?</p>
+<ul><li>It <strong>may lower the urgency</strong>. The door gives you time.
+</li>
+<li>It <strong>never closes the finding</strong>. The flaw is still there. If somebody switches the control off, or finds a way around it, the flaw is open again on the same day.
+</li>
+<li>It must be <strong>written down with the finding</strong>: which control, who tested it and when. Otherwise nobody notices when it disappears.
+</li>
+</ul>
+<p>The bank is careful here. A control can stop a finding from moving up in the order. It cannot push a finding below its normal place. The bank also counts only two controls, the web application firewall and the jump servers. The security team can prove the path for these two. For all others somebody would have to argue case by case, and with hundreds of findings nobody has time for that.</p>
+<p>This is a second simplification, and the bank knows it. For these two controls its rule asks only the first question, the path. It does not ask for each flaw whether the control really stops the attack. When one finding is important to you, ask all three questions.</p>
+<h2 id="5-put-the-three-together">5. Put the three together</h2>
+<p>Now we do it by hand. The bank sorts its findings into four classes, by the time that a team has to fix them: <strong>P1</strong> 3 days, <strong>P2</strong> 14 days, <strong>P3</strong> 30 days and <strong>P4</strong> 90 days. To <strong>raise</strong> a finding means to move it up by one class, for example from P3 to P2. The next lesson gives the full rule. Here you need only a part of it.</p>
+<p>The five findings below are invented. None is on the KEV list, and all EPSS values are below 0.10.</p>
+<div class="t"><table><tr><th>Finding
+</th><th>Score
+</th><th>Host rated
+</th><th>Exposure
+</th><th>Path
+</th><th>Control on the path?
+</th></tr>
+<tr><td>1
+</td><td>9.8
+</td><td>High
+</td><td>internet
+</td><td>network service
+</td><td>none
+</td></tr>
+<tr><td>2
+</td><td>9.8
+</td><td>Critical
+</td><td>internal
+</td><td>network service
+</td><td>none
+</td></tr>
+<tr><td>3
+</td><td>9.8
+</td><td>Critical
+</td><td>internal
+</td><td>remote administration
+</td><td>jump servers
+</td></tr>
+<tr><td>4
+</td><td>9.8
+</td><td>Medium
+</td><td>internal
+</td><td>network service
+</td><td>none
+</td></tr>
+<tr><td>5
+</td><td>5.0
+</td><td>Medium
+</td><td>internal
+</td><td>network service
+</td><td>none
+</td></tr>
+</table></div>
+<p>Start with a simple question for each row: is the score High or more? Is the host on the internet?</p>
+<ul><li>Finding 1: High and internet. This is class P2.
+</li>
+<li>Findings 2, 3 and 4: High and internal. They start at P3.
+</li>
+<li>Finding 5: neither. It starts at P4.
+</li>
+</ul>
+<p>Next, look at the importance of the host. Findings 2 and 3 are on Critical hosts, so there is a reason to raise them from P3 to P2.</p>
+<p>Last, look at the path. Finding 3 is reached only through remote administration, and the jump servers stand on that path. The raise is cancelled, and finding 3 stays at P3. Finding 2 has nothing on its path and moves to P2.</p>
+<div class="t"><table><tr><th>Finding
+</th><th>Start
+</th><th>After importance
+</th><th>After controls
+</th></tr>
+<tr><td>1
+</td><td>P2
+</td><td>P2
+</td><td><strong>P2</strong>
+</td></tr>
+<tr><td>2
+</td><td>P3
+</td><td>P2
+</td><td><strong>P2</strong>
+</td></tr>
+<tr><td>3
+</td><td>P3
+</td><td>P2
+</td><td><strong>P3</strong>
+</td></tr>
+<tr><td>4
+</td><td>P3
+</td><td>P3
+</td><td><strong>P3</strong>
+</td></tr>
+<tr><td>5
+</td><td>P4
+</td><td>P4
+</td><td><strong>P4</strong>
+</td></tr>
+</table></div>
+<p>Four findings had the same score of 9.8. They end in two classes, and you can explain each one in a sentence.</p>
+<p>Now go back to Faisal's three servers. They are findings 1, 2 and 4 of this table:</p>
+<ul><li>GMB-RDS01 is internet-facing: P2.
+</li>
+<li>GMB-PAY02 is internal and Critical, and nothing stands on the path: P3, raised to P2.
+</li>
+<li>GMB-SRV100 is internal and Medium: P3.
+</li>
+</ul>
+<p>Two servers are P2. Inside one class, the bank takes the internet-facing host first. So the order is GMB-RDS01 tonight, then GMB-PAY02, then the test server. Now Faisal can say why.</p>
+<p>The rule also has a limit. It raises a Critical or unrated host, and it makes no difference between High, Medium and Low.</p>
+<h3 id="the-same-idea-inside-cvss">The same idea inside CVSS</h3>
+<p>CVSS has a place for these three facts too: the environmental metrics. You can tell the method that your copy can be reached only from a nearby network, or that a host has low needs for secrecy. The number then changes. A v4.0 base score of 9.3, for example, becomes 8.7 (CVSS-BE) if the only change is that an attacker must be on a neighbouring network. If your organisation has a tool that does this for every finding, use it. The questions are the same, so nothing in this lesson is lost.</p>
+<h2 id="6-where-do-the-facts-come-from">6. Where do the facts come from?</h2>
+<p>These three facts are only as good as their source. Each has an owner and becomes old in its own way.</p>
+<div class="t"><table><tr><th>Fact
+</th><th>Ask
+</th><th>It becomes wrong when
+</th></tr>
+<tr><td>Criticality
+</td><td>The service owner
+</td><td>The host gets a new job, or an old service ends
+</td></tr>
+<tr><td>Exposure
+</td><td>The network team, and a scan from outside
+</td><td>A firewall rule is added or removed
+</td></tr>
+<tr><td>Control on the path
+</td><td>The team that runs the control
+</td><td>It is switched off, or a new way around it is opened
+</td></tr>
+</table></div>
+<p>A good list therefore shows a date beside each fact. If you do not have the time to check all of them, check those that would <em>change the class</em>. For finding 3 above, one question is worth asking: is it still true that nobody can open a remote session without the jump servers? If the answer is no, the finding is P2.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>The flaw and the backup program in this example are invented.</p>
+<h3 id="finding">Finding</h3>
+<p>On Monday 4 January 2027 the report of Saturday's server scan (2 January) shows a flaw on GMB-BKP02, one of the bank's three backup servers. The backup program has a web page for its settings. Somebody on the same network can open the page and stop the program without signing in. The score is 6.5, v3.1. EPSS is 0.01, and the flaw is not on the KEV list.</p>
+<h3 id="evidence">Evidence</h3>
+<ul><li>The scanner logged in and read the program's version. It is older than the fixed one. The finding is confirmed.
+</li>
+<li>The host list shows GMB-BKP02 as Critical. If an attacker destroys data, the bank needs its backups.
+</li>
+<li>The host is internal. The settings page answers any computer in the data centre network.
+</li>
+<li>IT Infrastructure, the owner, says: "We have an agent there that detects attacks, so it is protected." This agent, called EDR, watches the programs on the host and reports suspicious ones.
+</li>
+<li>The three questions: must the attacker pass the agent to reach the page? No. The page answers before the agent has anything to judge. The control does not stand on the path.
+</li>
+<li><strong>Not confirmed:</strong> whether a stopped program would be noticed on the same night. The owner believes so. Nobody has tried it.
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<p>The score is below 7.0 and the host is internal, so the finding starts at P4. The host is Critical, so it moves up by one class. No control stands on the path, so the move stays. The result is P3: 30 days from 2 January, the day of the scan, which is 1 February.</p>
+<h3 id="action">Action</h3>
+<p>The Server team updates the program on GMB-BKP02 in the host's own window, on a day when no restore is planned, after it has copied the program's settings. Rollback: install the earlier version and load the saved settings. Until then the network team lets only the administrators' computers open the settings page. This is a control that does stand on the path.</p>
+<h3 id="check">Check</h3>
+<p>A scan shows the fixed version. The next night's backup is complete, and one file is restored as a test. The new rule for the settings page stays in place, because it helps against the next flaw too. If the page answers another computer again, the finding about the page is open again.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A server has a flaw in its remote login service. A colleague says: "It is behind the web application firewall, so we can wait." What is your answer?
+</li>
+</ol>
+<p>Answer: The web application firewall checks web requests. The remote login service is reached by another path, so this control does not stand in the way of this flaw. It does not count here.</p>
+<ol start="2"><li>A host has no criticality rating. Your spreadsheet sorts empty cells to the bottom. What is wrong, and what does the bank do?
+</li>
+</ol>
+<p>Answer: Empty means that nobody has looked, not that the host is unimportant. The bank treats an unrated host like a Critical one until its owner answers the three questions.</p>
+<ol start="3"><li>The host list says "internal". A scan from outside gets an answer from the host. Which one do you believe, and what do you do first?
+</li>
+</ol>
+<p>Answer: Believe the scan until somebody proves otherwise, because the list shows an intention and the scan shows a fact. Treat the host as internet-facing, and ask the network team which rule lets the connection in.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Asset criticality</strong> — How much harm the organisation suffers if a host stops, tells its secrets or gives wrong results; it belongs to the host and not to the flaw.
+</li>
+<li><strong>Control</strong> — Anything that prevents an attack, makes it harder or shows it to you.
+</li>
+<li><strong>Domain controller</strong> — A Windows server that checks the sign-ins of all staff.
+</li>
+<li><strong>EDR</strong> — Endpoint detection and response: a program on a host that watches for signs of an attack and reports them.
+</li>
+<li><strong>Exposure</strong> — How far a vulnerable thing can be reached by someone who could attack it.
+</li>
+<li><strong>Firewall</strong> — A device or program that decides which network connections may pass.
+</li>
+<li><strong>Internal</strong> — Of a host: only somebody who is already inside the organisation's network can reach it.
+</li>
+<li><strong>Internet-facing</strong> — Of a host: a stranger anywhere on the internet can send something to it.
+</li>
+<li><strong>Path</strong> — The way that an attacker must use to reach one flaw, such as a web request or a remote session.
+</li>
+<li><strong>Web application firewall</strong> — A control that checks the requests to a website before the site sees them.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>The score is the same on every host. Importance, exposure and controls make the difference.
+</li>
+<li>Importance belongs to the host. "Not rated" means that nobody has looked, so treat it like Critical.
+</li>
+<li>Internet-facing or internal: check it from outside, and do not trust the address or the plan.
+</li>
+<li>A control counts only if it stands on the path to this flaw. It may lower the urgency, and it never closes the finding.
+</li>
+<li><strong>At work this week:</strong> take one sentence such as "that server is protected". Ask which flaw it is protected against, and on which path.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Common Vulnerability Scoring System version 4.0: User Guide</em>, FIRST: <a href="https://www.first.org/cvss/v4.0/user-guide">https://www.first.org/cvss/v4.0/user-guide</a>
+</li>
+<li><em>CVSS v4.0 Consumer Implementation Guide</em>, FIRST: <a href="https://www.first.org/cvss/v4.0/implementation-guide">https://www.first.org/cvss/v4.0/implementation-guide</a>
+</li>
+<li><em>BOD 26-04: Prioritizing Security Updates Based on Risk</em> (June 2026), Cybersecurity and Infrastructure Security Agency: <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk">https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S05-L02.html">← S05-L02 — Likely to be attacked, or attacked already</a><a href="S05-L04.html">S05-L04 — A rule that anyone can apply →</a></nav></main></body></html>

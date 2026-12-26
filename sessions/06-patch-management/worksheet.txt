@@ -1,0 +1,67 @@
+Lab 06 deliverable: the February cycle, from the calendar to the closed findings
+
+Complete Lab 06 (see the lab lesson in this session). Then copy the template below into your answer and fill in every line. Short lines are enough. Do not paste the 60 rows of ring R1, and do not submit the workbook.
+
+Submit the lab of this session before you open the next session. Later sessions show results of earlier labs.
+
+Use only the fictional bank. Do not include the name, the hosts or the data of a real employer. One answer holds at most 20,000 characters, counting spaces and line ends, and no attachment. Text beyond that is lost, and you may see no warning. Keep yours under 18,000.
+
+PART 1. TEST DEPTH (Task 2)
+- Print servers: level / the fact that decided:
+- Servers for report jobs: level / the fact that decided:
+- File servers of the head office: level / the fact that decided:
+- GMB-RDS01: level / the fact that decided:
+- Database servers: level / the fact that decided:
+- Payments servers: level / the fact that decided:
+- Internet banking web servers: level / the fact that decided:
+- VPN gateways: level / the fact that decided:
+- Roles that are in R1 and not in R0:
+- Extra check 1: role / what is checked / who / when / why this role:
+- Extra check 2: role / what is checked / who / when / why this role:
+
+PART 2. THE CALENDAR (Task 3)
+Line | night or deadline, with date | real time (GST) | verified on | due | type of change | freeze: none, or which one and what you did
+W2 |
+W3 |
+L2 |
+L3 |
+sftp-02 |
+dns-03 and dns-04 |
+R2 |
+R3 without the payments servers |
+Payments servers |
+Core banking and card servers |
+vpn-01 |
+vpn-02 |
+Vendor-managed servers |
+- Hours of the Linux team in the weeks of 8, 15 and 22 February and 1 March, and your answer:
+- Would the appliance windows of the standard run be good enough for the VPN gateways, and why:
+
+PART 3. THE CHANGE REQUEST (Task 4)
+- What, where, both nights, why now:
+- Type of change / who approves / until which day:
+- The clock: work ends at / users interrupted for how long, compared with the tolerable time / latest start of the way back:
+- The test in step 4, and what must be true before the second gateway starts:
+- The way back: what starts it / who decides / the steps / how you know that it worked:
+- The notice to the users (at most 120 words):
+
+PART 4. THE FIRST THURSDAY NIGHT (Task 5)
+Server | close or keep open | the fact that decides | if open: next step and window
+web-01 |
+web-02 |
+web-17 |
+web-18 |
+sftp-01 |
+dns-01 |
+dns-02 |
+- What job_status is good for, and what it cannot tell:
+
+PART 5. RING R1 (Task 6)
+- Count: Installed on the console / in use / percentage / servers that do not count, each with its reason:
+- Cause: failures that come from the update, with evidence / failures that do not, with evidence / any server that does not fit your explanation, and why:
+- Decision for R2 today, and the rule that decides it:
+- What happens to each kind of server in R1:
+- Under what conditions R2 gets the update, or a part of it; who shows this, and who decides:
+- What your decision means for hosts in later rings, with their number:
+- If all of R2 waits one week: new dates of R2 / R3 / payments servers and their verification / your comparison with the due dates / what you would do about it:
+- After your decision is carried out: how many servers of R1 can be closed / which stay open:

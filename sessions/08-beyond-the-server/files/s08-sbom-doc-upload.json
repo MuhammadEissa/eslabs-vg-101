@@ -1,0 +1,65 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.7",
+ "serialNumber": "urn:uuid:4fff0151-4d44-87a2-8622-32463a6bd798",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-08-11T13:12:00+04:00",
+  "lifecycles": [
+   {
+    "phase": "build"
+   }
+  ],
+  "component": {
+   "type": "container",
+   "bom-ref": "pkg:oci/doc-upload@sha256%3Af4625e3e1544a513ded9c9c4e0bb473737d052bba9c8cc5a04feac88197cc20c?tag=v2.3.0",
+   "name": "doc-upload",
+   "version": "v2.3.0",
+   "purl": "pkg:oci/doc-upload@sha256%3Af4625e3e1544a513ded9c9c4e0bb473737d052bba9c8cc5a04feac88197cc20c?tag=v2.3.0"
+  }
+ },
+ "components": [
+  {
+   "type": "application",
+   "bom-ref": "pkg:generic/meridian-form-engine@3.4.0",
+   "name": "Meridian Form Engine",
+   "version": "3.4.0",
+   "purl": "pkg:generic/meridian-form-engine@3.4.0"
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/commons-io/commons-io@2.18.0",
+   "name": "commons-io",
+   "version": "2.18.0",
+   "purl": "pkg:maven/commons-io/commons-io@2.18.0"
+  },
+  {
+   "type": "library",
+   "bom-ref": "cpe:2.3:a:vmware:spring_framework:6.2.18:*:*:*:*:*:*:*",
+   "name": "Spring Framework",
+   "version": "6.2.18",
+   "cpe": "cpe:2.3:a:vmware:spring_framework:6.2.18:*:*:*:*:*:*:*"
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "pkg:oci/doc-upload@sha256%3Af4625e3e1544a513ded9c9c4e0bb473737d052bba9c8cc5a04feac88197cc20c?tag=v2.3.0",
+   "dependsOn": [
+    "pkg:generic/meridian-form-engine@3.4.0",
+    "pkg:maven/commons-io/commons-io@2.18.0"
+   ]
+  },
+  {
+   "ref": "pkg:generic/meridian-form-engine@3.4.0",
+   "dependsOn": [
+    "cpe:2.3:a:vmware:spring_framework:6.2.18:*:*:*:*:*:*:*"
+   ]
+  },
+  {
+   "ref": "cpe:2.3:a:vmware:spring_framework:6.2.18:*:*:*:*:*:*:*"
+  },
+  {
+   "ref": "pkg:maven/commons-io/commons-io@2.18.0"
+  }
+ ]
+}

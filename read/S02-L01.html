@@ -1,0 +1,304 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S02-L01 — Four lists, four answers | VG 101</title><meta name="description" content="Session 02: Knowing what you own"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/02-knowing-what-you-own/S02-L01-four-lists-four-answers.md">View on GitHub</a></div></div><main><p class="ses">Session 02: Knowing what you own</p><h1>S02-L01 — Four lists, four answers</h1><h2 id="overview">Overview</h2>
+<p>Somebody must update every computer in a small office by Friday. Four systems each give the number of computers, and the four numbers differ. This lesson explains how each system learns that a computer exists, and which computers it can never see.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S02-O1</strong> Name the sources of asset data and what each misses
+</li>
+</ul>
+<h2 id="1-how-many-computers-are-in-this-office">1. How many computers are in this office?</h2>
+<p>Leave the bank for a moment. A small travel company has one office. A serious flaw is found in the system that all its computers use, and the maker has released an update. The IT administrator must install it on every computer by Friday. An engineer from outside will help, and he charges for each computer. So he asks a simple question on the phone: "How many are there?"</p>
+<p>The administrator has four places to look. She opens all four.</p>
+<div class="t"><table><tr><th>Where she looks
+</th><th>Number of computers
+</th></tr>
+<tr><td>The list of computers that staff can sign in to
+</td><td>7
+</td></tr>
+<tr><td>The console of the security program. A console is the screen from which you control a tool
+</td><td>5
+</td></tr>
+<tr><td>The network scan of last night
+</td><td>5
+</td></tr>
+<tr><td>The invoices
+</td><td>8
+</td></tr>
+</table></div>
+<p>What does she tell the engineer? Seven, because it is in the middle? Eight, because the highest number is the safest? She could also ask for the average, but nobody can update 6.25 computers.</p>
+<p>She does something better. She walks through the office with a sheet of paper and finds <strong>ten</strong> devices. Then she writes down who had seen each one.</p>
+<div class="t"><table><tr><th>Device
+</th><th>Sign-in list
+</th><th>Security program
+</th><th>Last night's scan
+</th><th>Invoices
+</th></tr>
+<tr><td>Reception computer
+</td><td>yes
+</td><td>yes
+</td><td>yes
+</td><td>yes
+</td></tr>
+<tr><td>Laptop 1
+</td><td>yes
+</td><td>yes
+</td><td>no, it was at home
+</td><td>yes
+</td></tr>
+<tr><td>Laptop 2
+</td><td>yes
+</td><td>yes
+</td><td>no, it was at home
+</td><td>yes
+</td></tr>
+<tr><td>Laptop 3
+</td><td>yes
+</td><td>yes
+</td><td>no, it was at home
+</td><td>yes
+</td></tr>
+<tr><td>Laptop 4
+</td><td>yes
+</td><td>yes, but the last message is two months old
+</td><td>no, it is with an employee on long leave
+</td><td>yes
+</td></tr>
+<tr><td>File server
+</td><td>yes
+</td><td>no, the installation failed
+</td><td>yes
+</td><td>yes
+</td></tr>
+<tr><td>Printer
+</td><td>no
+</td><td>no
+</td><td>yes
+</td><td>yes
+</td></tr>
+<tr><td>Internet router
+</td><td>no
+</td><td>no
+</td><td>yes
+</td><td>no, it is rented
+</td></tr>
+<tr><td>Small computer for the door camera
+</td><td>no
+</td><td>no
+</td><td>yes
+</td><td>no, the camera company brought it
+</td></tr>
+<tr><td>Test laptop of a colleague
+</td><td>no
+</td><td>no
+</td><td>no, it was switched off in a cupboard
+</td><td>no, it is his own
+</td></tr>
+</table></div>
+<p>Count the word "yes" in each column. The sign-in list has 6 of the ten devices, and the console has 5. The scan has 5, and the invoices have 7. But the administrator had read 7 on the sign-in list and 8 in the invoices. Both lists hold one more computer: an old one that was thrown away last year. Nobody had removed it.</p>
+<p>Look at three things in this small table.</p>
+<ul><li><strong>Every list is wrong, and none is broken.</strong> Each system did its own work correctly. It was never built to answer the question "what do we own?"
+</li>
+<li><strong>The numbers can agree and still mean different things.</strong> The console and the scan both say 5. Only one device, the reception computer, is in both.
+</li>
+<li><strong>All four lists together still miss one device.</strong> The colleague's test laptop is on no list. She found it because she walked.
+</li>
+</ul>
+<p>Now she can answer the engineer: ten devices, of which some may not use the system with the flaw. She also knows where each one is, and this was the harder part of the question.</p>
+<h2 id="2-how-each-source-learns-that-a-host-exists">2. How each source learns that a host exists</h2>
+<p>A <strong>host</strong> is any computer or device with its own place on the network. A <strong>source</strong>, in this session, is any system that can tell you which hosts exist. No organisation has one perfect source. Most have four that are useful. To use them well, ask one question about each: <em>what must happen before a host appears here?</em></p>
+<h3 id="the-directory">The directory</h3>
+<p>The <strong>directory</strong> is the central service that knows an organisation's user accounts and computers. In many organisations it is Active Directory from Microsoft. When somebody joins a Windows computer to the <strong>domain</strong>, the group of computers and accounts that one directory controls, the directory makes an account for that computer. From this day on, staff can sign in there with their usual password.</p>
+<p>So a host appears in the directory when <strong>somebody joins it to the domain</strong>.</p>
+<p>The directory knows the computer's name, its operating system and roughly when it last signed in. It often has a field for the person or department that manages it. It is a good source for Windows computers in offices.</p>
+<h3 id="the-endpoint-agent">The endpoint agent</h3>
+<p>An <strong>agent</strong> is a small program that is installed on a host and reports to a central console. In this session the <strong>endpoint agent</strong> is the agent of a security product. The bank uses <strong>EDR</strong>, endpoint detection and response: a program on a host that watches for signs of an attack and reports them.</p>
+<p>A host appears in the console when <strong>the program is installed, runs and can reach the console</strong>.</p>
+<p>The agent sits on the host itself. It therefore knows many details exactly: the operating system, the version, the serial number, the last contact. A <strong>serial number</strong> is the number that the maker gives to one single machine. The agent is the best witness for the hosts that it is on, and it knows nothing about all others.</p>
+<h3 id="the-scanner">The scanner</h3>
+<p>A <strong>vulnerability scanner</strong> checks computers and devices for signs of known flaws. Before it can check anything, it must find out which addresses answer. This part is called <strong>discovery</strong>. Even an organisation that has no other list can start here.</p>
+<p>A host appears in the scan when <strong>it is switched on, is in a network that the scan covers, and answers</strong>.</p>
+<p>What the scanner knows depends on how it looks. If it may log in, it reads the operating system from the host. If it may not, it sees only what the host's network services say about themselves, and it guesses the rest. The next session is about this difference. For today, remember that a scan can give you a fact or a guess, and that a good export says which one it is.</p>
+<h3 id="the-purchase-records">The purchase records</h3>
+<p>The finance department keeps a register of what the organisation bought, because it must report the value of its property. A host appears there when <strong>somebody pays an invoice for it</strong>.</p>
+<p>The register knows things that no technical source knows: the date, the price, the department that paid, often the serial number. It usually does not know what the host is called today, or what runs on it. It is often the only source that knows about a computer that is still in its box.</p>
+<h2 id="3-what-each-source-misses">3. What each source misses</h2>
+<p>Turn the four sentences around, and you have the gaps. A gap that comes from the way a source works, and not from a mistake, is called a <strong>blind spot</strong>.</p>
+<div class="t"><table><tr><th>Source
+</th><th>It never sees
+</th><th>It still shows
+</th></tr>
+<tr><td>Directory
+</td><td>Hosts that nobody joined to the domain: most Linux servers, network devices, printers, computers of visitors and suppliers
+</td><td>Computers that no longer exist, until somebody deletes the account
+</td></tr>
+<tr><td>Endpoint agent
+</td><td>Hosts on which it cannot be installed, such as most network devices; hosts where the installation failed; vendor systems whose contract forbids it
+</td><td>Old installations: a computer that was set up again may appear twice
+</td></tr>
+<tr><td>Scanner
+</td><td>Hosts that are switched off or away; networks that nobody gave it; hosts that a firewall hides
+</td><td>A host under the address that it had that day, which may belong to another host tomorrow
+</td></tr>
+<tr><td>Purchase records
+</td><td>Rented, free or borrowed machines; virtual machines; anything that a supplier brought
+</td><td>Machines that were sold, broken or thrown away, if nobody told the finance department
+</td></tr>
+</table></div>
+<p>Three words in this table need an explanation. A <strong>firewall</strong> is a device or program that decides which network connections may pass. A <strong>virtual machine</strong> is a computer that exists only as software: one large physical computer can run twenty of them. Nobody buys the twenty, so the register shows one. A <strong>network device</strong>, such as a router, moves traffic between other hosts. Because you cannot install normal programs on many of them, they are often missing exactly where you would like to see them.</p>
+<h3 id="two-kinds-of-wrong">Two kinds of wrong</h3>
+<p>A source can be wrong in two directions, and the two need different work.</p>
+<ol><li><strong>A host exists, and the source does not show it.</strong> This is the dangerous direction. Nobody plans an update for a host that is on no list.
+</li>
+<li><strong>The source shows a host that no longer exists.</strong> This looks harmless. It is not free: somebody searches for the machine, plans an update for it and waits for an answer that never comes. And a list with many dead entries teaches people to ignore gaps.
+</li>
+</ol>
+<p>When you compare two sources, you do not know at first which of the two cases you see. "The directory has it, and the scanner does not" can mean that the scanner missed a living host. It can also mean that the host has been dead for a year. A date usually helps you to decide.</p>
+<h2 id="4-look-at-the-date-before-you-look-at-the-name">4. Look at the date before you look at the name</h2>
+<p>An entry without a date says: "At some time, this host existed." An entry with a date says: "On this day, this host was alive." Only the second one is evidence. So the first question about any export is: <em>which column tells me when the source last saw this host?</em></p>
+<div class="t"><table><tr><th>Source
+</th><th>The useful date
+</th><th>What it really means
+</th></tr>
+<tr><td>Directory
+</td><td>Last sign-in of the computer
+</td><td>The computer proved its account on about this day
+</td></tr>
+<tr><td>Endpoint agent
+</td><td>Last contact
+</td><td>The program on the host spoke to the console
+</td></tr>
+<tr><td>Scanner
+</td><td>Date of the last scan with an answer
+</td><td>Something answered at this address
+</td></tr>
+<tr><td>Purchase records
+</td><td>Date of purchase or of disposal
+</td><td>A paper was written
+</td></tr>
+</table></div>
+<p>The fourth line is different from the others. A purchase date does not show that the machine is alive today. And a disposal date shows that somebody <em>recorded</em> the end of the machine. Normally the machine ended too. Normally.</p>
+<h3 id="a-date-can-be-behind">A date can be behind</h3>
+<p>Dates have their own limits. Here is a real example, from Microsoft's description of the directory. It has a field called <code>lastLogonTimestamp</code>, the last time that a user or a computer signed in. The directory does not write into this field at every sign-in, because that would cause a lot of traffic between its servers. It writes only if the old value is older than a set interval. If nobody has changed the setting, this interval is 14 days.</p>
+<p>So a computer that signed in this morning may still show a date from last week. This is correct behaviour. If you write a rule such as "no sign-in for 7 days means that the computer is gone", you will report living computers as dead. A limit of 30 days is much safer.</p>
+<p>The same thought works for the other sources. A laptop at home is not found by a scan at night. The agent program can stop, while the host itself works well. <strong>Silence is a question, and not an answer.</strong> Before you call a host dead, ask a second source.</p>
+<h2 id="5-more-places-to-look">5. More places to look</h2>
+<p>Four sources are a good beginning. When a host stays a mystery, these can help:</p>
+<ul><li><strong>The address services of the network.</strong> The DNS is the network's address book: it connects names with addresses. Another service, DHCP, gives an address to each device that arrives. Its log shows devices that no other list knows.
+</li>
+<li><strong>The platform for virtual machines, and the cloud console.</strong> They are the "invoice" for machines that nobody buys one by one. Somebody created each of them there, and the platform shows who.
+</li>
+<li><strong>The patching tool.</strong> It shows which hosts receive updates today. A host that it does not know gets none.
+</li>
+<li><strong>The firewall and the remote access service.</strong> They show which hosts really talk, and to whom.
+</li>
+<li><strong>The help desk.</strong> It knows which computers people call about.
+</li>
+<li><strong>People.</strong> The administrator found the test laptop by walking. In a data centre this means reading the labels on the machines. It is slow, and once a year it is worth the time.
+</li>
+</ul>
+<p>Do not collect all of them at once. Every new source brings its own mistakes, and somebody must compare it with the others. Add a source when you have a question that your present ones cannot answer.</p>
+<h3 id="which-source-for-which-question">Which source for which question?</h3>
+<p>You rarely need "the best source". You need the source that can know the answer.</p>
+<div class="t"><table><tr><th>Question
+</th><th>Ask first
+</th><th>Why
+</th></tr>
+<tr><td>Which Windows version is really installed?
+</td><td>The agent, or a scan that logged in
+</td><td>Both read it from the host
+</td></tr>
+<tr><td>Is there anything in this network that we do not know?
+</td><td>The scanner
+</td><td>It needs no account and no installation
+</td></tr>
+<tr><td>Which department pays for this machine?
+</td><td>The purchase records
+</td><td>No technical source knows it
+</td></tr>
+<tr><td>Which computers can staff sign in to?
+</td><td>The directory
+</td><td>It controls the sign-in
+</td></tr>
+<tr><td>Who agrees when the server may restart?
+</td><td>A person
+</td><td>No system can take this decision
+</td></tr>
+</table></div>
+<h2 id="6-four-questions-for-every-new-source">6. Four questions for every new source</h2>
+<p>Next month somebody will offer you a fifth list: "We have everything in our own spreadsheet." Be glad, and ask four questions before you trust it.</p>
+<ol><li><strong>Who or what writes into it?</strong> A machine that writes automatically makes regular mistakes. A person makes irregular ones, and forgets.
+</li>
+<li><strong>When does an entry appear, and when does it change?</strong> "When we have time" is a useful answer. Now you know how old the entries are.
+</li>
+<li><strong>What can it never show?</strong> If the owner of the list says "nothing", go and find an example. There is always one.
+</li>
+<li><strong>What happens to the entry when the machine is gone?</strong> In many systems, the honest answer is "nothing happens".
+</li>
+</ol>
+<p>Write down the answers beside the name of the source. This half page is the most useful document in the whole inventory. When a number surprises you, it tells you where to look.</p>
+<h3 id="what-the-public-guides-say">What the public guides say</h3>
+<p>Two well-known guides ask for the same thing in different words. The CIS Controls, a public list of security practices, begin with it: Control 1 is the inventory of all devices, and Control 2 is the inventory of software. CIS asks organisations to review the inventory of devices at least twice a year. It asks for a process that deals with unknown devices every week.</p>
+<p>NIST, the US standards institute, wrote a guide to patch management, SP 800-40r4. It is honest about the goal. A complete inventory is ideal, it says, but it "may be impossible to achieve" because everything changes so fast. "A realistic goal" is a list that is close to complete, kept fresh by tools that search for new hosts all the time.</p>
+<p>This is good news. Your list does not have to be perfect. It has to be close, it has to be fresh, and you must know what it does not show.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A new list from the directory shows 40 servers. A scan of the same network shows 46 hosts. A colleague says: "So the scanner made six mistakes." What do you say?
+</li>
+</ol>
+<p>Answer: Perhaps it made none. The six hosts may be Linux servers, network devices or Windows servers that nobody joined to the domain. The directory cannot show such hosts. Compare the names first, because the two lists may also differ in more than six places.</p>
+<ol start="2"><li>A server's last sign-in in the directory was 11 days ago. The report marks it as "gone". Is this right?
+</li>
+</ol>
+<p>Answer: No. By default, this date can be up to 14 days behind, so 11 days prove nothing. Look at a second source, such as the agent or the latest scan.</p>
+<ol start="3"><li>Why can the finance department not give you a complete list of all servers, even if its work is perfect?
+</li>
+</ol>
+<p>Answer: It records what was bought. Virtual machines, rented devices and machines that a supplier brought cause no invoice for a single machine. This is a blind spot of the source, and not a mistake.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Agent</strong> — A small program that is installed on a host and reports to a central console.
+</li>
+<li><strong>Blind spot</strong> — Something that a scanner or another source cannot see by its nature, even when everything works.
+</li>
+<li><strong>Console</strong> — The screen from which you control a tool.
+</li>
+<li><strong>Directory</strong> — The central service that knows an organisation's user accounts and computers.
+</li>
+<li><strong>Discovery</strong> — The first part of a scan: finding out which addresses answer.
+</li>
+<li><strong>DNS</strong> — The service that connects the names of hosts with their addresses.
+</li>
+<li><strong>Domain</strong> — The group of computers and accounts that one directory controls.
+</li>
+<li><strong>EDR</strong> — Endpoint detection and response: a program on a host that watches for signs of an attack and reports them.
+</li>
+<li><strong>Firewall</strong> — A device or program that decides which network connections may pass.
+</li>
+<li><strong>Host</strong> — Any computer or device with its own place on the network, such as a server, a laptop or a router.
+</li>
+<li><strong>Serial number</strong> — The number that a maker gives to one single machine.
+</li>
+<li><strong>Source</strong> — In this session, any system that can tell you which hosts exist.
+</li>
+<li><strong>Virtual machine</strong> — A computer that exists only as software; one physical computer can run many of them.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Each source shows a host only after one event: joining, installing, answering or paying.
+</li>
+<li>The event also tells you the blind spot. A host without the event is never in the source.
+</li>
+<li>Two equal numbers can count different hosts. Compare names, and not totals.
+</li>
+<li>Look for the date that shows when the source last saw the host. Dates can be behind, so ask a second source before you call a host dead.
+</li>
+<li><strong>At work this week:</strong> ask the owner of one list what happens to an entry when the machine is gone.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>CIS Critical Security Control 1: Inventory and Control of Enterprise Assets</em>, Center for Internet Security: <a href="https://cas.docs.cisecurity.org/en/latest/source/Controls1/">https://cas.docs.cisecurity.org/en/latest/source/Controls1/</a>
+</li>
+<li><em>SP 800-40r4: Guide to Enterprise Patch Management Planning</em>, NIST: <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">https://csrc.nist.gov/pubs/sp/800/40/r4/final</a>
+</li>
+<li><em>Last-Logon-Timestamp attribute</em>, Microsoft: <a href="https://learn.microsoft.com/en-us/windows/win32/adschema/a-lastlogontimestamp">https://learn.microsoft.com/en-us/windows/win32/adschema/a-lastlogontimestamp</a>
+</li>
+<li><em>Understanding the AD Account attributes: LastLogon, LastLogonTimeStamp and LastLogonDate</em>, Microsoft (archived article, for the 14 days): <a href="https://learn.microsoft.com/en-us/archive/technet-wiki/22461.understanding-the-ad-account-attributes-lastlogon-lastlogontimestamp-and-lastlogondate">https://learn.microsoft.com/en-us/archive/technet-wiki/22461.understanding-the-ad-account-attributes-lastlogon-lastlogontimestamp-and-lastlogondate</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S01-exercise.html">← Exercise 01 — The five weakest statements of an old policy</a><a href="S02-L02.html">S02-L02 — One machine or two? →</a></nav></main></body></html>

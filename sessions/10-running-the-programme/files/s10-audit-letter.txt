@@ -1,0 +1,17 @@
+AL NOOR HEALTH - INTERNAL AUDIT
+To: IT operations manager
+24 January 2027
+
+For October to December 2026, please give us a list of evidence for five points. We follow Control 7 of the
+CIS Controls, version 8.1. For each point, tell us what your evidence shows, where we find it, and what it does not show.
+
+ A. A written process for vulnerability management exists, and it was reviewed in the last 12 months. (7.1)
+ B. A tool updates the operating systems at least once a month. (7.3)
+ C. Internal systems are scanned at least once a quarter, with a login and without. (7.5)
+ D. Systems that the internet can reach are scanned at least once a month. (7.6)
+ E. Problems that were found are repaired at least once a month, by a process. (7.7)
+
+We have also chosen three findings from your list: AF-20060, AF-20080 and AF-20110. For each one, please tell us
+if it was gone within 30 days, and what proves it.
+
+A gap that you name yourselves is better for you than a gap that we find.

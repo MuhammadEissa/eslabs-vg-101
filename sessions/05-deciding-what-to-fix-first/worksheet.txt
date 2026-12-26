@@ -1,0 +1,61 @@
+Lab 05 deliverable: one ranked plan from 600 findings
+
+Complete Lab 05 (see the lab lesson in this session). Then copy the template below into your answer and fill in every line. The scores come from the snapshot of 25 December 2026 in the lab files. Do not use newer values.
+
+Submit the lab of this session before you open the next session. Later sessions show results of earlier labs.
+
+Write short lines. For the ranked plan, one line for each fix is enough. Do not paste the 600 rows. The workbook is for your own work: do not submit it.
+
+Use only the fictional bank. Do not include the name, the hosts or the data of a real employer. One answer holds at most 20,000 characters, counting spaces and line ends, and no attachment. Text beyond that is lost, and you may see no warning. Keep yours under 18,000.
+
+PART 1. THE RULE AS APPLIED
+- Rows in the list / repeated rows / different findings:
+- The repeats: on which kind of host, and the two scans that saw each of them:
+- Different findings in P1 / P2 / P3 / P4:
+- Different findings whose raise was cancelled by a control:
+
+PART 2. SIX ROWS AND TWO QUESTIONS
+- F-10034: class of step 1 / final class / the fact that decided:
+- F-10472: class of step 1 / final class / the fact that decided:
+- F-10006: class of step 1 / final class / the fact that decided:
+- F-10591: class of step 1 / final class / the fact that decided:
+- F-10036: class of step 1 / final class / the fact that decided:
+- F-10521: class of step 1 / final class / the fact that decided:
+- F-10032: the score that the rule uses, what its label means, and what the number leaves out about the bank:
+- F-10109 and F-10485: the class of each, the fact that makes the difference, and what EPSS and the empty kev_added cell do and do not tell you:
+
+PART 3. ROWS WITHOUT A SCORE
+- Different findings without a score / of these P2 / of these P3:
+- Example 1: why it has no score, and the fact that places it:
+- Example 2: another reason, and the fact that places it:
+- The next evidence for one of them, and whom you ask:
+
+PART 4. THE RANKED PLAN (one line for each of the 30 fixes, in order)
+Rank | fix_id | class | team | hours of the whole fix | hours planned
+1 |
+2 |
+(continue to 30)
+- For each P1 fix, the hosts that must be finished by 8 January:
+
+PART 5. HOURS USED AND LEFT
+- Security engineering (fixes / checks / exceptions / left):
+- Server (used / left):
+- Endpoint (used / left):
+- Linux (used / left):
+- Network security (used / left):
+- Directory services (used / left):
+- Identity (used / left):
+- Cloud (used / left):
+
+PART 6. WHAT IS DEFERRED (copy these lines for each deferred fix or part of a fix)
+- fix_id, hosts and hours deferred:
+- Class and due date:
+- Who answers for it:
+- When it will be done, and how you found this date:
+- Exception needed? If yes, who approves it, and until when:
+- What protects the hosts until then, or "nothing yet":
+
+PART 7. THE DEFENCE (at most 300 words)
+- Why not every score of 9.0 or more first (how many there are, their classes, and one finding that this order would put off):
+- What is wrong with the manager's sum:
+- One weakness of the rule, and what you would check before you change it:

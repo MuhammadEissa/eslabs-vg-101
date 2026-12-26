@@ -1,0 +1,276 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S09-L04 — An exception that ends | VG 101</title><meta name="description" content="Session 09: Emergencies and exceptions"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/09-emergencies-and-exceptions/S09-L04-an-exception-that-ends.md">View on GitHub</a></div></div><main><p class="ses">Session 09: Emergencies and exceptions</p><h1>S09-L04 — An exception that ends</h1><h2 id="overview">Overview</h2>
+<p>Sometimes a due date cannot be kept, and there is a good reason. Then somebody must say "yes, we accept this for a time" and sign. Many exceptions are only a sentence, and they live for years. In this lesson you learn to write one that a decision maker can understand, that protects somebody, and that ends.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S09-O4</strong> Write an exception with an owner, a reason and an end date
+</li>
+</ul>
+<h2 id="1-would-you-sign-this">1. Would you sign this?</h2>
+<p>You are responsible for security in a factory. It is 17:45, and this paper is on your table:</p>
+<blockquote><p><strong>Request.</strong> Please approve an exception for the packing server. The update is not possible at the moment for technical reasons. The risk is low, because the server is internal. We will do the update as soon as possible.</p>
+</blockquote>
+<p>Would you sign? Look for the things that you do not know:</p>
+<ul><li>Which update, and which flaw? When was it due?
+</li>
+<li>What are the "technical reasons"? Is it impossible, or only unpleasant?
+</li>
+<li>"Internal": who can reach the server? 5 people or 900?
+</li>
+<li>What protects it in the meantime?
+</li>
+<li>When is "as soon as possible"?
+</li>
+<li>Who calls you if this goes wrong?
+</li>
+</ul>
+<p>If you sign this paper, you accept a risk that nobody has described, for a time that nobody has named. And in two years, somebody will show the paper and say: "But we have an exception."</p>
+<p>An <strong>exception</strong> is a written permission not to follow a rule in one named case, with a reason, a name and an end date. An exception that is well written is not a weakness of a security team. It is a decision, made in the open, by the right person.</p>
+<h2 id="2-when-do-you-need-one">2. When do you need one?</h2>
+<p>Compare the date of the work with the due date. You know this from Session 05.</p>
+<ul><li>The work is finished before the due date: no exception.
+</li>
+<li>The work is finished after the due date: exception, and you ask for it <em>before</em> the due date.
+</li>
+<li>There is no fix yet: at the bank, a control that was tested in time, <strong>together with</strong> a written exception, keeps the promise of the class.
+</li>
+</ul>
+<p>Why does the bank want a paper in the third case? Nobody did anything wrong, and there is nothing to install. The reason is simple. Somebody must decide that the service goes on running with an open flaw. The other possibility always exists: turn it off. It may be a bad idea, but a named person should reject it, and not silence.</p>
+<p>These are the bank's limits. They are the bank's choice and not a standard.</p>
+<div class="t"><table><tr><th>Class
+</th><th>Fix within
+</th><th>Who approves an exception
+</th><th>Longest time after the due date
+</th></tr>
+<tr><td>P1
+</td><td>3 days
+</td><td>CISO
+</td><td>14 days
+</td></tr>
+<tr><td>P2
+</td><td>14 days
+</td><td>CISO
+</td><td>30 days
+</td></tr>
+<tr><td>P3
+</td><td>30 days
+</td><td>Service owner and vulnerability management lead together
+</td><td>90 days
+</td></tr>
+<tr><td>P4
+</td><td>90 days
+</td><td>Service owner and vulnerability management lead together
+</td><td>180 days
+</td></tr>
+</table></div>
+<p>The exception starts on the due date. Let us count one. A P2 finding was seen on 1 March. The fix is due 14 days later, on 15 March. The longest exception ends 30 days after that, on 14 April. So 14 April is the last possible day. It is not the <em>right</em> day. The right day comes from the work: when can it really be done?</p>
+<p>NIST says about exceptions, in SP 800-40 Revision 4: "Organizations should closely track and monitor all exceptions to maintenance plans." To track means: somebody looks at a list, regularly, and acts when a date comes near.</p>
+<h2 id="3-eight-lines">3. Eight lines</h2>
+<p>A good exception fits on one page. It has eight parts. The first three describe, the next three decide, and the last two keep it alive.</p>
+<div class="t"><table><tr><th>
+</th><th>Part
+</th><th>Good
+</th><th>Not enough
+</th></tr>
+<tr><td>1
+</td><td><strong>What</strong>: hosts, flaw, class, due date
+</td><td>"PACK-02, flaw in Form Print 3.1, P2, due 15 March"
+</td><td>"The packing server"
+</td></tr>
+<tr><td>2
+</td><td><strong>Reason</strong>: why the date cannot be kept
+</td><td>"The maker of the packing machine tests the update until 6 April"
+</td><td>"Technical reasons"
+</td></tr>
+<tr><td>3
+</td><td><strong>What could happen</strong>, and who would notice
+</td><td>"An attacker in the office network could stop the packing line. We lose about 4 hours"
+</td><td>"Low risk"
+</td></tr>
+<tr><td>4
+</td><td><strong>Protection until then</strong>, and when it was tested
+</td><td>"Only two computers can reach it. Tested 14 March, again each Monday"
+</td><td>"It is behind the firewall"
+</td></tr>
+<tr><td>5
+</td><td><strong>What is still open</strong>
+</td><td>"Whoever controls one of the two computers can use the flaw"
+</td><td><em>(empty)</em>
+</td></tr>
+<tr><td>6
+</td><td><strong>Owner</strong>: who does the work and answers for it
+</td><td>"Lead of factory IT"
+</td><td>"IT"
+</td></tr>
+<tr><td>7
+</td><td><strong>End date, and what must be done by then</strong>
+</td><td>"8 April: update installed 7 April, version read on 8 April"
+</td><td>"As soon as possible"
+</td></tr>
+<tr><td>8
+</td><td><strong>What ends it earlier</strong>
+</td><td>"A report of attacks; a control test that fails"
+</td><td><em>(empty)</em>
+</td></tr>
+</table></div>
+<p>And under it: a number, the name of the person who approves, and the date.</p>
+<h3 id="the-reason-is-not-the-wish">The reason is not the wish</h3>
+<p>"We need the server" is a wish. Everybody needs his server. The reason explains why the <em>date</em> cannot be kept, and why you do not take another way. A helpful form is: "We cannot do it by [date], because [fact]. We looked at [other way], and we do not take it, because [price]."</p>
+<p>Example: "We cannot update by 15 March, because the maker's test ends on 6 April. We looked at turning the server off until then. The line would stand still for three weeks." Now the person who signs can compare. Perhaps three weeks are too expensive. Perhaps there is a holiday, and nobody packs anything. In that case the paper has helped to find a better answer.</p>
+<h3 id="what-is-still-open">What is still open</h3>
+<p>This is the line that people like to leave out. They fear that the exception will be refused. The opposite is true for a good decision maker: a paper without any weakness looks suspicious.</p>
+<p>There is a second reason. The person who signs accepts the <em>rest</em>, and not the whole flaw. The part of a risk that is left after your protection is called <strong>residual risk</strong>. If you do not describe it, this person does not know what he or she has signed. And if it happens, the signature protects nobody.</p>
+<h3 id="who-owns-and-who-approves">Who owns, and who approves?</h3>
+<p>The <strong>owner</strong> does the work, or makes sure that it is done. The <strong>approver</strong> accepts the risk. They should not be the same person, because nobody should approve only his own delay. If a vendor does the work, the owner is still somebody in your own organisation: the person who calls the vendor when the date is near. A vendor cannot answer for your risk.</p>
+<h2 id="4-the-end-date-is-a-promise">4. The end date is a promise</h2>
+<p>A good end date has three properties.</p>
+<p><strong>It is a day, and not a condition.</strong> "Until the vendor delivers" is a condition. If the vendor never delivers, the exception never ends. Write a day. If the vendor is late, you must come back and explain.</p>
+<p><strong>It comes from the work, with the check included.</strong> Suppose that the installation is on 7 April. If the exception ends on 7 April, there is no time to prove that it worked. If it ends on 8 April, the proof is part of it. If you write the longest possible day, 14 April, "to be safe", you give away the only pressure that you have.</p>
+<p><strong>Something happens on this day.</strong> On the end date there are only three possible results:</p>
+<ol><li>The fix is there and proved. The exception is closed.
+</li>
+<li>The fix is not there. The owner comes back <em>before</em> this day with a new request, a new reason and the new facts.
+</li>
+<li>Neither. Then the rule applies again as if there had been no exception: the service is switched off or isolated, or the approver decides otherwise in writing.
+</li>
+</ol>
+<p>Decide the third result now, while everybody is calm. On the end date itself, nobody wants to be the person who turns off a server.</p>
+<h3 id="what-ends-it-earlier">What ends it earlier</h3>
+<p>An exception is based on facts. If a fact changes, the permission must not live on. The typical changes are: attacks are reported or increase; the test of the control fails; somebody finds signs of a compromise; the fix arrives earlier than planned. Write one or two of them into the paper, with the person who would notice.</p>
+<h2 id="5-old-exceptions">5. Old exceptions</h2>
+<p>At the end of 2026, Gulf Meridian Bank had 11 written exceptions. Seven of them had no end date. How does this happen? Nobody decides to be careless. A paper is signed on a busy evening, and then no process ever touches it again.</p>
+<p>Three habits keep the list short.</p>
+<p><strong>Put the end date where dates are seen.</strong> The exception belongs in the same place as the tickets, with a reminder a week before. A paper in a folder reminds nobody.</p>
+<p><strong>Count renewals.</strong> The first exception is a plan. The second for the same case is a warning. At the third one, the question is no longer "until when?". The question is: "Do we pay for a replacement, or do we accept this for good?" That is a decision for the person with the money.</p>
+<p><strong>Read the list once a month.</strong> For each line: does the reason still hold? Is the protection still there, and when was it tested? Many exceptions can be closed in this meeting, because the server was switched off long ago.</p>
+<p>NIST gives the same advice for systems that cannot be patched at all: organisations should be "periodically reevaluating their alternatives to patching".</p>
+<h3 id="when-you-should-say-no">When you should say no</h3>
+<p>It is part of your work to advise against an exception. Say it openly in these cases:</p>
+<ul><li>the protection was not tested;
+</li>
+<li>there is another way that costs little, and nobody looked at it;
+</li>
+<li>the flaw is used in attacks, and the way to it is open;
+</li>
+<li>signs of a compromise exist. Then this is a case for the incident team, and not for a paper about dates.
+</li>
+</ul>
+<p>You advise. The approver decides. Write down your advice, also if the decision is different.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>The program and its flaw are invented.</p>
+<h3 id="finding">Finding</h3>
+<p>It is Wednesday 10 February 2027 at Gulf Meridian Bank. Statement Archive is a program on GMB-SRV140, an internal server rated Medium. A flaw in it is P3. It was first seen on 18 January, so it is due on 17 February. The Server team asks for an exception "until the end of the year, because the program will be replaced anyway".</p>
+<h3 id="evidence">Evidence</h3>
+<ul><li>The maker's fix needs a newer database, and this program cannot use it. So the fix cannot be installed here.
+</li>
+<li>The replacement project has a plan. The last user moves on Friday 16 April.
+</li>
+<li>Nine people in the finance department use the program. In January, only their computers, the backup server and the bank's scanner opened a connection to it.
+</li>
+<li>The flaw needs a valid user name and password.
+</li>
+<li><strong>Not confirmed:</strong> whether the nine people still need the program every day. Two of them say "once a week".
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<p>The analyst does not support "until the end of the year". No fact stands behind this date. The plan gives a better one: 16 April is the last user, and the server can be switched off in the following week. The proof is that the server no longer answers. So the end date is Friday 23 April 2027.</p>
+<p>Is this allowed? The longest exception for P3 is 90 days from 17 February. That is 18 May. The date of 23 April is inside the limit.</p>
+<h3 id="action">Action</h3>
+<p>The exception, as it goes to the two people who sign:</p>
+<blockquote><p><strong>What.</strong> GMB-SRV140, Statement Archive, one flaw, P3, due 17 February 2027.</p>
+<p><strong>Reason.</strong> The fix cannot be installed, because the program does not work with the newer database. The replacement is planned, and the last user moves on 16 April. We looked at turning it off now. Finance would lose the statements for two month-ends.</p>
+<p><strong>What could happen.</strong> Somebody with a stolen password of one of nine users could read all statements in the archive.</p>
+<p><strong>Protection.</strong> Only the nine computers, the backup server and the scanner can connect. Tested on 9 February, and again on the first Monday of each month.</p>
+<p><strong>Still open.</strong> Whoever controls one of the nine computers can use the flaw.</p>
+<p><strong>Owner.</strong> Faisal Darwish, lead of the Server team.</p>
+<p><strong>End.</strong> 23 April 2027: the server is switched off, and a scan gets no answer.</p>
+<p><strong>Ends earlier if</strong> attacks are reported, or if a test of the protection fails.</p>
+</blockquote>
+<p>The lead of IT Infrastructure, as service owner, and Mariam Qasim sign on 11 February. The head of the finance department has confirmed the date of the last move.</p>
+<h3 id="check">Check</h3>
+<p>On Friday 16 April, a week before the end, the reminder arrives. Eight people have moved, and one is on leave until Monday. The owner writes this down, and the date stays. On 23 April the server is off, and the scan gets no answer. The exception is closed with this result.</p>
+<h2 id="case">Case</h2>
+<p><strong>This Case is practice. You do not submit it.</strong> Write your own answers before you read on.</p>
+<p>You help Al Noor Health, a fictional hospital group in Abu Dhabi. It is Thursday 4 March 2027. The hospital has no rules in days. Its new draft says: a serious flaw is fixed within 14 days, and an exception needs an owner, a reason, a protection and an end date.</p>
+<p>These are the facts. The program is invented.</p>
+<ul><li>Ward Round is an app on 40 shared tablets of the nurses. It shows the list of patients of a ward. If a tablet is locked, the list that was opened last can still be read by anybody who holds the tablet in the hand. The flaw cannot be used through the network.
+</li>
+<li>The flaw was seen on Monday 1 March.
+</li>
+<li>The new version of the app is ready. 28 tablets can take it, and they get it tonight. The other 12 are too old for it.
+</li>
+<li>12 new tablets are already in the store. For each exchange, a nurse and a colleague of IT need an hour together. The wards can give this time only on Wednesdays, for three tablets on each Wednesday. The first one is 10 March. The old tablet is emptied in the same hour.
+</li>
+<li>Without a tablet, a ward works with a printed list. The list is old after some hours, and wrong entries have happened.
+</li>
+<li>If a nurse opens the empty start page before the tablet is locked, no list can be read. Each ward has a cupboard with a lock.
+</li>
+<li>The team of Maha Idris, the IT operations manager, exchanges the tablets. The director of nursing answers for the work on the wards and for the patient lists.
+</li>
+</ul>
+<p>A colleague writes: "Please give us an exception for the 40 tablets until the end of the summer."</p>
+<p>Your tasks:</p>
+<ol><li>When is the fix due by the draft rule? For how many tablets do you need an exception on this day?
+</li>
+<li>Which end date do you propose? Show how you counted.
+</li>
+<li>Who is the owner, and who approves?
+</li>
+<li>Write the lines "Protection" and "Still open". Nobody can use a firewall here.
+</li>
+<li>Write two things that end the exception earlier.
+</li>
+</ol>
+<h3 id="model-answers">Model answers</h3>
+<ol><li>The fix is due on 15 March. 28 tablets have it since 4 March, so nothing has to be accepted for them. On Wednesday 10 March, three old tablets are exchanged. On 15 March, <strong>nine</strong> old tablets are left, and the exception is for these nine. An exception for 40 would hide that most of the work is already done.
+</li>
+<li>Three tablets go on each Wednesday: 10, 17, 24 and 31 March. That is 4 × 3 = 12. So the exception runs from 15 March to <strong>Wednesday 31 March 2027</strong>. The last three old tablets are emptied on this day, and a colleague counts them. No extra day is needed, because the count is part of the exchange. "The end of the summer" has no fact behind it.
+</li>
+<li>The owner is Maha Idris, because her team does the exchange. She should not approve it, because she would approve her own delay. The director of nursing approves: she answers for the patient lists, and she can compare the risk with the work on paper.
+</li>
+<li><strong>Protection:</strong> "Before a nurse puts an old tablet down, she opens the empty start page. An old tablet that nobody uses is in the locked cupboard. At each change of shift, the head nurse counts the old tablets and looks at the screen of each one. First count on 4 March." <strong>Still open:</strong> "In a busy hour, somebody forgets the step, and a visitor reads the names on a tablet that lies on a bed. No record would show it." This protection depends on people. So the count is its test, and the short time matters.
+</li>
+<li>For example: an old tablet is missing at a count; a count finds a list on a locked screen for the second time; more wards can give time, and the exchange is finished earlier. A missing tablet is not only the end of an exception. It is a case for the people who handle incidents.
+</li>
+</ol>
+<p>You can also say: "We take the last nine tablets away on 15 March and work on paper." Then you need no exception. Write down the price, and let the director of nursing decide.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>An exception says: "Valid until the vendor delivers the new version." What is wrong, and how do you repair it?
+</li>
+</ol>
+<p>Answer: This is a condition and not a day. If the vendor never delivers, it never ends. Ask the vendor for a date, add the time for the check, and write this day. If the vendor is late, the owner must ask again before the day comes.</p>
+<ol start="2"><li>At the bank, a P2 finding is seen on 5 April. On which day is it due, and what is the last possible day of an exception?
+</li>
+</ol>
+<p>Answer: It is due 14 days later, on 19 April. The longest exception for P2 is 30 days, so the last possible day is 19 May. The right end date is the day on which the work is done and checked, if that is earlier.</p>
+<ol start="3"><li>Why does a good exception describe what is still open?
+</li>
+</ol>
+<p>Answer: Because the person who signs accepts exactly this rest. Without the line, the person does not know what the signature means. It also tells the team what to watch.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Approver</strong> — The person who accepts the risk of an exception and signs it.
+</li>
+<li><strong>CISO</strong> — Chief information security officer: the most senior person responsible for security in an organisation.
+</li>
+<li><strong>Exception</strong> — A written permission not to follow a rule in one named case, with a reason, a name and an end date.
+</li>
+<li><strong>Residual risk</strong> — The part of a risk that is left after your protection.
+</li>
+<li><strong>Service owner</strong> — The bank's name for the application owner: the person or department that answers for a service, agrees its downtime and usually owns its risk.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>An exception is a decision in the open. It needs a case, a reason, a protection, an owner and a day.
+</li>
+<li>The end date is a day. It comes from the work and includes the check.
+</li>
+<li>Write what is still open. The approver signs for this part.
+</li>
+<li>The owner does the work, the approver accepts the risk, and a vendor is neither.
+</li>
+<li><strong>At work this week:</strong> take one old exception. Is there an end date, and has the day already passed? Bring it to the person who signed it.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Guide to Enterprise Patch Management Planning: Preventive Maintenance for Technology</em>, NIST SP 800-40 Rev. 4 (April 2022), National Institute of Standards and Technology: <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">https://csrc.nist.gov/pubs/sp/800/40/r4/final</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S09-L03.html">← S09-L03 — Protect it without a patch</a><a href="S09-L05.html">S09-L05 — Say what you know, and what you do not know →</a></nav></main></body></html>

@@ -1,0 +1,130 @@
+LAB 09, RELEASE 2 OF 4
+Monday 15 March 2027, 15:00 GST
+
+The bank acted this morning. Perhaps you decided something else. Leave your
+answers of release 1 as they are, and go on from the facts below.
+
+----------------------------------------------------------------------------
+2.1  What happened since 07:30
+----------------------------------------------------------------------------
+  07:55  Mariam Qasim proposes an emergency.
+  08:05  The CISO declares it. Dina Khoury and the CISO approve change
+         CHG-2027-0201 by phone.
+  08:25  Network security closes port 8443 of 203.0.113.15 on the internet
+         firewalls. The people outside use the VPN or come to the office.
+  11:20  Karim Nassar, who leads the SOC, has a copy of the memory and of the
+         logs of GMB-RDS01. No service was restarted before.
+  15:00  No service has been restarted on any host. No setting of the broker
+         has been changed.
+
+----------------------------------------------------------------------------
+2.2  Notice 2 of the maker, 15 March 2027, 14:30 GST. It replaces notice 1.
+----------------------------------------------------------------------------
+  - The attacker does NOT need a user name or a password.
+  - The flaw can be used through the service port, TCP 47110, too. It does not
+    matter whether the web gateway is on or off.
+  - Three customers have now reported attacks.
+  - There is still no fix, and we still cannot give a date.
+  - The broker has a list "allowed addresses" for port 47110. Until a customer
+    writes the first entry, every address can connect. An entry works after a
+    restart of the service, which takes about 5 minutes and ends all open
+    sessions.
+
+----------------------------------------------------------------------------
+2.3  The test of this morning, 09:10 GST
+----------------------------------------------------------------------------
+  From                         To                    Port    Result
+  a phone on a mobile network  203.0.113.15          8443    no answer
+  an office workstation        GMB-RDS01             8443    sign-in page
+
+----------------------------------------------------------------------------
+2.4  Where the broker runs. State at 15:00
+----------------------------------------------------------------------------
+  Host        Version  Web gateway  Read by
+  GMB-RDS01   4.2.6    on           Server team, on the host
+  GMB-RDS02   4.2.6    on           Server team, on the host
+  GMB-RDS03   4.2.6    on           Server team, on the host
+  GMB-RDS04   4.2.6    on           Server team, on the host
+  GMB-JMP01   4.2.3    off          Server team, on the host. An administrator
+                                    installed it in 2025 for a project
+  GMB-JMP02   4.2.3    off          Server team, on the host. The same project
+  GMB-VND017  4.2.5    off          its vendor, by email at 13:40. The broker is
+                                    built into the vendor's own program
+
+  GMB-JMP03 and GMB-JMP04 do not have the broker. The Server team looked at
+  both by hand.
+
+  GMB-VND017 was not in any scan result since December: a filter of the vendor
+  stops our scanner. The contract does not allow us to sign in to it. Its
+  vendor was told at 11:00 today that the bank treats the flaw as P1.
+
+----------------------------------------------------------------------------
+2.5  Who needs these hosts
+----------------------------------------------------------------------------
+  GMB-RDS01          45 people from outside. Today all of them found another
+                     way. Administrators reach it from the office.
+  GMB-RDS02 to 04    180 people from the two main offices, 10.20.0.0/16 and
+                     10.30.0.0/16. Nobody from the branches, from the VPN or
+                     from a server.
+  GMB-JMP01 to 04    Administrators, on the way to payments, core banking and
+                     card servers. Each jump server carries 20 sessions. On a
+                     normal day, at most 34 are open at the same time.
+  GMB-VND017         See your file s09-connections.csv for February. The host
+                     sends the cash orders of the branches to the transport
+                     company every working day. Its vendor signs in through
+                     the VPN when he has work to do. These VPN accounts use a
+                     password only.
+
+----------------------------------------------------------------------------
+2.6  What could protect them until a fix exists
+----------------------------------------------------------------------------
+  Id  Control                        What it needs, and what it does
+  K1  The broker's own list of       Server team, 10 min for each host, with a
+      allowed addresses              restart of the service. For GMB-VND017
+                                     only the vendor can do it
+  K2  A rule on the internal         Network security, 30 min. No restart. This
+      firewall for port 47110        firewall stands between the networks of
+                                     the bank. Traffic between two hosts of the
+                                     same network does not pass it
+  K3  A rule in the Windows          Server team, 10 min for each host. No
+      firewall of the host itself    restart. On GMB-VND017 only the vendor can
+                                     do it, in the next days
+  K4  An alarm of the EDR agent      SOC, 60 min. It reports within minutes when
+      when the broker starts an      this happens. It does not stop it. There
+      unusual program                is no agent on GMB-VND017
+  K5  Stop the broker service and    Server team, 5 min for each host. Nobody
+      set it to "disabled"           can use the broker on this host
+  K6  A second factor on the         Identity team, 3 hours. After the password,
+      sign-in page of the broker     the user confirms on a phone
+  K7  Close all ports of             Network security, 10 min
+      203.0.113.15 on the internet
+      firewalls
+
+  Addresses: GMB-RDS01 is in the network 10.10.0.0/24. GMB-RDS02 to 04 and the
+  four jump servers are in 10.10.2.0/24, with other core servers. GMB-VND017 is
+  in 10.10.3.0/24, with the other vendor-managed servers.
+
+  The bank's rule while no fix exists: a control that was tested by the end of
+  day 3, together with a written exception, keeps the promise of the class.
+  Today, Monday, is day 0.
+
+============================================================================
+YOUR DECISIONS FOR RELEASE 2. Time after the first reading: 40 minutes.
+All answers together: at most 3,900 characters.
+============================================================================
+2a  (4 marks) Which two statements that you used this morning are no longer
+    true? What does each one change?
+
+2b  (8 marks) Choose the control or controls for each of the four groups:
+    GMB-RDS01; GMB-RDS02 to 04; GMB-JMP01 and 02; GMB-VND017. For each one:
+    who may still connect, what stops working, and what must happen before a
+    service is restarted or stopped. For GMB-VND017, name each source that
+    your file shows, and say what you do about it.
+
+2c  (8 marks) Write the test as a table with at least six lines: from where, to
+    which host and port, the result that you want, and who does it. Include
+    connections that must fail and connections that must still work. Then say
+    what the test in 2.3 did not prove, and when you repeat the tests.
+
+Write your answers in your log NOW, with the time on your own clock.
+Do not open release 3 before.

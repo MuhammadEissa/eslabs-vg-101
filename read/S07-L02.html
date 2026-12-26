@@ -1,0 +1,269 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S07-L02 — Linux: held, installed, in use | VG 101</title><meta name="description" content="Session 07: Patching Windows, Linux and other software"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/07-patching-windows-linux-and-other-software/S07-L02-linux-held-installed-in-use.md">View on GitHub</a></div></div><main><p class="ses">Session 07: Patching Windows, Linux and other software</p><h1>S07-L02 — Linux: held, installed, in use</h1><h2 id="overview">Overview</h2>
+<p>On Linux, one command can update everything. That is why people trust it too quickly. A package can stay old because somebody locked it, and a new package can do nothing because an old program is still running. In this lesson you patch a Linux server step by step, and you find both cases before an attacker does.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S07-O2</strong> Patch Linux through package managers, including held packages and restarts
+</li>
+</ul>
+<h2 id="1-twenty-five-minutes-three-servers">1. Twenty-five minutes, three servers</h2>
+<p>It is 03:00 at night at a fictional parcel company, Falcon Parcels. The update command has run on three Ubuntu servers, and each ended without an error. The window closes at 04:00. The last moment to start something new is 03:25. You are alone, so you do one thing after the other.</p>
+<div class="t"><table><tr><th>Server
+</th><th>What you see now
+</th><th>Time to finish it
+</th></tr>
+<tr><td>A
+</td><td>One package was "kept back" and is still old
+</td><td>Unknown
+</td></tr>
+<tr><td>B
+</td><td>A new kernel is installed; the server was last started in October
+</td><td>A restart: 10 minutes
+</td></tr>
+<tr><td>C
+</td><td>A library is new; four services started before it and still use the old one
+</td><td>2 minutes for each service, or a restart of the server: 10 minutes
+</td></tr>
+</table></div>
+<p>A <strong>library</strong> is a collection of ready-made functions that several programs share. The <strong>kernel</strong> is the central part of the system. You met both in Session 04.</p>
+<p>What do you do in the next 25 minutes, and what do you write for the morning?</p>
+<p>B needs 10 minutes. C needs 8 minutes if you restart the four services, and 10 if you restart the server. Together this is 18 or 20 minutes, so both fit. A does not. You do not know <em>why</em> the package was kept back. Somebody may have had a good reason, and to force it at 03:20 is a bad experiment. So you finish B and C, and for A you write: which package, which version, who locked it, and who decides tomorrow.</p>
+<p>And if you had stopped at "each ended without an error"? Then all three servers would still have an open flaw, and the record would say "done".</p>
+<p>The rest of the lesson is about these three servers: how to see the difference, and what to do.</p>
+<h2 id="2-ask-the-server-what-is-missing">2. Ask the server what is missing</h2>
+<p>A <strong>package</strong> is a program with its files and its version, in a form that the system can install and remove. A <strong>package manager</strong> is the tool that does this. Ubuntu and Debian use <code>apt</code>. Red Hat Enterprise Linux uses <code>dnf</code>. A <strong>repository</strong> is a place on a server from which the package manager gets packages.</p>
+<p>First comes the question that changes nothing. In the table, the left column is a purpose, and the other two are the commands.</p>
+<div class="t"><table><tr><th>Purpose
+</th><th>Ubuntu and Debian
+</th><th>Red Hat Enterprise Linux
+</th></tr>
+<tr><td>Get the newest list of packages
+</td><td><code>sudo apt update</code>
+</td><td>Done by the next command when needed
+</td></tr>
+<tr><td>Show what could be updated
+</td><td><code>apt list --upgradeable</code>
+</td><td><code>dnf check-update</code>
+</td></tr>
+<tr><td>Show what would happen
+</td><td><code>apt-get --simulate upgrade</code>
+</td><td><code>dnf upgrade --assumeno</code>
+</td></tr>
+<tr><td>Show security notices that concern this server
+</td><td>–
+</td><td><code>dnf updateinfo list --security</code>
+</td></tr>
+</table></div>
+<p>Three details save you from mistakes.</p>
+<p><strong>An old list gives an old answer.</strong> On Ubuntu and Debian, if nobody has run <code>apt update</code>, the server compares itself with last month's list. It then says that all is well. The word "update" is confusing: this command renews only the <em>list</em>. The command <code>apt upgrade</code> installs.</p>
+<p><strong>The server knows only its own repositories.</strong> If a program came from another place, such as a file that somebody downloaded, no command in this table mentions it.</p>
+<p><strong>"Available" is not the same as "will be installed".</strong> The DNF documentation says this openly about its own check: that a version is available "does not imply that subsequent <code>dnf upgrade</code> will install it". One reason is a lock.</p>
+<p><code>dnf check-update</code> also talks to scripts. It ends with the exit code 100 if updates are available, with 0 if there are none, and with 1 if there was an error. A script that treats every number except 0 as an error will report a perfectly normal server as broken.</p>
+<h3 id="install">Install</h3>
+<p>The commands below change a server. <strong>Try them on a test server first, and use them on others only in an approved window, with a backup and a way back.</strong></p>
+<pre><code>Ubuntu and Debian:   sudo apt update
+                     sudo apt upgrade
+Red Hat:             sudo dnf upgrade</code></pre>
+<p>On Ubuntu and Debian this brings all packages to the newest version, not only the security updates. The Red Hat command does the same. If you may install only the security updates on Red Hat, <code>sudo dnf upgrade --security</code> does this. Read the list that the command shows before you say yes. If the list wants to <em>remove</em> a package, stop and find out why.</p>
+<p>This is also why <code>apt-get dist-upgrade</code> and <code>apt full-upgrade</code> need more care than <code>apt upgrade</code>. They may remove packages to finish their work. On a database server at 03:00, that is not a surprise that you want.</p>
+<h2 id="3-the-package-that-stays-old">3. The package that stays old</h2>
+<p>You ran the update, and one package is still old. On Ubuntu you may see a line that says "The following packages have been kept back". On Red Hat you may see nothing at all. There are four common reasons, and each has a different answer. The command <code>dnf versionlock</code> is an addition to <code>dnf</code>, a plugin. If the server does not know the command, the plugin must be installed first.</p>
+<div class="t"><table><tr><th>Reason
+</th><th>How you see it
+</th><th>What to do
+</th></tr>
+<tr><td>Somebody locked it
+</td><td><code>apt-mark showhold</code>, or <code>dnf versionlock list</code>
+</td><td>Ask who and why; see below
+</td></tr>
+<tr><td>The new version needs other packages to change
+</td><td>The simulation names them
+</td><td>Read what would change; test it
+</td></tr>
+<tr><td>Ubuntu gives the update to servers in steps
+</td><td>The package is not locked, and it is not a security update
+</td><td>Wait some days
+</td></tr>
+<tr><td>Its repository is switched off or unreachable
+</td><td>Errors in <code>apt update</code>; the repository is missing from <code>dnf repolist</code>
+</td><td>Repair the source, and ask since when
+</td></tr>
+</table></div>
+<p>The third reason is easy to misunderstand. Ubuntu calls it <strong>phased updates</strong>: an ordinary update first goes to a small part of all computers. Security updates are not treated in this way. So if a <em>security</em> update is missing, do not write "phased, will come later". Look for another reason.</p>
+<h3 id="a-hold-is-a-decision">A hold is a decision</h3>
+<p>A <strong>hold</strong> is a mark that tells the package manager not to change a package. On Red Hat the same idea is called a <strong>version lock</strong>. People set it for a reason. Typical reasons: the new version once broke the application; the maker of the application supports only one version; a restart of this service needs an agreement.</p>
+<p>The reason may be excellent on the day of the hold. The problem is time. The hold does not end by itself, it sends no message, and it stops <em>all</em> new versions, also those that close a flaw. After half a year the person has moved to another job, and the server still holds the package.</p>
+<p>So a hold needs the same facts as every exception: <strong>who, why, until when.</strong> Without them, it is only a forgotten switch.</p>
+<p>There is a second trap, in the other direction. A package on hold is not always an <em>old</em> package. If the distribution has published nothing newer, the hold costs nothing today. Do not count holds. Count packages that are older than the newest one for this distribution. The hold is the possible reason, and not the flaw.</p>
+<h3 id="how-to-release-it">How to release it</h3>
+<p>Work in this order:</p>
+<ol><li>Find the date and the person: the change records, the team, the owner of the service.
+</li>
+<li>Ask if the reason still exists. Perhaps the application had a new version in spring.
+</li>
+<li>Test the newest package on a test server with the same application.
+</li>
+<li>Plan it as a change with a way back. In the window: release, update, start, test.
+</li>
+<li>If the lock is still needed afterwards, set it again at the <em>new</em> version, with a date for the next look.
+</li>
+</ol>
+<p>These are the commands for steps 4 and 5. <strong>They change the server. Use them on a test server first.</strong> The package <code>nginx</code>, a web server program, is only an example.</p>
+<pre><code>Ubuntu and Debian:   sudo apt-mark unhold nginx
+                     sudo apt-get install --only-upgrade nginx
+                     sudo apt-mark hold nginx
+Red Hat:             sudo dnf versionlock delete nginx
+                     sudo dnf upgrade nginx
+                     sudo dnf versionlock add nginx</code></pre>
+<p>On the internet you will find the advice to use <code>--allow-change-held-packages</code>. The Debian manual calls this a "dangerous option" and warns that it can potentially destroy your system. The slow way with a question to a colleague is shorter than the repair.</p>
+<p>And if the owner says no? Then the flaw stays, and the package needs a real exception, with a reason, an end date and something that protects the server until then.</p>
+<h2 id="4-new-on-the-disk-old-in-the-memory">4. New on the disk, old in the memory</h2>
+<p>Session 04 showed you how to compare the time of an installation with the time of a start. Here you need the next step: <strong>what exactly must start again, and how do you find it on a busy server?</strong></p>
+<h3 id="the-kernel">The kernel</h3>
+<p>A new kernel is installed <em>beside</em> the old one. It is used after the next restart of the server. Until then, all commands of the package manager say that the newest kernel is there, and they are right: it is there.</p>
+<ul><li>On Ubuntu and Debian, the file <code>/var/run/reboot-required</code> appears when a package asks for a restart. If it exists, plan one. If it does not exist, this is not a full proof, because not every program knows this file.
+</li>
+<li>On Red Hat, <code>dnf needs-restarting -r</code> answers the question for the whole host.
+</li>
+</ul>
+<p>Do not rely on <code>uname -r</code> alone on Ubuntu. It shows a shortened form of the version. Session 04 explained where to find the full one.</p>
+<p>By default, Ubuntu's automatic updates do not restart the server. The setting <code>Automatic-Reboot</code> is "false" until somebody changes it. This is a wise default for a server that must not disappear at noon. It also means that a server can install every kernel for a year and use none of them.</p>
+<h3 id="libraries">Libraries</h3>
+<p>A library has no "start" of its own. Programs load it when they start. If ten programs use it, ten programs have the old copy. This is the most common hidden gap on Linux, because a small update of a library mentions no service at all.</p>
+<div class="t"><table><tr><th>Question
+</th><th>Ubuntu and Debian
+</th><th>Red Hat
+</th></tr>
+<tr><td>Which services use old files?
+</td><td><code>sudo needrestart -r l</code>
+</td><td><code>sudo dnf needs-restarting -s</code>
+</td></tr>
+<tr><td>Must the whole server restart?
+</td><td><code>sudo needrestart -k</code>, and the file above
+</td><td><code>sudo dnf needs-restarting -r</code>
+</td></tr>
+</table></div>
+<p>Both tools may have to be installed first. The letter <code>l</code> in <code>needrestart -r l</code> means "list". With <code>a</code>, the tool restarts services automatically. <strong>Do not try </strong><code><strong>a</strong></code><strong> on a server that people use.</strong> From Ubuntu 24.04 on, the tool restarts most affected services by itself after an update, except for a list of services that it leaves alone. This is helpful, and it brings two new questions. May this service restart at this hour? And which services are on the list and still old? Two servers with different Ubuntu versions can behave differently after the same command.</p>
+<p>The exit code is a trap here as well. <code>needs-restarting -r</code> ends with 1 if a restart <em>is</em> needed and with 0 if not. A script that reads 1 as "the check failed" hides exactly the servers that you are looking for.</p>
+<h3 id="restart-a-service-or-the-whole-server">Restart a service or the whole server?</h3>
+<p>Restarting the services is quicker and stops less. Restarting the server is simpler and leaves nothing behind. Three questions decide:</p>
+<ol><li>Was the kernel updated? Then only a restart of the server brings it into use, except for the special case in section 5.
+</li>
+<li>Is the library used by nearly everything, such as the central C library or the encryption library? Red Hat recommends a restart of the system after such updates. If this is not possible, restart every service that uses it.
+</li>
+<li>Can another server do the work in the meantime? Then the restart costs little, so take the simple way.
+</li>
+</ol>
+<p>If you restart only services, look at the list of old users again afterwards. It must be empty. A service that somebody forgot is exactly the one that nobody will think of tomorrow.</p>
+<h2 id="5-live-patching-a-bridge-for-the-kernel">5. Live patching: a bridge for the kernel</h2>
+<p>Can Linux change a running kernel, as hotpatching does on Windows? Yes. It is called <strong>live patching</strong>. Ubuntu's service is <em>Livepatch</em>, and Red Hat's is <em>kpatch</em>. The idea is the same: the running kernel gets a small correction in memory.</p>
+<p>Read the limits before you promise anything.</p>
+<ul><li>It covers <strong>selected</strong> flaws of the kernel. Ubuntu says critical and high ones, and Red Hat says selected ones with the ratings Important and Critical.
+</li>
+<li>It does <strong>not</strong> cover libraries or services. Server C from the beginning gets no help from it.
+</li>
+<li>It works for a limited time for each kernel version, and it needs the service of the distribution.
+</li>
+<li>Ubuntu says it in one sentence: Livepatch "is not a replacement for rebooting".
+</li>
+</ul>
+<p>So live patching is a bridge. It protects you from Tuesday, when the kernel flaw is published, until Sunday, when the server may restart. It is not made to replace the restarts of a whole year.</p>
+<p>It also makes your evidence harder. The kernel version still looks old, and one flaw is closed in memory. Then the version number is not enough. Ask the live patching tool which corrections are active, and compare them with the CVE that you care about.</p>
+<h2 id="6-one-server-one-window">6. One server, one window</h2>
+<p>Put the pieces together. This is a good order for one Linux server:</p>
+<ol><li><strong>Before the window:</strong> renew the list, simulate, read what will change. List the holds. Look for a restart that is still open from last time.
+</li>
+<li><strong>Check the way back:</strong> the backup or the snapshot is there, and the disk has free space. A <strong>snapshot</strong> is a saved state of a virtual server or a disk, to which you can return.
+</li>
+<li><strong>Take the server out of use</strong> if another one can do its work.
+</li>
+<li><strong>Install,</strong> and read the last lines of the output. Was something kept back? Was there an error?
+</li>
+<li><strong>Restart</strong> the server or the affected services.
+</li>
+<li><strong>Look again:</strong> nothing uses old files, the running kernel is the installed one, and the service answers a real request.
+</li>
+<li><strong>Write down</strong> what is still open, with a name for tomorrow.
+</li>
+</ol>
+<p>Step 1 has a pleasant side effect. If you find the hold on Monday morning, you can talk to a person. If you find it at 03:00, there is nobody to ask.</p>
+<p>A final word about <em>automatic</em> updates. Ubuntu can install security updates every day by itself with <code>unattended-upgrades</code>. On many small servers this is the best choice, because an automatic update today is better than a perfect plan for next month. It has a list of packages that it must not touch, and it writes its results into <code>/var/log/unattended-upgrades</code>. At the bank, this automatic is switched off on the web servers, because the ring decides the day. This choice has a price: if the ring does not run, nothing comes.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="finding">Finding</h3>
+<p>Falcon Parcels has a server with the name <code>label-02</code>. It runs Debian 12 and prints the address labels. On 18 January 2027 a scan reports a flaw in the image library, rated High. The administrator answers: "I updated all packages on Thursday. False alarm." The flaw is invented.</p>
+<h3 id="evidence">Evidence</h3>
+<ul><li><code>apt-mark showhold</code> prints nothing. No package is on hold.
+</li>
+<li>The version of the library's package on the disk is the one from Debian's security notice.
+</li>
+<li><code>needrestart -r l</code> names one service that still uses the old library: the label program. It was started on 2 December 2026.
+</li>
+<li>The library was installed on Thursday 14 January at 22:10.
+</li>
+<li><strong>Not confirmed:</strong> whether a scan with a login looks at the disk or at the running program. <strong>Next evidence:</strong> the text of the scanner's result for this host.
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<p>The finding is right, and the administrator is half right. The new library is on the disk. The label program started six weeks earlier, so it still works with the old one. Nothing has to be installed. One service must start again.</p>
+<h3 id="action">Action</h3>
+<p>Labels are needed from 05:00 to 23:00. On Tuesday 19 January at 23:30, the administrator restarts the label program and prints one test label. If the test fails twice, he goes back to the package from before Thursday, with the shift leader's agreement. For the future, step 6 goes into his checklist: <em>look for programs with old files after every update</em>.</p>
+<h3 id="check">Check</h3>
+<p>After the restart, the list of services with old files is empty. The start time of the label program is later than 14 January, 22:10. The scan on Wednesday no longer reports the flaw.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>On an Ubuntu server, <code>apt list --upgradeable</code> shows nothing. Your colleague says that the server is up to date. Which two facts do you want to know first?
+</li>
+</ol>
+<p>Answer: When the list of packages was last renewed with <code>apt update</code>, and whether all the repositories that the server needs answered. An old or incomplete list also shows nothing. After that, ask for software that did not come from these repositories.</p>
+<ol start="2"><li>A script checks 50 Red Hat servers with <code>dnf needs-restarting -r</code> and reports: "44 servers fine, check failed on 6 servers with code 1." What does this really mean?
+</li>
+</ol>
+<p>Answer: Code 1 means that a restart is needed. The check worked. Six servers wait for a restart, and the script gives the result a wrong name.</p>
+<ol start="3"><li>A database package has been on hold since March. The newest package from the distribution has the same version as the one on the server. Is there a flaw to report today?
+</li>
+</ol>
+<p>Answer: No. The installed package is the newest one, so the hold stops nothing today. But the hold has no owner, reason or end date yet, and it will stop the next security update. Ask for these three facts now.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Hold</strong> — A mark that tells the package manager not to change a package; on Red Hat systems it is called a version lock.
+</li>
+<li><strong>Kernel</strong> — The central part of an operating system, which controls the hardware and all other programs.
+</li>
+<li><strong>Library</strong> — A collection of ready-made functions that several programs share.
+</li>
+<li><strong>Live patching</strong> — Correcting a running Linux kernel in memory, for selected flaws and a limited time, until the server can restart.
+</li>
+<li><strong>Package</strong> — A program with its files and its version, in a form that the system can install and remove.
+</li>
+<li><strong>Package manager</strong> — The tool that installs, updates and removes packages, such as <code>apt</code> or <code>dnf</code>.
+</li>
+<li><strong>Phased update</strong> — On Ubuntu: an ordinary update that goes to a small part of all computers first; security updates are not phased.
+</li>
+<li><strong>Repository</strong> — A place from which the package manager gets packages.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Renew the list before you believe the answer. The server knows only its own repositories.
+</li>
+<li>A hold is a decision with a date. Ask who, why and until when. A hold on the newest version costs nothing today.
+</li>
+<li>A new kernel needs a restart of the server. A new library needs a restart of everything that uses it.
+</li>
+<li>Learn the exit codes: 100 from <code>dnf check-update</code> and 1 from <code>needs-restarting -r</code> are results, not errors.
+</li>
+<li>Live patching is a bridge until the next restart. It does not cover libraries or services.
+</li>
+<li><strong>At work this week:</strong> on one Linux test server, list the holds and the services that still use old files. Can you name a reason for each line?
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Automatic updates</em>, Ubuntu Server documentation: <a href="https://ubuntu.com/server/docs/how-to/software/automatic-updates/">https://ubuntu.com/server/docs/how-to/software/automatic-updates/</a>
+</li>
+<li><em>apt-mark</em>, Debian manual pages: <a href="https://manpages.debian.org/trixie/apt/apt-mark.8.en.html">https://manpages.debian.org/trixie/apt/apt-mark.8.en.html</a>
+</li>
+<li><em>DNF command reference</em>, DNF documentation: <a href="https://dnf.readthedocs.io/en/latest/command_ref.html">https://dnf.readthedocs.io/en/latest/command_ref.html</a>
+</li>
+<li><em>DNF needs-restarting plugin</em>, dnf-plugins-core documentation: <a href="https://dnf-plugins-core.readthedocs.io/en/latest/needs_restarting.html">https://dnf-plugins-core.readthedocs.io/en/latest/needs_restarting.html</a>
+</li>
+<li><em>DNF versionlock plugin</em>, dnf-plugins-core documentation: <a href="https://dnf-plugins-core.readthedocs.io/en/latest/versionlock.html">https://dnf-plugins-core.readthedocs.io/en/latest/versionlock.html</a>
+</li>
+<li><em>Canonical Livepatch</em>, Ubuntu: <a href="https://ubuntu.com/security/livepatch">https://ubuntu.com/security/livepatch</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S07-L01.html">← S07-L01 — Many ways to patch Windows</a><a href="S07-L03.html">S07-L03 — The programs that nobody counts →</a></nav></main></body></html>

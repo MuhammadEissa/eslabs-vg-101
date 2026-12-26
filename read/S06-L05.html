@@ -1,0 +1,275 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S06-L05 — Is it really in? | VG 101</title><meta name="description" content="Session 06: Patch management"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/06-patch-management/S06-L05-is-it-really-in.md">View on GitHub</a></div></div><main><p class="ses">Session 06: Patch management</p><h1>S06-L05 — Is it really in?</h1><h2 id="overview">Overview</h2>
+<p>A tool reports "Installed", and everybody wants to go home. But an installed patch protects nobody until it is in use. In this lesson you learn to separate four states that look the same in a report, and to close a finding only with evidence from the host.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S06-O5</strong> Verify installation, restart and closure by rescan
+</li>
+</ul>
+<h2 id="1-one-number-for-the-ciso">1. One number for the CISO</h2>
+<p>It is Monday 18 January 2027, 08:30. The CISO has a meeting at 09:00. She wants one number: how much of ring W1 is finished? W1 is the group of 185 workstations whose last day was Friday.</p>
+<p>You have a report from the update console and a list that was read from the computers this morning.</p>
+<div class="t"><table><tr><th>Fact
+</th><th>Workstations
+</th></tr>
+<tr><td>In the ring
+</td><td>185
+</td></tr>
+<tr><td>Console says "Installed"
+</td><td>181
+</td></tr>
+<tr><td>The new version of Windows is really on the disk
+</td><td>178
+</td></tr>
+<tr><td>Of these, not restarted since the installation
+</td><td>9
+</td></tr>
+</table></div>
+<p>A colleague has already written the message: "181 of 185, 98 per cent. Finished." It takes ten seconds to send. It is also wrong.</p>
+<p>Do the sums yourself. How many of the 185 are protected this morning? Would the ring pass a gate of 95 per cent?</p>
+<p>178 have the new version. Nine of them still run the old one, because Windows changes these files only at a restart. These nine were switched off on Friday evening, so the forced restart did not reach them. They installed the update this morning. So <strong>169</strong> are protected: 169 of 185 is <strong>91.4 per cent</strong>. The gate needs 176. The ring is seven computers short.</p>
+<p>The CISO does not get bad news from this. She gets a sentence that she can use: "169 of 185 are protected. Nine need only a restart, and we will ask these people today."</p>
+<p>Has the ring missed the gate? Not yet. Half past eight is only a first look. The check of this ring is planned for 16:30 today, and the figure of the check decides. All nine users restart in time. At 16:30 the figure is 178 of 185, <strong>96.2 per cent</strong>. No major incident is open, the ring passes, and the next group can go on Tuesday. The wrong message, "98 per cent, finished", would have hidden the nine, and at 16:30 the ring would still be short.</p>
+<h2 id="2-four-states-that-look-the-same">2. Four states that look the same</h2>
+<p>Every update passes through four states on a host. Reports often use one word for all of them.</p>
+<div class="t"><table><tr><th>State
+</th><th>What is true
+</th><th>What is not yet true
+</th></tr>
+<tr><td>Sent
+</td><td>The tool offered the update to the host
+</td><td>Nothing has changed on the host
+</td></tr>
+<tr><td>Installed
+</td><td>New files are on the disk
+</td><td>The old program may still run
+</td></tr>
+<tr><td>In use
+</td><td>The host really works with the new version
+</td><td>Nobody has checked the flaw
+</td></tr>
+<tr><td>Verified
+</td><td>A check from the host shows that the flaw is gone
+</td><td>–
+</td></tr>
+</table></div>
+<p>Why does "installed" not mean "in use"? When a program starts, the computer copies it from the disk into its memory, and works with the copy. An update changes the file on the disk. The copy in memory stays as it was. The makers of the Debian tool <em>checkrestart</em> say it clearly: files that processes used before the upgrade "will remain in memory until the process is restarted". A <strong>process</strong> is a program that is running now.</p>
+<p>Think of a new edition of a price list. It is on the shelf since this morning. The salesman still has the old one in his hand. Until he puts it down, customers pay the old price.</p>
+<h3 id="what-must-start-again">What must start again?</h3>
+<p>It depends on what was changed.</p>
+<div class="t"><table><tr><th>What was updated
+</th><th>What must start again
+</th></tr>
+<tr><td>Windows monthly update
+</td><td>Normally the whole host
+</td></tr>
+<tr><td>Kernel, the central part of Linux
+</td><td>The whole host
+</td></tr>
+<tr><td>A library, which is a collection of functions that several programs share
+</td><td>Every running program that uses it, or the whole host
+</td></tr>
+<tr><td>One single program
+</td><td>That program
+</td></tr>
+<tr><td>Firmware of a network device
+</td><td>The device
+</td></tr>
+</table></div>
+<p>The middle line causes the most mistakes. One library can be used by ten programs. The team restarts the web server, tests the website and is happy. The other nine still use the old library.</p>
+<p>Restarting the whole host is the simple answer, because then everything is new. But it is not always <em>needed</em>. If a single program was updated and started again, the host may have been running for six months, and all is well. So the question is not "was the host restarted?" The question is: <strong>does anything still use the old version?</strong></p>
+<p>There are methods that change a running system without a restart, for some updates. Session 07 explains them.</p>
+<h2 id="3-evidence-from-the-host">3. Evidence from the host</h2>
+<p>Where does the word "Installed" in a console come from? In many tools, from the <strong>exit code</strong>: the number that an installer gives back when it ends. Zero usually means: "I finished without an error." This is the installer's opinion about its own work. It does not know what happens afterwards.</p>
+<p>The bank accepts four kinds of information, but not for the same purpose:</p>
+<div class="t"><table><tr><th>Information
+</th><th>Good for
+</th><th>Not enough because
+</th></tr>
+<tr><td>Console status, exit code
+</td><td>Seeing quickly where to look
+</td><td>It says nothing about the version that runs
+</td></tr>
+<tr><td>Closed ticket
+</td><td>Knowing that somebody has worked
+</td><td>A person clicked a button
+</td></tr>
+<tr><td>Letter from a supplier
+</td><td>Asking the next question
+</td><td>It is a claim without a date or a list of hosts
+</td></tr>
+<tr><td>A dated reading from the host itself
+</td><td><strong>Closing a finding</strong>
+</td><td>–
+</td></tr>
+</table></div>
+<p>The last kind has a name at the bank: <strong>equal evidence</strong>. It counts as much as a new scan. It must be read from the host after the restart, and it must show <strong>two</strong> things.</p>
+<div class="t"><table><tr><th>System
+</th><th>The fixed version is there
+</th><th>It is in use
+</th></tr>
+<tr><td>Windows
+</td><td>The full build number is the one in the maker's notes, or higher
+</td><td>The last start of the host is later than the installation
+</td></tr>
+<tr><td>Linux
+</td><td>The package release is the one in the distribution's notice, or higher
+</td><td>The running kernel is the installed one, and no process uses old files
+</td></tr>
+<tr><td>Another program
+</td><td>The version of the program file is right, and no second old copy exists
+</td><td>The program was started after the installation
+</td></tr>
+<tr><td>Network device
+</td><td>The status page of the device shows the version
+</td><td>The status page shows this version as active
+</td></tr>
+</table></div>
+<p>For Linux, there are ready tools for the second column. On Red Hat systems, <code>needs-restarting</code> lists processes that started before their files were updated. With the option <code>-r</code> it answers one question only: must the host restart? On Debian and Ubuntu, <code>checkrestart</code> does similar work.</p>
+<p>A Linux package keeps the main number of its version when a repair is taken over from a newer one. So compare the full package release with the distribution's notice, and not with the number on the program's website.</p>
+<h3 id="what-good-evidence-looks-like">What good evidence looks like</h3>
+<p>Evidence can be short. This is the record of one Linux server, written by the engineer on the Monday after the change. The text is an example and not the output of a tool.</p>
+<pre><code>Host:             cbs-03
+Read from host:   2026-11-09 08:42 GST, by K. Aziz
+Update:           shared encryption library, change CHG-2026-0381
+There:            package release on the host equals the one in the notice
+In use:           list of processes with old files is empty
+                  core banking service started 2026-11-08 00:51 GST
+Installed at:     2026-11-08 00:44 GST
+Result:           in use</code></pre>
+<p>Another person can check every line. Compare it with "patched, OK, Khalid". Both took a minute to write. Only the first one helps in six months, when an auditor asks.</p>
+<p>And look at what is <em>not</em> in the record: the last start of the host. Nobody restarted it, and nobody had to. The service started seven minutes after the installation, and no process holds an old file.</p>
+<h3 id="two-dates-and-one-trap">Two dates and one trap</h3>
+<p>For Windows, the second column needs two times: the installation and the last start. The last start must be the <em>later</em> one. That sounds simple. The trap is time zones. If the console writes 21:40 UTC and the server says 01:15 GST on the next day, which is later? In UTC the server's time is 21:15. The server started <strong>before</strong> the installation. Convert both times to one zone before you compare them.</p>
+<h2 id="4-the-rescan">4. The rescan</h2>
+<p>A <strong>rescan</strong> is a new scan after a change that looks again for the same flaw. It is the strongest check, because it asks the same question as the first scan, in the same way. The bank scans only the hosts of the ring, and only for the findings that the change should close. This is quick enough for the next morning.</p>
+<p>A finding disappears from the list, and people say: "The scan is clean." Be careful. A finding can disappear for a good reason and for four bad ones:</p>
+<ol><li><strong>The flaw is gone.</strong> This is the good reason.
+</li>
+<li><strong>The scanner could not sign in.</strong> It saw the host only from outside, and an outside look does not find a missing Windows update.
+</li>
+<li><strong>The host was off.</strong> Some tools then show nothing, and "nothing" looks like "nothing found".
+</li>
+<li><strong>You are looking at the old result.</strong> The host was scanned before the change.
+</li>
+<li><strong>The scan was not told to look for it.</strong> The test for this flaw was not in the list.
+</li>
+</ol>
+<p>So a missing finding is evidence only if three facts are true: the scan ran <strong>after</strong> the change, it <strong>reached</strong> the host and <strong>signed in</strong>, and it <strong>looked</strong> for this flaw. All three are in the scan report.</p>
+<p>The opposite also happens. The host is repaired, and the scanner still reports the flaw. Then the team that did the work gets angry, and often it is right. Look at the evidence of the scanner. Does it name a file in an old folder? Then a second copy of the program is there, and the scanner is right. Does it only compare a version number on Linux? Then read the distribution's notice. Session 04 gave you the tools for this discussion.</p>
+<h3 id="when-should-you-scan">When should you scan?</h3>
+<p>Too early is as bad as too late. A scan at 02:00, while servers restart, finds half of them off. A scan after two weeks leaves two weeks without knowledge. The bank scans on the first working day that begins after the window, before 17:00. For computers that were off on that day, the scan is repeated when they come back. It is not enough to wait for the next large scan of the month.</p>
+<p>Systems that a supplier manages need another way, because the bank has no sign-in for them. The bank asks the supplier for the same two facts, read from each host, with a date: the version that is there, and the time at which it was started. "All systems were updated successfully" is a kind sentence and not an answer. Write into the contract what you want to receive, because after the window it is too late to ask for it.</p>
+<h2 id="5-closing-and-not-closing">5. Closing, and not closing</h2>
+<p>To <strong>close</strong> a finding means to record that the flaw is gone from this host, with the evidence and the date. At the bank, this date stops the clock. Not the installation, and not the email that says "done".</p>
+<p>An example: a finding has 30 days, until 11 February. The update is installed on day 28, the host is restarted on day 29, and somebody checks it on day 32. Was the work in time? By the bank's rule, no. This may seem hard. But on day 30 nobody knew if the flaw was gone. If you want to be in time, plan the check as part of the work.</p>
+<p>A record of closure needs five facts:</p>
+<ul><li>the finding and the host;
+</li>
+<li>the update and the change number;
+</li>
+<li>the evidence for "there" and for "in use", with both times;
+</li>
+<li>who checked it, and when;
+</li>
+<li>the result.
+</li>
+</ul>
+<p>Keep the record in the ticket, and not in somebody's mailbox. A sentence in a chat is gone when the person changes the job. A ticket can be found by its host, by its update or by its date, also by people who were not there that night.</p>
+<p>The person who installed the update should not be the only one who confirms it. This is not a question of trust. We all see what we expect to see.</p>
+<h3 id="what-stays-open">What stays open</h3>
+<p>Some hosts will not pass. Do not hide them in an average. Write one line for each, with the <strong>state</strong> and the <strong>next step</strong>. Use again the 16 computers of W1 that were not protected at 08:30:</p>
+<div class="t"><table><tr><th>State
+</th><th>Number
+</th><th>Next step
+</th></tr>
+<tr><td>Installed, not restarted
+</td><td>9
+</td><td>Ask the users to restart before the check at 16:30; any that remain are forced at 17:00 and count as not ready
+</td></tr>
+<tr><td>Console says "Installed", old version on the disk
+</td><td>3
+</td><td>Install again, and find out why the console was wrong
+</td></tr>
+<tr><td>Installation failed
+</td><td>2
+</td><td>Repair in the next window
+</td></tr>
+<tr><td>No contact since 22 December
+</td><td>2
+</td><td>Find the computer and its user
+</td></tr>
+</table></div>
+<p>Nine plus three plus two plus two is 16, and 169 plus 16 is 185. <strong>Every host of the ring stands in exactly one line.</strong> This small sum is the best protection against a beautiful report. If it does not work out, somebody is missing. Send the table together with the percentage. The number tells the CISO how far the work is, and the lines tell the teams what to do today.</p>
+<p><em>Why</em> the installation failed is a question for Session 07. Here it is enough to know which hosts, and who does what next.</p>
+<h3 id="when-a-closed-finding-comes-back">When a closed finding comes back</h3>
+<p>Sometimes the flaw returns: a server is built again from an old image, or an update is removed because of a problem. Then the finding is open again. Do not make a new one with a new due date. The bank keeps the first date, because the flaw is the same. Otherwise you could restart the clock by going back and forward.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="finding">Finding</h3>
+<p>A flaw in a program part that makes PDF files, on GMB-APP09, rated Medium, found in the scan of Saturday 2 January 2027. Several programs use such a part, and some bring their own copy. The ticket was closed on 3 February with the text "PDF maker updated". The scan of Saturday 6 February reports the flaw again. The flaw is invented.</p>
+<h3 id="evidence">Evidence</h3>
+<ul><li>The installation record shows the new version on Wednesday 3 February at 01:20, in the Tuesday window.
+</li>
+<li>The scanner names the file that it read. It is in the folder of the travel booking program, and not in the normal folder of the PDF maker.
+</li>
+<li>On the server there are two copies of the PDF maker. The normal one is new. The second one came with the booking program, and it is old.
+</li>
+<li>The booking program started again on 3 February at 02:20, after the installation. It started with its own old copy.
+</li>
+<li><strong>Not confirmed:</strong> whether the booking program works with the new PDF maker. <strong>Next evidence:</strong> the notes of its maker, and a test by the service owner.
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<p>The scanner is right. The ticket was closed too early: it proved an installation, but not that no old copy is in use. The finding stays open, with its first due date.</p>
+<h3 id="action">Action</h3>
+<p>The Server team asks the maker of the booking program for a version with the repaired PDF maker. It tests this version and installs it in the next Tuesday window. Then the booking program must start again.</p>
+<h3 id="check">Check</h3>
+<p>Three facts close the finding: only new copies of the PDF maker are on the server, the booking program started after the installation, and a scan with sign-in on the next working day does not report the flaw.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A report says: "All 24 servers show Installed." Which two questions do you ask before you write "protected"?
+</li>
+</ol>
+<p>Answer: Is the fixed version really on each host? And is it in use: was the host, or every program that uses the changed files, started after the installation? Ask for a dated reading from the hosts.</p>
+<ol start="2"><li>After a patch night, a finding is no longer in the scan report for a server. The report also shows that the sign-in to this server failed. What do you write?
+</li>
+</ol>
+<p>Answer: The finding stays open. Without the sign-in, the scan could not see whether the update is there. Repair the sign-in and scan again, or read the evidence from the host.</p>
+<ol start="3"><li>An update is removed from a server because it broke a program. The finding was already closed. What happens to the finding and its due date?
+</li>
+</ol>
+<p>Answer: The finding is open again, with its first due date. If the repair cannot come before this date, the service owner needs an approved exception.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Close</strong> — To record that a flaw is gone from a host, with the evidence and the date.
+</li>
+<li><strong>Equal evidence</strong> — At the bank, a dated reading from the host itself that shows that the fixed version is there and in use; it counts as much as a new scan.
+</li>
+<li><strong>Exit code</strong> — The number that a program gives back when it ends; zero usually means that it finished without an error.
+</li>
+<li><strong>In use</strong> — Of an update: the host really works with the new version, because everything that used the old one has started again.
+</li>
+<li><strong>Process</strong> — A program that is running now.
+</li>
+<li><strong>Rescan</strong> — A new scan after a change that looks again for the same flaw.
+</li>
+<li><strong>Verification</strong> — The check, after a change, that the vulnerability is really gone.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Sent, installed, in use and verified are four different states. Only the last one closes a finding.
+</li>
+<li>Ask whether anything still uses the old version. Sometimes one program must start again, and sometimes the whole host.
+</li>
+<li>A missing finding proves something only if the scan ran after the change, signed in and looked for this flaw.
+</li>
+<li>Put every host of the ring in exactly one line, and check that the lines add up.
+</li>
+<li><strong>At work this week:</strong> take one closed ticket about a patch. Can you find the evidence that the new version was in use?
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>DNF needs-restarting plugin</em>, dnf-plugins-core documentation: <a href="https://dnf-plugins-core.readthedocs.io/en/latest/needs_restarting.html">https://dnf-plugins-core.readthedocs.io/en/latest/needs_restarting.html</a>
+</li>
+<li><em>checkrestart(8)</em>, Debian manual pages: <a href="https://manpages.debian.org/trixie/debian-goodies/checkrestart.8.en.html">https://manpages.debian.org/trixie/debian-goodies/checkrestart.8.en.html</a>
+</li>
+<li><em>Guide to Enterprise Patch Management Planning</em>, NIST SP 800-40 Rev. 4: <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">https://csrc.nist.gov/pubs/sp/800/40/r4/final</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S06-L04.html">← S06-L04 — The way back, and the message before</a><a href="S06-lab.html">Lab 06 — A patch calendar and a change request →</a></nav></main></body></html>

@@ -1,0 +1,200 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S08-L03 — Appliances and firmware | VG 101</title><meta name="description" content="Session 08: Beyond the server"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/08-beyond-the-server/S08-L03-appliances-and-firmware.md">View on GitHub</a></div></div><main><p class="ses">Session 08: Beyond the server</p><h1>S08-L03 — Appliances and firmware</h1><h2 id="overview">Overview</h2>
+<p>A firewall must get new firmware by tomorrow. The new version closes the flaw, and one important question stays open: was somebody already inside? This lesson shows you what is different when the host is a sealed device: how to prepare the change, what to check after it, and what to do when the maker gives no more firmware.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S08-O3</strong> Patch network and security appliances and firmware safely
+</li>
+</ul>
+<h2 id="1-two-firewalls-and-one-day-left">1. Two firewalls, and one day left</h2>
+<p>It is Thursday 7 January 2027 at Gulf Meridian Bank. The two firewalls at the border to the internet, fw-01 and fw-02, run FortiOS 7.4.6 from the maker Fortinet. A real flaw affects this version. These are its facts in the snapshot of 25 December 2026:</p>
+<div class="t"><table><tr><th>Fact
+</th><th>Value
+</th></tr>
+<tr><td>CVE ID
+</td><td>CVE-2025-68686
+</td></tr>
+<tr><td>Score
+</td><td>5.9, CVSS v3.1: <code>AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N</code>
+</td></tr>
+<tr><td>EPSS
+</td><td>0.29499
+</td></tr>
+<tr><td>On the KEV list
+</td><td>since 27 July 2026
+</td></tr>
+<tr><td>Fixed in
+</td><td>FortiOS 7.4.7 or later
+</td></tr>
+</table></div>
+<p>The score looks harmless. But the flaw is on the KEV list, and the firewalls stand on the internet. By the bank's rule this is P1, and it is due on Friday 8 January.</p>
+<p>Now read the maker's page. It says something unusual: "An attacker would need first to have compromised the product via another vulnerability, at filesystem level." In plain words: somebody first broke into such a device through an older flaw. That person left a hidden link in the files. The device was updated later, and the older flaw was closed. The link stayed. Through it, a stranger could still read files on the device. The new flaw is about this leftover.</p>
+<p>A junior engineer says: "Good, we install 7.4.7 or later tonight, and tomorrow we close the ticket." The engineer is half right. What is missing?</p>
+<p>Two things. First, an upgrade of a firewall is not an installation on a server. If it fails, the bank has no connection to the world, and you may not even reach the device to repair it. Second, the new version closes a hole. It does not tell you whether somebody used it, and it does not take back what that person has read. For devices at the border, the patch is the first half of the work.</p>
+<h2 id="2-what-is-different-in-a-sealed-device">2. What is different in a sealed device</h2>
+<p>An <strong>appliance</strong> is a device that a maker delivers complete: the hardware, the operating system and the program are one product. Firewalls, VPN gateways, web proxies, routers and storage systems are appliances. The software of such a device is called <strong>firmware</strong>: software that the maker of a device delivers for it as one piece.</p>
+<p>You already know how the bank patches servers. Compare:</p>
+<div class="t"><table><tr><th>
+</th><th>Server
+</th><th>Appliance
+</th></tr>
+<tr><td>What you install
+</td><td>Single updates
+</td><td>One firmware for the whole device
+</td></tr>
+<tr><td>Who can look inside
+</td><td>You
+</td><td>In most cases only the maker
+</td></tr>
+<tr><td>Your scanner
+</td><td>Logs in and reads everything
+</td><td>Often sees only a version number, or guesses
+</td></tr>
+<tr><td>Your EDR agent
+</td><td>Watches the programs
+</td><td>Cannot be installed
+</td></tr>
+<tr><td>Your deployment tool
+</td><td>Installs on hundreds of hosts
+</td><td>Does not know the device; a person works by hand
+</td></tr>
+<tr><td>If the change fails
+</td><td>One service stops
+</td><td>Everything behind the device stops
+</td></tr>
+<tr><td>Who can reach it
+</td><td>Often only the inside
+</td><td>Often the whole internet: that is its job
+</td></tr>
+</table></div>
+<p>Read the right column again, as an attacker. The device is reachable from everywhere. It sees all traffic and often checks the passwords. No program watches it. The owner updates it rarely, because everybody is afraid of the downtime. So it is an attractive target. The US agency CISA writes of "widespread exploitation campaigns" against such border devices when their support has ended.</p>
+<p>Firmware is not only in network devices. Every server has some too. One example is the <strong>BIOS</strong>, the software that starts the hardware before the operating system runs. Another is the <strong>management controller</strong>: a small computer inside a server with its own network connection, with which administrators can switch the server on and off from far away. Your monthly updates do not touch them. Ask who looks after them. In many companies the answer is "the person who bought the server", and that was four years ago.</p>
+<h2 id="3-before-the-change-six-things-on-the-table">3. Before the change: six things on the table</h2>
+<p>Most failed firmware upgrades fail before the first click. Collect six things, and do not start without one of them.</p>
+<p><strong>1. The maker's advisory, read to its end.</strong> Which versions are affected, and which one is fixed? Is a special setting or a feature needed for the attack? For our example, the page says that products that never had one feature, the SSL-VPN, switched on are not affected. The SSL-VPN lets staff reach the company network from outside through the firewall, over an encrypted web connection. <em>Never</em> is a strong word. "It is off today" is not enough, and the bank has no record of the first years. So the bank treats both firewalls as affected.</p>
+<p>Look also at the day of the last change of the page. Our page was last changed in March 2026, and it says that the flaw is not known to be exploited. The KEV list says since July that it was exploited. Both were true on their day. The newer fact counts.</p>
+<p><strong>2. The upgrade path.</strong> Some devices cannot jump from any old version to the newest one. They need one or two steps between. The <strong>upgrade path</strong> is the list of versions that you must install one after the other. Makers publish it or offer a tool for it. Fortinet's page says: "Follow the recommended upgrade path using our tool". If you skip a step, the device may start with an empty or broken configuration.</p>
+<p><strong>3. The right file, from the right place.</strong> Fetch the firmware only from the maker's own site, for exactly this model. Then compare the <strong>checksum</strong>: a long value that is computed from the content of the file, like the digest of an image. The maker shows the value on its page. You compute it from your file. If the two are different, the file is broken or somebody has changed it, and you do not install it. Many devices also check a signature of the maker by themselves. Do not switch this check off, also not "only for tonight".</p>
+<p><strong>4. The configuration, saved outside the device.</strong> The <strong>configuration</strong> holds all settings and rules. For a firewall it may be the work of ten years. Save it, copy it to a safe place outside the device, and open the copy: is it complete? It holds secrets, so protect it like a password list.</p>
+<p><strong>5. A way in that does not go through the device.</strong> If the firewall does not start, the network behind it is gone, and so is your remote session. You need a person on site, or a separate management connection that works without the firewall. Test it <em>before</em> the change. Also have the contract number and the phone number of the maker's support on paper. A page on a server that you cannot reach does not help you.</p>
+<p><strong>6. A window, a way back and a decision time.</strong> Session 06 taught them: the time needed for the way back, the point of no return, and the pair of devices that is changed one after the other. This lesson does not repeat them. Only one difference: read in the maker's notes whether the way back is possible at all. Some new versions change the form of the configuration, and the old version cannot read it. Then your way back is the <em>saved</em> configuration together with the old firmware, and not only a click on "previous version".</p>
+<h2 id="4-during-the-change-one-of-the-pair-and-the-active-version">4. During the change: one of the pair, and the active version</h2>
+<p>Important devices often come as a pair. One works, and the other waits or shares the work. The maker's guide tells you the order. Read it. The guide for NetScaler, the product behind the bank's VPN gateways, says: "Upgrade the secondary node first and then the primary node." The <em>secondary node</em> is the one that waits. So the working device stays in service while the first one is changed.</p>
+<p>Between the two devices, stop and test. Can staff sign in? Does internet banking answer from outside? Does the device write its logs? If the first one is not healthy, the second one stays as it is, and you still have a working service.</p>
+<p>For a short time the two devices run different versions. Do not leave them like this over a weekend "because it works". Some functions of a pair need the same version on both. A pair in which one half is old also has the flaw on one half, and nobody can say which half will work tomorrow.</p>
+<h3 id="installed-is-not-active">Installed is not active</h3>
+<p>Many devices have two places for firmware. The new version goes into the free place, and the device starts from it later. This is good for the way back. It is also a trap: the console says "new version installed", and the device still runs the old version from the other place.</p>
+<p>So the bank takes its evidence for an appliance from the <strong>device's own status page</strong>, after the restart. It must show a version that is at least the fixed one, and it must show this version as <strong>active</strong>. Do it for each device. A file name, a ticket or the maker's e-mail is not evidence.</p>
+<h2 id="5-after-the-change-look-for-an-earlier-break-in">5. After the change: look for an earlier break-in</h2>
+<p>Now the second half. Between the day on which attackers began and the day of your patch, the flaw was open. For a device at the border, on the KEV list, you must ask: <strong>did somebody use it?</strong></p>
+<p>New firmware does not answer the question. In our example it is the whole story: devices were patched, and the attacker's link stayed. You check four things. They need no special skill, and they need the saved configuration from step 4.</p>
+<ol><li><strong>Accounts.</strong> Is there an administrator account that nobody knows? Was one changed on a day without a change record?
+</li>
+<li><strong>Rules and settings.</strong> Compare the current configuration with a saved one from before. Is there a new rule, a new VPN user, a new address to which logs are sent?
+</li>
+<li><strong>Logs.</strong> Did somebody sign in at an unusual hour or from an unusual address? Are there days without any log? The logs must be on another system, because an attacker on the device can delete the ones there.
+</li>
+<li><strong>The maker's advice.</strong> For serious flaws, makers publish what to look for, and sometimes a check tool. Use it.
+</li>
+</ol>
+<p>If you find something, or if you cannot exclude it, this is no longer a patch task. Call the team for security incidents, and do not restart or clean the device before they say so: you would destroy the traces. Session 09 goes through such a case hour by hour.</p>
+<p><strong>Change what the device knew.</strong> A firewall or VPN gateway knows secrets: passwords of administrators, keys, sometimes the account with which it asks the directory. If a stranger could read files, the patch does not make them secret again. New passwords and keys are part of the fix. List them before you start, because one forgotten service account can stop the sign-in of a whole company on the next morning.</p>
+<p>So the honest text of the ticket for fw-01 and fw-02 has three lines and not one: firmware active on both; check for an earlier break-in done, with result; secrets changed. The first line is P1 and due on 8 January. It is a mistake to hold back the patch until the other two are finished. It is also a mistake to close the ticket after the first.</p>
+<h2 id="6-when-the-maker-gives-no-more-firmware">6. When the maker gives no more firmware</h2>
+<p>The bank has 14 routers in its branches, model BR-2, from an invented maker. Their support ended on 30 September 2026. They work well. Nothing on them is broken. And no future flaw in them will ever be repaired.</p>
+<p>For a server without support you sometimes find a way to wait. For a device at the border, waiting is worse: it stands on the internet, and nothing stands before it. The US agency CISA wrote an order about this, BOD 26-02. It binds only federal civilian agencies in the United States, not a bank in Dubai. Its steps are a useful picture of what careful people do:</p>
+<div class="t"><table><tr><th>Within
+</th><th>The agencies must
+</th></tr>
+<tr><td>At once
+</td><td>Update devices that still have support but run software without support
+</td></tr>
+<tr><td>3 months
+</td><td>Report which devices of CISA's list they have
+</td></tr>
+<tr><td>12 months
+</td><td>Remove the listed devices whose support has ended by then; report all others without support
+</td></tr>
+<tr><td>18 months
+</td><td>Remove all identified devices at the border without support
+</td></tr>
+<tr><td>24 months
+</td><td>Have a process that finds such devices all the time
+</td></tr>
+</table></div>
+<p>You see an order: <strong>know, replace, keep watching</strong>. For a device whose own support has ended, "patch" does not appear, because there is no patch.</p>
+<p>What can the bank do until the new routers arrive? Make the target smaller. The page with which administrators control the router should answer only the bank's own management network, and never the internet. Functions that nobody uses are switched off. The logs go to another system. All this lowers the risk. It does not close the finding, and it needs an <strong>exception</strong>: a written permission not to follow a rule in one named case, with a reason, a name and an end date. And the replacement is a project with money and a date, not a wish.</p>
+<p>The best moment for this problem is the day of the purchase. Ask the maker three questions: until which date will you give security updates for this model? How do you tell us about flaws? How do you deliver firmware, and can we check it? A cheap device whose support ends in two years is not cheap.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>The flaw and the product in this example are invented.</p>
+<h3 id="finding">Finding</h3>
+<p>On Monday 18 January 2027 a server maker publishes a flaw in the management controller of its servers. Somebody who can reach the controller over the network can switch the server off without a password. The bank's three backup servers, GMB-BKP01 to GMB-BKP03, are this model. The score is 8.6, v3.1. EPSS is 0.01, and the flaw is not on the KEV list.</p>
+<h3 id="evidence">Evidence</h3>
+<ul><li>The server scan reports nothing. It reads Windows and does not see the controller. The Server team finds the version by hand, on the status page of each controller. All three are older than the fixed one.
+</li>
+<li>The controllers have their own addresses in the data centre network. A test shows that any server there can open their sign-in page.
+</li>
+<li>The hosts are internal and rated Critical. High and internal gives P3, and Critical raises it to P2: due on 1 February.
+</li>
+<li>The maker's notes: the controller restarts for five minutes, and Windows goes on running. No step between the versions is needed.
+</li>
+<li><strong>Not confirmed:</strong> whether other servers have the same controller. The list of hosts does not hold this fact.
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<p>The firmware goes in on Tuesday night, 26 January, one server after the other, when no backup is running. On Friday 22 January, after the 3 working days of a normal change, the network team already limits the sign-in pages to the computers of the administrators. This does not change the class. It helps against this flaw and against the next one.</p>
+<h3 id="action">Action</h3>
+<p>The Server team fetches the file from the maker and compares its checksum. It saves the settings of each controller. It installs the firmware on GMB-BKP03, checks it, and then does the other two. One person stands in the data centre, because a failed controller cannot be repaired from outside. Way back: the earlier firmware, which the maker allows for this version.</p>
+<h3 id="check">Check</h3>
+<p>The status page of each controller shows the fixed version as active. The next night's backup is complete on all three servers. From another server, the sign-in page does not open any more. The list of hosts gets a new column, "management controller", and the Server team fills it until the end of February. If the column shows more servers of this model, each one is a new finding.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>The console of a VPN gateway shows "new version installed". Why can you not close the finding yet?
+</li>
+</ol>
+<p>Answer: Many devices have two places for firmware. The device may still run the old version from the other place. The proof is the device's own status page after the restart: the fixed version is there and is shown as active, on each device of the pair.</p>
+<ol start="2"><li>A flaw in your firewall was attacked for three weeks before you installed the fixed firmware. Which two tasks remain after the upgrade?
+</li>
+</ol>
+<p>Answer: Look for signs of an earlier break-in: unknown accounts, changed rules, strange sign-ins, missing logs. And change the secrets that the device knew, because new firmware does not make a stolen password secret again.</p>
+<ol start="3"><li>A router gets no more firmware from its maker. The network team has limited its management page to the internal network. Is the finding closed?
+</li>
+</ol>
+<p>Answer: No. The step makes an attack harder, but future flaws in the router will never be repaired. The finding needs an exception with an owner and an end date, and a dated plan for the replacement.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Appliance</strong> — A device that a maker delivers complete, with hardware, operating system and program as one product.
+</li>
+<li><strong>Firmware</strong> — Software that the maker of a device delivers for it as one piece.
+</li>
+<li><strong>BIOS</strong> — The software that starts the hardware of a computer before the operating system runs.
+</li>
+<li><strong>Management controller</strong> — A small computer inside a server with its own network connection, with which administrators control the server from far away.
+</li>
+<li><strong>Upgrade path</strong> — The list of versions that you must install one after the other to reach the newest one.
+</li>
+<li><strong>Checksum</strong> — A value computed from the content of a file, which shows whether the file was changed.
+</li>
+<li><strong>Configuration</strong> — All settings and rules of a device or a program.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>An appliance is one sealed product. No agent watches it, and people update it by hand.
+</li>
+<li>Before the change: the advisory, the upgrade path, the checked file, the saved configuration, a second way in, and a way back.
+</li>
+<li>"Installed" is not "active". Read the status page of each device after its restart.
+</li>
+<li>For a border device on the KEV list, also look for an earlier break-in, and change the secrets that it knew.
+</li>
+<li>This week: write down the model, the version and the end of support of every device between your company and the internet.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>SSL-VPN Symlink Persistence Patch Bypass</em> (FG-IR-25-934), Fortinet: <a href="https://fortiguard.fortinet.com/psirt/FG-IR-25-934">https://fortiguard.fortinet.com/psirt/FG-IR-25-934</a>
+</li>
+<li><em>Upgrade a high availability pair</em>, NetScaler: <a href="https://docs.netscaler.com/us/en/citrix-adc/current-release/upgrade-downgrade-citrix-adc-appliance/upgrade-downgrade-ha-pair.html">https://docs.netscaler.com/us/en/citrix-adc/current-release/upgrade-downgrade-citrix-adc-appliance/upgrade-downgrade-ha-pair.html</a>
+</li>
+<li><em>BOD 26-02: Mitigating Risk From End-of-Support Edge Devices</em>, Cybersecurity and Infrastructure Security Agency: <a href="https://www.cisa.gov/news-events/directives/bod-26-02-mitigating-risk-end-support-edge-devices">https://www.cisa.gov/news-events/directives/bod-26-02-mitigating-risk-end-support-edge-devices</a>
+</li>
+<li><em>Platform Firmware Resiliency Guidelines</em> (SP 800-193), National Institute of Standards and Technology: <a href="https://csrc.nist.gov/pubs/sp/800/193/final">https://csrc.nist.gov/pubs/sp/800/193/final</a>
+</li>
+</ul>
+<p>Credits: CVSS is owned by FIRST and used by permission. EPSS is published by the EPSS Special Interest Group at FIRST. This product uses the NVD API but is not endorsed or certified by the NVD. CISA does not endorse this course.</p>
+<nav class="pn" aria-label="Lessons"><a href="S08-L02.html">← S08-L02 — Rebuild the image, do not repair the container</a><a href="S08-L04.html">S08-L04 — What is inside: SBOM and VEX →</a></nav></main></body></html>

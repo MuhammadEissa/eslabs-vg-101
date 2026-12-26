@@ -1,0 +1,31 @@
+fix_id,fix,patching_team,work
+FX-01,Install the newest cumulative update on the Windows Server 2022 domain controllers and certificate server,Directory services,tool
+FX-02,Install the newest cumulative update for Windows 11 24H2 Enterprise,Endpoint,tool
+FX-03,Install the newest cumulative update for Windows 11 25H2,Endpoint,tool
+FX-04,Install the newest cumulative update for Windows 11 26H2,Endpoint,tool
+FX-05,"Move Windows 11 24H2 Pro to version 25H2, which still gets updates for Pro",Endpoint,tool
+FX-06,Update Google Chrome to the newest release,Endpoint,tool
+FX-07,Update Adobe Acrobat Reader to the newest release,Endpoint,tool
+FX-08,Build a package for 7-Zip and update it to the newest release,Endpoint,tool
+FX-09,Install the newest cumulative update on the identity management server,Identity,tool
+FX-10,Install all security updates of Ubuntu 22.04 on the web servers,Linux,tool
+FX-11,Install all security updates of Ubuntu 24.04 on the web servers,Linux,tool
+FX-12,Install all security updates of Debian 12 on the partner file exchange,Linux,tool
+FX-13,Install all security updates of Red Hat Enterprise Linux 8 on core banking,Linux,by hand
+FX-14,Install all security updates of Red Hat Enterprise Linux 9 on card management and internal DNS,Linux,by hand
+FX-15,Replace the two old Linux servers outside the inventory,Linux,replacement
+FX-16,Upgrade the firmware of the VPN gateways,Network security,firmware
+FX-17,Upgrade the firmware of the internet edge firewalls,Network security,firmware
+FX-18,Upgrade the firmware of the web proxies,Network security,firmware
+FX-19,Change a setting on the branch routers: the management page answers the bank network only,Network security,by hand
+FX-20,Replace the branch routers with a supported model,Network security,replacement
+FX-21,Renew the web certificate of the EDR console,Security engineering,by hand
+FX-22,Install the newest cumulative update for Windows Server 2019,Server,tool
+FX-23,Install the newest cumulative update for Windows Server 2022,Server,tool
+FX-24,Update Apache Tomcat to the newest release,Server,by hand
+FX-25,Update Java 8 to the newest release,Server,by hand
+FX-26,Update Java 17 to the newest release,Server,by hand
+FX-27,Update Java 21 to the newest release,Server,by hand
+FX-28,Update Java 26 to the newest release,Server,by hand
+FX-29,Replace the three old Windows servers outside the domain,Server,replacement
+FX-30,The vendor turns off the outdated encryption version on its servers,Vendor,vendor

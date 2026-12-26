@@ -1,0 +1,928 @@
+host,state,kind,used_for,patient_care,site,system,importance,reached_from,service_owner,patched_by,support_ends,last_scan,scan_login,december_update,installed_on,last_restart
+anh-dc-01,in use,directory server,staff sign-in,no,Abu Dhabi,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-08,ok,installed,2026-12-10,2026-12-15
+anh-dc-02,in use,directory server,staff sign-in,no,Abu Dhabi,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-11,ok,installed,2026-12-21,2026-12-25
+anh-dc-03,in use,directory server,staff sign-in,no,Abu Dhabi,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-07,ok,installed,2026-12-17,2026-12-23
+anh-dc-04,in use,directory server,staff sign-in,no,Abu Dhabi,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-22,ok,installed,2026-12-13,2026-12-14
+anh-dc-05,in use,directory server,staff sign-in,no,Al Ain,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-23,ok,installed,2026-12-14,2026-12-19
+anh-dc-06,in use,directory server,staff sign-in,no,Al Ain,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-25,ok,installed,2026-12-20,2026-12-26
+anh-clin-01,in use,clinical server,clinical application,yes,Abu Dhabi,Windows Server 2019,Critical,internal,Clinical applications team,Server,2029-01-09,2026-12-25,ok,installed,2026-12-17,2026-12-02
+anh-clin-02,in use,clinical server,clinical application,yes,Abu Dhabi,Windows Server 2019,Critical,internal,Clinical applications team,Server,2029-01-09,2026-12-21,ok,installed,2026-12-19,2026-12-01
+anh-clin-03,in use,clinical server,clinical application,yes,Abu Dhabi,Windows Server 2019,Critical,internal,Clinical applications team,Server,2029-01-09,2026-12-16,ok,installed,2026-12-21,2026-11-22
+anh-clin-04,in use,clinical server,clinical application,yes,Abu Dhabi,Windows Server 2019,Critical,internal,Clinical applications team,Server,2029-01-09,2026-12-16,ok,installed,2026-12-16,2026-11-13
+anh-clin-05,in use,clinical server,clinical application,yes,Abu Dhabi,Windows Server 2019,Critical,internal,Clinical applications team,Server,2029-01-09,2026-12-16,ok,installed,2026-12-10,2026-11-13
+anh-clin-06,in use,clinical server,clinical application,yes,Abu Dhabi,Windows Server 2019,Critical,internal,Clinical applications team,Server,2029-01-09,2026-12-16,ok,installed,2026-12-17,2026-11-25
+anh-clin-07,in use,clinical server,clinical application,yes,Abu Dhabi,Windows Server 2019,Critical,internal,Clinical applications team,Server,2029-01-09,2026-12-16,ok,installed,2026-12-19,2026-12-02
+anh-clin-08,switched off,clinical server,clinical application,yes,Al Ain,Windows Server 2019,Critical,internal,Clinical applications team,Server,2029-01-09,2026-11-15,not scanned,no report,none,2026-11-02
+anh-clin-09,in use,clinical server,clinical application,yes,Al Ain,Windows Server 2019,Critical,internal,Clinical applications team,Server,2029-01-09,2026-12-28,ok,installed,2026-12-14,2026-11-21
+anh-clin-10,in use,clinical server,clinical application,yes,Al Ain,Windows Server 2019,Critical,internal,Clinical applications team,Server,2029-01-09,2026-12-16,ok,installed,2026-12-21,2026-12-20
+anh-clin-11,in use,clinical server,clinical application,yes,Al Ain,Windows Server 2019,Critical,internal,Clinical applications team,Server,2029-01-09,2026-12-18,ok,installed,2026-12-16,2026-11-10
+anh-clin-12,in use,clinical server,clinical application,yes,Al Ain,Windows Server 2019,Critical,internal,Clinical applications team,Server,2029-01-09,2026-12-20,ok,installed,2026-12-19,2026-11-21
+anh-clin-13,in use,clinical server,clinical application,yes,Al Ain,Windows Server 2019,Critical,internal,Clinical applications team,Server,2029-01-09,2026-12-18,ok,installed,2026-12-15,2026-11-18
+anh-clin-14,in use,clinical server,clinical application,yes,Al Ain,Windows Server 2019,Critical,internal,Clinical applications team,Server,2029-01-09,2026-12-18,ok,installed,2026-12-14,2026-11-27
+anh-pha-01,in use,clinical server,pharmacy dispensing,yes,Abu Dhabi,Windows Server 2016,Critical,internal,Pharmacy manager,Vendor,2027-01-12,never,not planned,not by the tool,none,not read
+anh-pha-02,in use,clinical server,pharmacy dispensing,yes,Abu Dhabi,Windows Server 2016,Critical,internal,Pharmacy manager,Vendor,2027-01-12,never,not planned,not by the tool,none,not read
+anh-pha-03,in use,clinical server,pharmacy dispensing,yes,Abu Dhabi,Windows Server 2016,Critical,internal,Pharmacy manager,Vendor,2027-01-12,never,not planned,not by the tool,none,not read
+anh-pha-04,in use,clinical server,pharmacy dispensing,yes,Abu Dhabi,Windows Server 2016,Critical,internal,Pharmacy manager,Vendor,2027-01-12,never,not planned,not by the tool,none,not read
+anh-lab-01,in use,clinical server,laboratory,yes,Abu Dhabi,Windows Server 2016,High,internal,Server team,Vendor,2027-01-12,2026-12-14,not planned,not by the tool,none,not read
+anh-lab-02,in use,clinical server,laboratory,yes,Abu Dhabi,Windows Server 2016,High,internal,Server team,Vendor,2027-01-12,2026-12-23,not planned,not by the tool,none,not read
+anh-lab-03,in use,clinical server,laboratory,yes,Abu Dhabi,Windows Server 2016,High,internal,Server team,Vendor,2027-01-12,2026-12-22,not planned,not by the tool,none,not read
+anh-lab-04,in use,clinical server,laboratory,yes,Abu Dhabi,Windows Server 2016,High,internal,Server team,Vendor,2027-01-12,2026-12-18,not planned,not by the tool,none,not read
+anh-lab-05,in use,clinical server,laboratory,yes,Abu Dhabi,Windows Server 2016,High,internal,Server team,Vendor,2027-01-12,2026-12-13,not planned,not by the tool,none,not read
+anh-lab-06,in use,clinical server,laboratory,yes,Abu Dhabi,Windows Server 2016,High,internal,Server team,Vendor,2027-01-12,2026-12-24,not planned,not by the tool,none,not read
+anh-lab-07,in use,clinical server,laboratory,yes,Abu Dhabi,Windows Server 2016,High,internal,Server team,Vendor,2027-01-12,2026-12-12,not planned,not by the tool,none,not read
+anh-lab-08,in use,clinical server,laboratory,yes,Abu Dhabi,Windows Server 2016,High,internal,Server team,Vendor,2027-01-12,2026-12-25,not planned,not by the tool,none,not read
+anh-lab-09,in use,clinical server,laboratory,yes,Al Ain,Windows Server 2016,High,internal,Server team,Vendor,2027-01-12,2026-12-17,not planned,not by the tool,none,not read
+anh-lab-10,in use,clinical server,laboratory,yes,Al Ain,Windows Server 2016,High,internal,Server team,Vendor,2027-01-12,2026-12-12,not planned,not by the tool,none,not read
+anh-lab-11,in use,clinical server,laboratory,yes,Al Ain,Windows Server 2016,High,internal,Server team,Vendor,2027-01-12,2026-12-27,not planned,not by the tool,none,not read
+anh-lab-12,in use,clinical server,laboratory,yes,Al Ain,Windows Server 2016,High,internal,Server team,Vendor,2027-01-12,2026-12-28,not planned,not by the tool,none,not read
+anh-img-01,in use,clinical server,medical imaging,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Vendor,2029-01-09,2026-12-23,not planned,not by the tool,none,not read
+anh-img-02,in use,clinical server,medical imaging,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Vendor,2029-01-09,2026-12-27,not planned,not by the tool,none,not read
+anh-img-03,in use,clinical server,medical imaging,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Vendor,2029-01-09,2026-12-12,not planned,not by the tool,none,not read
+anh-img-04,in use,clinical server,medical imaging,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Vendor,2029-01-09,2026-12-15,not planned,not by the tool,none,not read
+anh-img-05,in use,clinical server,medical imaging,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Vendor,2029-01-09,2026-12-23,not planned,not by the tool,none,not read
+anh-img-06,in use,clinical server,medical imaging,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Vendor,2029-01-09,2026-12-26,not planned,not by the tool,none,not read
+anh-img-07,in use,clinical server,medical imaging,yes,Al Ain,Windows Server 2019,High,internal,Server team,Vendor,2029-01-09,2026-12-13,not planned,not by the tool,none,not read
+anh-img-08,in use,clinical server,medical imaging,yes,Al Ain,Windows Server 2019,High,internal,Server team,Vendor,2029-01-09,2026-12-18,not planned,not by the tool,none,not read
+anh-img-09,in use,clinical server,medical imaging,yes,Al Ain,Windows Server 2019,High,internal,Server team,Vendor,2029-01-09,2026-12-10,not planned,not by the tool,none,not read
+anh-srv-001,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-16,ok,installed,2026-12-16,2026-12-21
+anh-srv-002,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-08,ok,installed,2026-12-17,2026-12-22
+anh-srv-003,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-21,ok,installed,2026-12-20,2026-12-22
+anh-srv-004,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-17,ok,installed,2026-12-15,2026-12-17
+anh-srv-005,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-09,ok,installed,2026-12-14,2026-11-29
+anh-srv-006,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-23,ok,installed,2026-12-21,2026-12-24
+anh-srv-007,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-23,ok,installed,2026-12-10,2026-12-12
+anh-srv-008,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-26,ok,installed,2026-12-17,2026-12-18
+anh-srv-009,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-16,ok,installed,2026-12-20,2026-12-26
+anh-srv-010,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-10,ok,installed,2026-12-20,2026-12-25
+anh-srv-011,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-18,ok,installed,2026-12-13,2026-12-16
+anh-srv-012,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-08,ok,installed,2026-12-10,2026-12-16
+anh-srv-013,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-20,ok,installed,2026-12-17,2026-12-19
+anh-srv-014,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-10,ok,installed,2026-12-20,2026-12-22
+anh-srv-015,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-20,ok,installed,2026-12-12,2026-12-15
+anh-srv-016,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-22,ok,installed,2026-12-10,2026-12-16
+anh-srv-017,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-07,ok,installed,2026-12-15,2026-12-21
+anh-srv-018,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-16,ok,installed,2026-12-15,2026-11-27
+anh-srv-019,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-25,ok,installed,2026-12-11,2026-12-12
+anh-srv-020,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-22,ok,installed,2026-12-16,2026-12-17
+anh-srv-021,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-21,ok,installed,2026-12-17,2026-12-20
+anh-srv-022,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-12,ok,installed,2026-12-20,2026-12-21
+anh-srv-023,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-21,ok,installed,2026-12-20,2026-12-22
+anh-srv-024,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-08,ok,installed,2026-12-12,2026-11-27
+anh-srv-025,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-27,ok,installed,2026-12-10,2026-12-16
+anh-srv-026,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-10,ok,installed,2026-12-21,2026-12-22
+anh-srv-027,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-23,ok,installed,2026-12-14,2026-12-15
+anh-srv-028,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-25,ok,installed,2026-12-18,2026-12-19
+anh-srv-029,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-12,ok,installed,2026-12-17,2026-12-21
+anh-srv-030,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-17,ok,installed,2026-12-17,2026-11-16
+anh-srv-031,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-27,ok,installed,2026-12-20,2026-12-24
+anh-srv-032,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-23,ok,installed,2026-12-20,2026-12-26
+anh-srv-033,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-15,ok,installed,2026-12-10,2026-11-17
+anh-srv-034,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-15,ok,installed,2026-12-15,2026-12-16
+anh-srv-035,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-16,ok,installed,2026-12-15,2026-12-21
+anh-srv-036,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-22,ok,installed,2026-12-15,2026-12-19
+anh-srv-037,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-27,ok,installed,2026-12-20,2026-12-25
+anh-srv-038,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-27,ok,installed,2026-12-12,2026-12-14
+anh-srv-039,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-27,ok,installed,2026-12-15,2026-12-20
+anh-srv-040,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-23,ok,installed,2026-12-15,2026-11-13
+anh-srv-041,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-19,ok,installed,2026-12-16,2026-12-20
+anh-srv-042,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-08,ok,installed,2026-12-15,2026-12-21
+anh-srv-043,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-22,ok,installed,2026-12-15,2026-12-21
+anh-srv-044,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-24,ok,installed,2026-12-21,2026-11-25
+anh-srv-045,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-09,ok,installed,2026-12-18,2026-12-21
+anh-srv-046,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-27,ok,installed,2026-12-19,2026-12-24
+anh-srv-047,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-27,ok,installed,2026-12-20,2026-12-24
+anh-srv-048,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-09,ok,installed,2026-12-16,2026-11-25
+anh-srv-049,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-11,ok,installed,2026-12-11,2026-12-15
+anh-srv-050,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-16,ok,installed,2026-12-16,2026-12-22
+anh-srv-051,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-15,ok,installed,2026-12-18,2026-12-03
+anh-srv-052,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-27,ok,installed,2026-12-16,2026-12-18
+anh-srv-053,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-08,ok,installed,2026-12-16,2026-12-20
+anh-srv-054,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-17,ok,installed,2026-12-15,2026-12-18
+anh-srv-055,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-26,ok,installed,2026-12-14,2026-12-19
+anh-srv-056,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-20,ok,installed,2026-12-12,2026-12-15
+anh-srv-057,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-19,ok,installed,2026-12-17,2026-12-20
+anh-srv-058,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-24,ok,installed,2026-12-10,2026-12-11
+anh-srv-059,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-20,ok,installed,2026-12-10,2026-12-12
+anh-srv-060,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-18,ok,installed,2026-12-20,2026-12-26
+anh-srv-061,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-20,ok,installed,2026-12-21,2026-11-13
+anh-srv-062,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-26,ok,installed,2026-12-21,2026-12-22
+anh-srv-063,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-07,ok,installed,2026-12-14,2026-12-20
+anh-srv-064,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-14,ok,installed,2026-12-12,2026-12-16
+anh-srv-065,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-21,ok,installed,2026-12-14,2026-12-19
+anh-srv-066,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-25,ok,installed,2026-12-17,2026-12-23
+anh-srv-067,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-28,ok,installed,2026-12-14,2026-12-18
+anh-srv-068,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-14,ok,installed,2026-12-18,2026-12-21
+anh-srv-069,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-18,ok,installed,2026-12-19,2026-12-25
+anh-srv-070,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-22,ok,installed,2026-12-19,2026-12-24
+anh-srv-071,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-25,refused,installed,2026-12-10,2026-12-14
+anh-srv-072,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-18,refused,installed,2026-12-12,2026-12-18
+anh-srv-073,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-19,refused,installed,2026-12-16,2026-12-19
+anh-srv-074,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-26,refused,installed,2026-12-20,2026-12-23
+anh-srv-075,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-23,refused,installed,2026-12-15,2026-12-17
+anh-srv-076,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-17,refused,installed,2026-12-15,2026-12-16
+anh-srv-077,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-20,refused,installed,2026-12-10,2026-12-13
+anh-srv-078,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-17,refused,installed,2026-12-15,2026-12-17
+anh-srv-079,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-21,refused,installed,2026-12-17,2026-12-20
+anh-srv-080,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-26,refused,installed,2026-12-18,2026-12-23
+anh-srv-081,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-19,refused,installed,2026-12-16,2026-12-21
+anh-srv-082,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-23,refused,installed,2026-12-19,2026-12-20
+anh-srv-083,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-21,refused,installed,2026-12-11,2026-12-12
+anh-srv-084,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-17,refused,installed,2026-12-12,2026-12-13
+anh-srv-085,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-12,refused,installed,2026-12-10,2026-12-12
+anh-srv-086,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-12,refused,installed,2026-12-10,2026-12-11
+anh-srv-087,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-09,refused,installed,2026-12-14,2026-12-16
+anh-srv-088,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-15,refused,installed,2026-12-16,2026-12-17
+anh-srv-089,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-12,refused,installed,2026-12-12,2026-12-15
+anh-srv-090,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-10,refused,installed,2026-12-16,2026-12-19
+anh-srv-091,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-21,refused,installed,2026-12-12,2026-12-18
+anh-srv-092,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-15,refused,installed,2026-12-17,2026-12-19
+anh-srv-093,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-15,refused,installed,2026-12-10,2026-12-14
+anh-srv-094,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-15,refused,installed,2026-12-20,2026-12-22
+anh-srv-095,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-27,refused,installed,2026-12-20,2026-12-22
+anh-srv-096,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-13,refused,installed,2026-12-19,2026-12-24
+anh-srv-097,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-13,refused,installed,2026-12-21,2026-12-24
+anh-srv-098,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-10,refused,installed,2026-12-14,2026-12-18
+anh-srv-099,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-20,refused,installed,2026-12-11,2026-12-12
+anh-srv-100,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-24,refused,installed,2026-12-11,2026-12-16
+anh-srv-101,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-19,refused,installed,2026-12-17,2026-12-22
+anh-srv-102,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-11,refused,installed,2026-12-13,2026-12-18
+anh-srv-103,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-25,refused,installed,2026-12-20,2026-12-22
+anh-srv-104,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-28,refused,installed,2026-12-16,2026-12-18
+anh-srv-105,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-14,refused,installed,2026-12-15,2026-12-20
+anh-srv-106,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-18,refused,installed,2026-12-17,2026-12-22
+anh-srv-107,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-27,refused,installed,2026-12-15,2026-12-18
+anh-srv-108,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-07,refused,installed,2026-12-19,2026-12-20
+anh-srv-109,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-11,refused,installed,2026-12-16,2026-12-22
+anh-srv-110,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2019,High,internal,Server team,Server,2029-01-09,2026-12-20,refused,installed,2026-12-19,2026-12-20
+anh-srv-111,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-26,ok,failed,none,2026-11-17
+anh-srv-112,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-09,ok,installed,2026-12-16,2026-12-17
+anh-srv-113,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-22,ok,installed,2026-12-14,2026-12-18
+anh-srv-114,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-15,ok,failed,none,2026-12-03
+anh-srv-115,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-13,ok,installed,2026-12-17,2026-12-23
+anh-srv-116,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-18,ok,installed,2026-12-20,2026-12-23
+anh-srv-117,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-25,ok,failed,none,2026-11-12
+anh-srv-118,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-17,ok,installed,2026-12-18,2026-12-23
+anh-srv-119,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-20,ok,failed,none,2026-12-01
+anh-srv-120,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-16,ok,installed,2026-12-16,2026-12-21
+anh-srv-121,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-15,ok,failed,none,2026-11-10
+anh-srv-122,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-22,ok,installed,2026-12-13,2026-12-14
+anh-srv-123,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-09,ok,installed,2026-12-19,2026-12-24
+anh-srv-124,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-09,ok,installed,2026-12-12,2026-12-14
+anh-srv-125,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-17,ok,installed,2026-12-14,2026-12-17
+anh-srv-126,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-22,ok,installed,2026-12-13,2026-12-14
+anh-srv-127,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-11,ok,installed,2026-12-16,2026-12-22
+anh-srv-128,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-14,ok,installed,2026-12-19,2026-12-23
+anh-srv-129,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-07,ok,installed,2026-12-14,2026-12-15
+anh-srv-130,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-08,ok,installed,2026-12-15,2026-12-16
+anh-srv-131,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-17,ok,installed,2026-12-14,2026-12-19
+anh-srv-132,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-17,ok,failed,none,2026-11-23
+anh-srv-133,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-10,ok,failed,none,2026-11-13
+anh-srv-134,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-10,ok,installed,2026-12-21,2026-12-22
+anh-srv-135,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-10,ok,failed,none,2026-11-30
+anh-srv-136,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-24,ok,installed,2026-12-18,2026-12-21
+anh-srv-137,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-09,ok,installed,2026-12-17,2026-12-18
+anh-srv-138,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-12,ok,installed,2026-12-10,2026-12-13
+anh-srv-139,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-26,ok,failed,none,2026-11-23
+anh-srv-140,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-25,ok,installed,2026-12-13,2026-12-15
+anh-srv-141,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-18,ok,installed,2026-12-16,2026-12-21
+anh-srv-142,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-15,ok,failed,none,2026-11-14
+anh-srv-143,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-20,ok,failed,none,2026-11-23
+anh-srv-144,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-20,ok,installed,2026-12-16,2026-12-22
+anh-srv-145,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-14,ok,installed,2026-12-18,2026-12-24
+anh-srv-146,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-21,ok,installed,2026-12-15,2026-12-17
+anh-srv-147,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-17,ok,installed,2026-12-10,2026-12-14
+anh-srv-148,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-26,ok,installed,2026-12-15,2026-12-17
+anh-srv-149,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-10,ok,failed,none,2026-11-29
+anh-srv-150,in use,clinical server,other clinical service,yes,Abu Dhabi,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-09,ok,installed,2026-12-20,2026-12-25
+anh-srv-151,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-22,refused,installed,2026-12-15,2026-12-16
+anh-srv-152,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-08,refused,installed,2026-12-21,2026-12-23
+anh-srv-153,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-27,refused,installed,2026-12-20,2026-12-23
+anh-srv-154,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-17,refused,installed,2026-12-14,2026-12-17
+anh-srv-155,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-25,refused,installed,2026-12-18,2026-12-19
+anh-srv-156,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-17,refused,installed,2026-12-11,2026-12-17
+anh-srv-157,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-14,refused,installed,2026-12-17,2026-12-22
+anh-srv-158,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-25,refused,installed,2026-12-20,2026-12-24
+anh-srv-159,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-23,refused,installed,2026-12-21,2026-12-26
+anh-srv-160,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-20,refused,installed,2026-12-14,2026-12-16
+anh-srv-161,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-12,refused,installed,2026-12-20,2026-12-24
+anh-srv-162,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-16,refused,installed,2026-12-11,2026-12-16
+anh-srv-163,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-20,refused,installed,2026-12-14,2026-12-18
+anh-srv-164,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-25,refused,installed,2026-12-12,2026-12-18
+anh-srv-165,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-09,refused,installed,2026-12-14,2026-12-18
+anh-srv-166,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-26,refused,installed,2026-12-18,2026-12-24
+anh-srv-167,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-16,refused,installed,2026-12-12,2026-12-13
+anh-srv-168,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-16,refused,installed,2026-12-20,2026-12-25
+anh-srv-169,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-19,refused,installed,2026-12-16,2026-12-17
+anh-srv-170,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-18,refused,installed,2026-12-14,2026-12-20
+anh-srv-171,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-24,refused,installed,2026-12-17,2026-12-23
+anh-srv-172,in use,clinical server,other clinical service,yes,Al Ain,Windows Server 2022,High,internal,Server team,Server,2031-10-14,2026-12-19,refused,installed,2026-12-18,2026-12-21
+anh-bkp-01,in use,backup server,backup,no,Abu Dhabi,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-18,ok,installed,2026-12-12,2026-12-14
+anh-bkp-02,in use,backup server,backup,no,Abu Dhabi,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-14,ok,installed,2026-12-17,2026-12-22
+anh-bkp-03,in use,backup server,backup,no,Abu Dhabi,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-14,ok,no report,none,2026-11-15
+anh-bkp-04,in use,backup server,backup,no,Abu Dhabi,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-14,ok,installed,2026-12-13,2026-12-16
+anh-bkp-05,in use,backup server,backup,no,Abu Dhabi,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-14,ok,installed,2026-12-18,2026-12-22
+anh-bkp-06,in use,backup server,backup,no,Abu Dhabi,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-14,ok,installed,2026-12-13,2026-12-18
+anh-bkp-07,in use,backup server,backup,no,Abu Dhabi,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-17,ok,installed,2026-12-14,2026-12-16
+anh-bkp-08,in use,backup server,backup,no,Abu Dhabi,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-27,ok,installed,2026-12-16,2026-12-18
+anh-bkp-09,in use,backup server,backup,no,Abu Dhabi,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-23,ok,installed,2026-12-12,2026-12-18
+anh-bkp-10,in use,backup server,backup,no,Al Ain,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-14,ok,installed,2026-12-12,2026-12-13
+anh-bkp-11,in use,backup server,backup,no,Al Ain,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-14,ok,installed,2026-12-19,2026-12-20
+anh-bkp-12,in use,backup server,backup,no,Al Ain,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-17,ok,installed,2026-12-11,2026-12-12
+anh-bkp-13,in use,backup server,backup,no,Al Ain,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-15,ok,installed,2026-12-10,2026-12-14
+anh-bkp-14,in use,backup server,backup,no,Al Ain,Windows Server 2022,Critical,internal,Server team,Server,2031-10-14,2026-12-14,ok,installed,2026-12-15,2026-12-17
+anh-scan-01,in use,infrastructure server,IT service,no,Abu Dhabi,Windows Server 2022,High,internal,Infrastructure team,Server,2031-10-14,2026-12-18,ok,installed,2026-12-18,2026-12-19
+anh-mon-01,in use,infrastructure server,IT service,no,Abu Dhabi,Windows Server 2022,High,internal,Infrastructure team,Server,2031-10-14,2026-12-23,ok,installed,2026-12-13,2026-12-17
+anh-dep-01,in use,infrastructure server,IT service,no,Abu Dhabi,Windows Server 2022,High,internal,Infrastructure team,Server,2031-10-14,2026-12-10,ok,installed,2026-12-20,2026-12-25
+anh-file-01,in use,infrastructure server,IT service,no,Abu Dhabi,Windows Server 2022,High,internal,Infrastructure team,Server,2031-10-14,2026-12-26,ok,installed,2026-12-21,2026-12-25
+anh-file-02,in use,infrastructure server,IT service,no,Abu Dhabi,Windows Server 2022,High,internal,Infrastructure team,Server,2031-10-14,2026-12-27,ok,installed,2026-12-11,2026-12-12
+anh-file-03,in use,infrastructure server,IT service,no,Abu Dhabi,Windows Server 2022,High,internal,Infrastructure team,Server,2031-10-14,2026-12-26,ok,installed,2026-12-11,2026-12-13
+anh-file-04,in use,infrastructure server,IT service,no,Abu Dhabi,Windows Server 2022,High,internal,Infrastructure team,Server,2031-10-14,2026-12-10,ok,installed,2026-12-11,2026-12-13
+anh-file-05,in use,infrastructure server,IT service,no,Abu Dhabi,Windows Server 2022,High,internal,Infrastructure team,Server,2031-10-14,2026-12-22,ok,installed,2026-12-11,2026-12-13
+anh-wks-auh-001,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-18,ok,installed,2026-12-20,2026-12-21
+anh-wks-auh-002,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-20,ok,installed,2026-12-15,2026-11-11
+anh-wks-auh-003,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-27,ok,installed,2026-12-11,2026-12-16
+anh-wks-auh-004,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-27,ok,installed,2026-12-19,2026-12-22
+anh-wks-auh-005,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-17,ok,installed,2026-12-10,2026-11-18
+anh-wks-auh-006,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-10,ok,installed,2026-12-19,2026-12-22
+anh-wks-auh-007,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-23,ok,installed,2026-12-16,2026-12-20
+anh-wks-auh-008,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-21,ok,installed,2026-12-15,2026-12-16
+anh-wks-auh-009,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-18,ok,installed,2026-12-13,2026-12-19
+anh-wks-auh-010,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-26,ok,installed,2026-12-14,2026-12-20
+anh-wks-auh-011,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-12,ok,installed,2026-12-14,2026-12-02
+anh-wks-auh-012,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-16,ok,installed,2026-12-16,2026-12-21
+anh-wks-auh-013,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-25,ok,installed,2026-12-11,2026-12-04
+anh-wks-auh-014,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-17,ok,installed,2026-12-21,2026-11-28
+anh-wks-auh-015,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-21,ok,installed,2026-12-21,2026-11-22
+anh-wks-auh-016,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-26,ok,installed,2026-12-20,2026-11-25
+anh-wks-auh-017,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-28,ok,installed,2026-12-18,2026-12-01
+anh-wks-auh-018,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-17,ok,installed,2026-12-19,2026-11-15
+anh-wks-auh-019,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-28,ok,installed,2026-12-20,2026-12-25
+anh-wks-auh-020,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-15,ok,installed,2026-12-20,2026-12-04
+anh-wks-auh-021,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-16,ok,installed,2026-12-17,2026-12-04
+anh-wks-auh-022,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-24,ok,installed,2026-12-21,2026-12-04
+anh-wks-auh-023,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-26,ok,installed,2026-12-11,2026-12-15
+anh-wks-auh-024,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-13,ok,installed,2026-12-10,2026-12-16
+anh-wks-auh-025,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-13,ok,installed,2026-12-16,2026-12-21
+anh-wks-auh-026,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-22,ok,installed,2026-12-11,2026-11-11
+anh-wks-auh-027,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-08,ok,installed,2026-12-15,2026-12-21
+anh-wks-auh-028,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-11,ok,installed,2026-12-17,2026-12-21
+anh-wks-auh-029,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-07,ok,installed,2026-12-10,2026-12-13
+anh-wks-auh-101,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-17,ok,installed,2026-12-20,2026-12-24
+anh-wks-auh-102,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-25,ok,installed,2026-12-12,2026-12-14
+anh-wks-auh-103,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-24,ok,installed,2026-12-18,2026-11-29
+anh-wks-auh-104,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-20,ok,installed,2026-12-11,2026-11-16
+anh-wks-auh-105,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-28,ok,installed,2026-12-21,2026-12-22
+anh-wks-auh-106,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-14,ok,installed,2026-12-21,2026-12-24
+anh-wks-auh-107,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-14,ok,installed,2026-12-14,2026-11-24
+anh-wks-auh-108,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-26,ok,installed,2026-12-17,2026-11-13
+anh-wks-auh-109,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-14,ok,installed,2026-12-18,2026-11-28
+anh-wks-auh-110,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-11,ok,installed,2026-12-15,2026-11-11
+anh-wks-auh-111,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-09,ok,installed,2026-12-11,2026-11-22
+anh-wks-auh-112,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-27,ok,installed,2026-12-14,2026-11-11
+anh-wks-auh-113,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-22,ok,installed,2026-12-13,2026-12-16
+anh-wks-auh-114,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-25,ok,installed,2026-12-12,2026-12-17
+anh-wks-auh-115,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-13,ok,installed,2026-12-11,2026-11-16
+anh-wks-auh-116,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-26,ok,installed,2026-12-11,2026-12-17
+anh-wks-auh-117,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-25,ok,installed,2026-12-19,2026-12-24
+anh-wks-auh-118,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-27,ok,installed,2026-12-18,2026-11-23
+anh-wks-auh-119,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-22,ok,installed,2026-12-18,2026-11-23
+anh-wks-auh-120,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-14,ok,installed,2026-12-11,2026-11-19
+anh-wks-auh-121,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-23,ok,installed,2026-12-16,2026-12-17
+anh-wks-auh-122,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-21,ok,installed,2026-12-18,2026-12-04
+anh-wks-auh-123,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-11,ok,installed,2026-12-11,2026-11-16
+anh-wks-auh-124,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-10,ok,installed,2026-12-11,2026-12-12
+anh-wks-auh-125,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-13,ok,installed,2026-12-14,2026-12-16
+anh-wks-auh-126,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-18,ok,installed,2026-12-15,2026-12-21
+anh-wks-auh-127,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-27,ok,installed,2026-12-19,2026-12-25
+anh-wks-auh-128,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-17,ok,installed,2026-12-19,2026-11-19
+anh-wks-auh-129,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-26,ok,installed,2026-12-20,2026-11-19
+anh-wks-auh-130,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-08,ok,installed,2026-12-10,2026-12-13
+anh-wks-auh-131,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-19,ok,installed,2026-12-13,2026-12-19
+anh-wks-auh-132,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-25,ok,installed,2026-12-11,2026-11-22
+anh-wks-auh-133,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-22,ok,installed,2026-12-20,2026-12-24
+anh-wks-auh-134,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-22,ok,installed,2026-12-10,2026-11-18
+anh-wks-auh-135,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-10,ok,installed,2026-12-14,2026-12-20
+anh-wks-auh-136,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-17,ok,installed,2026-12-18,2026-12-20
+anh-wks-auh-137,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-23,ok,installed,2026-12-21,2026-11-11
+anh-wks-auh-138,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-16,ok,installed,2026-12-15,2026-12-19
+anh-wks-auh-139,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-13,ok,installed,2026-12-19,2026-12-24
+anh-wks-auh-140,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-18,ok,installed,2026-12-15,2026-11-29
+anh-wks-auh-141,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-13,ok,installed,2026-12-14,2026-12-15
+anh-wks-auh-142,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-23,ok,installed,2026-12-10,2026-12-02
+anh-wks-auh-143,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-07,ok,installed,2026-12-13,2026-11-25
+anh-wks-auh-144,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-07,ok,installed,2026-12-17,2026-12-22
+anh-wks-auh-145,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-14,ok,installed,2026-12-20,2026-11-12
+anh-wks-auh-146,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-08,ok,installed,2026-12-17,2026-11-29
+anh-wks-auh-147,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-08,ok,installed,2026-12-14,2026-11-22
+anh-wks-auh-148,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-26,ok,installed,2026-12-11,2026-12-15
+anh-wks-auh-149,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-22,ok,installed,2026-12-12,2026-12-02
+anh-wks-auh-150,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-07,ok,installed,2026-12-16,2026-11-21
+anh-wks-auh-151,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-28,ok,installed,2026-12-10,2026-12-13
+anh-wks-auh-152,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-14,ok,installed,2026-12-20,2026-11-20
+anh-wks-auh-153,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-25,ok,installed,2026-12-15,2026-11-28
+anh-wks-auh-154,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-12,ok,installed,2026-12-21,2026-11-11
+anh-wks-auh-155,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-13,ok,installed,2026-12-11,2026-12-14
+anh-wks-auh-156,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-09,ok,installed,2026-12-15,2026-12-18
+anh-wks-auh-157,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-28,ok,installed,2026-12-16,2026-12-18
+anh-wks-auh-158,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-19,ok,installed,2026-12-20,2026-11-16
+anh-wks-auh-159,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-07,ok,installed,2026-12-21,2026-12-26
+anh-wks-auh-160,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-22,ok,installed,2026-12-20,2026-12-23
+anh-wks-auh-161,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-15,ok,installed,2026-12-14,2026-12-02
+anh-wks-auh-162,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-07,ok,installed,2026-12-13,2026-12-19
+anh-wks-auh-163,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-08,ok,installed,2026-12-12,2026-11-18
+anh-wks-auh-164,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-27,ok,installed,2026-12-16,2026-12-17
+anh-wks-auh-165,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-09,ok,installed,2026-12-19,2026-11-16
+anh-wks-auh-166,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-20,ok,installed,2026-12-10,2026-12-11
+anh-wks-auh-167,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-15,ok,installed,2026-12-21,2026-12-23
+anh-wks-auh-168,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-24,ok,installed,2026-12-20,2026-12-23
+anh-wks-auh-169,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-18,ok,installed,2026-12-10,2026-12-15
+anh-wks-auh-170,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-10,ok,installed,2026-12-17,2026-12-20
+anh-wks-auh-171,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-14,ok,installed,2026-12-13,2026-11-13
+anh-wks-auh-172,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-24,ok,installed,2026-12-20,2026-12-22
+anh-wks-auh-173,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-27,ok,installed,2026-12-16,2026-12-22
+anh-wks-auh-174,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-08,ok,installed,2026-12-10,2026-12-11
+anh-wks-auh-175,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-12,ok,installed,2026-12-11,2026-12-15
+anh-wks-auh-176,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-26,ok,installed,2026-12-17,2026-11-12
+anh-wks-auh-177,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-07,ok,installed,2026-12-12,2026-11-10
+anh-wks-auh-178,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-27,ok,installed,2026-12-14,2026-12-17
+anh-wks-auh-179,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-26,ok,installed,2026-12-15,2026-12-16
+anh-wks-auh-180,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-11,ok,installed,2026-12-21,2026-11-18
+anh-wks-auh-181,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-13,ok,installed,2026-12-15,2026-12-21
+anh-wks-auh-182,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-12,ok,installed,2026-12-13,2026-11-20
+anh-wks-auh-183,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-11,ok,installed,2026-12-13,2026-12-19
+anh-wks-auh-184,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-20,ok,installed,2026-12-18,2026-11-27
+anh-wks-auh-185,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-10,ok,installed,2026-12-18,2026-12-22
+anh-wks-auh-186,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-22,ok,installed,2026-12-19,2026-11-22
+anh-wks-auh-187,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-20,ok,installed,2026-12-20,2026-12-23
+anh-wks-auh-188,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-19,ok,installed,2026-12-12,2026-11-25
+anh-wks-auh-189,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-16,ok,installed,2026-12-20,2026-12-25
+anh-wks-auh-190,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-13,ok,installed,2026-12-20,2026-11-23
+anh-wks-auh-191,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-20,ok,installed,2026-12-10,2026-12-11
+anh-wks-auh-192,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-21,ok,installed,2026-12-19,2026-12-24
+anh-wks-auh-193,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-10,ok,installed,2026-12-14,2026-11-24
+anh-wks-auh-194,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-13,ok,installed,2026-12-15,2026-11-27
+anh-wks-auh-195,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-13,ok,installed,2026-12-15,2026-11-18
+anh-wks-auh-196,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-15,ok,installed,2026-12-12,2026-12-14
+anh-wks-auh-197,in use,workstation,clinical workstation,yes,Abu Dhabi,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-15,ok,installed,2026-12-13,2026-12-18
+anh-wks-aan-001,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-16,ok,installed,2026-12-16,2026-12-20
+anh-wks-aan-002,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-21,ok,installed,2026-12-16,2026-12-04
+anh-wks-aan-003,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-26,ok,installed,2026-12-11,2026-11-23
+anh-wks-aan-004,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-27,ok,installed,2026-12-10,2026-11-10
+anh-wks-aan-005,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-15,ok,installed,2026-12-13,2026-12-17
+anh-wks-aan-006,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-13,ok,installed,2026-12-15,2026-12-21
+anh-wks-aan-007,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-11,ok,installed,2026-12-13,2026-12-17
+anh-wks-aan-008,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-12,ok,installed,2026-12-19,2026-11-27
+anh-wks-aan-009,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-25,ok,installed,2026-12-12,2026-12-16
+anh-wks-aan-010,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-27,ok,installed,2026-12-16,2026-12-17
+anh-wks-aan-011,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-22,ok,installed,2026-12-16,2026-11-23
+anh-wks-aan-012,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-14,ok,installed,2026-12-11,2026-12-12
+anh-wks-aan-013,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-11,ok,installed,2026-12-10,2026-11-21
+anh-wks-aan-014,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-08,ok,installed,2026-12-13,2026-12-04
+anh-wks-aan-015,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-18,ok,installed,2026-12-12,2026-12-01
+anh-wks-aan-016,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-09,ok,installed,2026-12-15,2026-12-21
+anh-wks-aan-017,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-16,ok,installed,2026-12-15,2026-12-19
+anh-wks-aan-018,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-21,ok,installed,2026-12-11,2026-12-14
+anh-wks-aan-019,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-27,ok,installed,2026-12-11,2026-11-23
+anh-wks-aan-020,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-24,ok,installed,2026-12-12,2026-11-18
+anh-wks-aan-021,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-15,ok,installed,2026-12-12,2026-11-22
+anh-wks-aan-022,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-11,ok,installed,2026-12-18,2026-11-22
+anh-wks-aan-023,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-25,ok,installed,2026-12-13,2026-11-30
+anh-wks-aan-024,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-23,ok,installed,2026-12-19,2026-12-20
+anh-wks-aan-025,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-17,ok,installed,2026-12-13,2026-11-28
+anh-wks-aan-026,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-18,ok,installed,2026-12-14,2026-12-20
+anh-wks-aan-027,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-10,ok,installed,2026-12-20,2026-11-26
+anh-wks-aan-028,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-22,ok,installed,2026-12-14,2026-11-12
+anh-wks-aan-029,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-24,ok,installed,2026-12-16,2026-12-20
+anh-wks-aan-030,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-08,ok,installed,2026-12-16,2026-12-18
+anh-wks-aan-031,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-24,ok,installed,2026-12-14,2026-12-20
+anh-wks-aan-032,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-13,ok,installed,2026-12-17,2026-11-25
+anh-wks-aan-033,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-19,ok,installed,2026-12-19,2026-11-26
+anh-wks-aan-034,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-14,ok,installed,2026-12-18,2026-12-02
+anh-wks-aan-035,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-19,ok,installed,2026-12-15,2026-12-19
+anh-wks-aan-036,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-18,ok,installed,2026-12-11,2026-11-12
+anh-wks-aan-037,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-11,ok,installed,2026-12-17,2026-11-11
+anh-wks-aan-038,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-21,ok,installed,2026-12-14,2026-11-30
+anh-wks-aan-039,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-19,ok,installed,2026-12-17,2026-11-17
+anh-wks-aan-040,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-15,ok,installed,2026-12-16,2026-12-18
+anh-wks-aan-041,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-15,ok,installed,2026-12-17,2026-12-21
+anh-wks-aan-042,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-24,ok,installed,2026-12-10,2026-12-13
+anh-wks-aan-043,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-26,ok,installed,2026-12-21,2026-12-24
+anh-wks-aan-044,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-09,ok,installed,2026-12-14,2026-11-27
+anh-wks-aan-045,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-08,ok,installed,2026-12-10,2026-12-11
+anh-wks-aan-046,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-21,ok,installed,2026-12-16,2026-12-02
+anh-wks-aan-047,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-10,ok,installed,2026-12-21,2026-12-26
+anh-wks-aan-048,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-24,ok,installed,2026-12-14,2026-11-12
+anh-wks-aan-049,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-24,ok,installed,2026-12-15,2026-12-19
+anh-wks-aan-050,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-27,ok,installed,2026-12-12,2026-11-22
+anh-wks-aan-051,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-20,ok,installed,2026-12-17,2026-11-11
+anh-wks-aan-052,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-26,ok,installed,2026-12-10,2026-12-15
+anh-wks-aan-053,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-16,ok,installed,2026-12-17,2026-12-18
+anh-wks-aan-054,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-16,ok,installed,2026-12-13,2026-12-14
+anh-wks-aan-055,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-13,ok,installed,2026-12-18,2026-12-23
+anh-wks-aan-056,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-27,ok,installed,2026-12-10,2026-12-12
+anh-wks-aan-057,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-11,ok,installed,2026-12-15,2026-12-20
+anh-wks-aan-058,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-25,ok,installed,2026-12-17,2026-12-21
+anh-wks-aan-059,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-14,ok,installed,2026-12-18,2026-11-14
+anh-wks-aan-060,in use,workstation,clinical workstation,yes,Al Ain,Windows 11 24H2 Enterprise,High,internal,Endpoint team,Endpoint,2027-10-12,2026-12-28,ok,installed,2026-12-19,2026-12-20
+anh-wks-auh-198,in use,workstation,"clinical workstation, neonatal",yes,Abu Dhabi,Windows 11 25H2 Enterprise,High,internal,Endpoint team,Endpoint,2028-10-10,2026-12-28,ok,installed,2026-12-20,2026-12-23
+anh-wks-auh-199,in use,workstation,"clinical workstation, neonatal",yes,Abu Dhabi,Windows 11 25H2 Enterprise,High,internal,Endpoint team,Endpoint,2028-10-10,2026-12-19,ok,installed,2026-12-10,2026-12-11
+anh-wks-auh-200,in use,workstation,"clinical workstation, neonatal",yes,Abu Dhabi,Windows 11 25H2 Enterprise,High,internal,Endpoint team,Endpoint,2028-10-10,2026-12-20,ok,installed,2026-12-17,2026-12-18
+anh-wks-auh-201,in use,workstation,"clinical workstation, neonatal",yes,Abu Dhabi,Windows 11 25H2 Enterprise,High,internal,Endpoint team,Endpoint,2028-10-10,2026-12-10,ok,installed,2026-12-14,2026-12-20
+anh-wks-auh-202,in use,workstation,"clinical workstation, neonatal",yes,Abu Dhabi,Windows 11 25H2 Enterprise,High,internal,Endpoint team,Endpoint,2028-10-10,2026-12-07,ok,installed,2026-12-17,2026-12-21
+anh-wks-auh-203,in use,workstation,"clinical workstation, neonatal",yes,Abu Dhabi,Windows 11 25H2 Enterprise,High,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,installed,2026-12-18,2026-12-24
+anh-wks-auh-204,in use,workstation,"clinical workstation, neonatal",yes,Abu Dhabi,Windows 11 25H2 Enterprise,High,internal,Endpoint team,Endpoint,2028-10-10,2026-12-18,ok,installed,2026-12-11,2026-12-17
+anh-wks-auh-205,in use,workstation,"clinical workstation, neonatal",yes,Abu Dhabi,Windows 11 25H2 Enterprise,High,internal,Endpoint team,Endpoint,2028-10-10,2026-12-22,ok,installed,2026-12-15,2026-12-18
+anh-wks-auh-206,in use,workstation,"clinical workstation, neonatal",yes,Abu Dhabi,Windows 11 25H2 Enterprise,High,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,installed,2026-12-15,2026-12-20
+anh-wks-auh-207,in use,workstation,"clinical workstation, neonatal",yes,Abu Dhabi,Windows 11 25H2 Enterprise,High,internal,Endpoint team,Endpoint,2028-10-10,2026-12-14,ok,installed,2026-12-13,2026-12-19
+anh-wks-auh-208,in use,workstation,"clinical workstation, neonatal",yes,Abu Dhabi,Windows 11 25H2 Enterprise,High,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,installed,2026-12-17,2026-12-23
+anh-wks-auh-209,in use,workstation,"clinical workstation, neonatal",yes,Abu Dhabi,Windows 11 25H2 Enterprise,High,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,installed,2026-12-18,2026-12-19
+anh-wks-auh-210,in use,workstation,"clinical workstation, neonatal",yes,Abu Dhabi,Windows 11 25H2 Enterprise,High,internal,Endpoint team,Endpoint,2028-10-10,2026-12-14,ok,installed,2026-12-20,2026-12-23
+anh-wks-auh-211,in use,workstation,"clinical workstation, neonatal",yes,Abu Dhabi,Windows 11 25H2 Enterprise,High,internal,Endpoint team,Endpoint,2028-10-10,2026-12-16,ok,installed,2026-12-13,2026-12-16
+anh-wks-auh-030,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-11,program list not read,installed,2026-12-19,2026-12-25
+anh-wks-auh-031,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-22,ok,installed,2026-12-21,2026-12-25
+anh-wks-auh-032,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-16,ok,installed,2026-12-14,2026-12-16
+anh-wks-auh-033,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-28,program list not read,installed,2026-12-11,2026-12-17
+anh-wks-auh-034,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-08,ok,installed,2026-12-16,2026-12-22
+anh-wks-auh-035,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-20,ok,installed,2026-12-15,2026-12-21
+anh-wks-auh-036,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-18,2026-12-21
+anh-wks-auh-037,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,installed,2026-12-12,2026-12-17
+anh-wks-auh-212,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-09,ok,installed,2026-12-20,2026-12-21
+anh-wks-auh-213,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,installed,2026-12-13,2026-12-18
+anh-wks-auh-214,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-07,ok,installed,2026-12-11,2026-12-13
+anh-wks-auh-215,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-15,ok,installed,2026-12-20,2026-12-21
+anh-wks-auh-216,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-12,program list not read,installed,2026-12-16,2026-12-19
+anh-wks-auh-217,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-22,ok,installed,2026-12-18,2026-12-23
+anh-wks-auh-218,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-24,ok,installed,2026-12-17,2026-12-22
+anh-wks-auh-219,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-17,ok,installed,2026-12-19,2026-12-20
+anh-wks-auh-220,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-20,ok,installed,2026-12-10,2026-12-12
+anh-wks-auh-221,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-17,2026-12-19
+anh-wks-auh-222,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,installed,2026-12-18,2026-12-22
+anh-wks-auh-223,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-15,program list not read,installed,2026-12-18,2026-12-24
+anh-wks-auh-224,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-25,ok,installed,2026-12-12,2026-12-14
+anh-wks-auh-225,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-11,ok,installed,2026-12-11,2026-12-13
+anh-wks-auh-226,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-07,ok,installed,2026-12-21,2026-12-22
+anh-wks-auh-227,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-26,ok,installed,2026-12-19,2026-12-20
+anh-wks-auh-228,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-08,ok,installed,2026-12-17,2026-12-22
+anh-wks-auh-229,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-08,ok,installed,2026-12-18,2026-12-23
+anh-wks-auh-230,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-28,ok,installed,2026-12-13,2026-12-19
+anh-wks-auh-231,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-19,ok,installed,2026-12-12,2026-12-17
+anh-wks-auh-232,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-17,ok,installed,2026-12-21,2026-12-23
+anh-wks-auh-233,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-21,ok,installed,2026-12-15,2026-12-19
+anh-wks-auh-234,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-13,2026-12-14
+anh-wks-auh-235,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-14,ok,installed,2026-12-18,2026-12-23
+anh-wks-auh-236,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-19,ok,installed,2026-12-19,2026-12-23
+anh-wks-auh-237,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-26,ok,installed,2026-12-15,2026-12-19
+anh-wks-auh-238,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-24,ok,installed,2026-12-12,2026-12-17
+anh-wks-auh-239,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-07,ok,installed,2026-12-10,2026-12-11
+anh-wks-auh-240,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-08,ok,installed,2026-12-19,2026-12-22
+anh-wks-auh-241,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-24,ok,installed,2026-12-14,2026-12-16
+anh-wks-auh-242,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-26,program list not read,installed,2026-12-18,2026-12-24
+anh-wks-auh-243,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-08,ok,installed,2026-12-12,2026-12-15
+anh-wks-auh-244,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-14,ok,installed,2026-12-18,2026-12-22
+anh-wks-auh-245,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-07,program list not read,installed,2026-12-21,2026-12-27
+anh-wks-auh-246,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-21,ok,installed,2026-12-17,2026-12-20
+anh-wks-auh-247,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-15,2026-12-21
+anh-wks-auh-248,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-18,ok,installed,2026-12-21,2026-12-22
+anh-wks-auh-249,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-16,2026-12-20
+anh-wks-auh-250,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-15,ok,installed,2026-12-11,2026-12-14
+anh-wks-auh-251,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-12,ok,installed,2026-12-12,2026-12-14
+anh-wks-auh-252,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-20,ok,installed,2026-12-10,2026-12-13
+anh-wks-auh-253,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-18,ok,installed,2026-12-10,2026-12-14
+anh-wks-auh-254,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-10,ok,installed,2026-12-12,2026-12-14
+anh-wks-auh-255,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-20,ok,installed,2026-12-14,2026-12-15
+anh-wks-auh-256,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,program list not read,installed,2026-12-18,2026-12-22
+anh-wks-auh-257,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,installed,2026-12-14,2026-12-17
+anh-wks-auh-258,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-15,ok,installed,2026-12-14,2026-12-16
+anh-wks-auh-259,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-21,ok,installed,2026-12-11,2026-12-16
+anh-wks-auh-260,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-17,ok,installed,2026-12-14,2026-12-16
+anh-wks-auh-261,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-07,ok,installed,2026-12-16,2026-12-17
+anh-wks-auh-262,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,installed,2026-12-19,2026-12-20
+anh-wks-auh-263,in use,workstation,finance workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-11,ok,installed,2026-12-16,2026-12-17
+anh-wks-auh-038,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-11,ok,installed,2026-12-21,2026-12-25
+anh-wks-auh-039,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-09-26,not scanned,installed,2026-12-20,2026-12-22
+anh-wks-auh-040,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-28,ok,installed,2026-12-13,2026-12-14
+anh-wks-auh-041,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-18,ok,installed,2026-12-11,2026-12-14
+anh-wks-auh-042,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-16,ok,failed,none,2026-11-23
+anh-wks-auh-043,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-22,ok,installed,2026-12-18,2026-12-24
+anh-wks-auh-048,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-14,ok,installed,2026-12-19,2026-12-25
+anh-wks-auh-049,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-27,not scanned,installed,2026-12-16,2026-12-22
+anh-wks-auh-050,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-19,ok,installed,2026-12-11,2026-12-12
+anh-wks-auh-051,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-07,ok,installed,2026-12-17,2026-12-23
+anh-wks-auh-052,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-09-12,not scanned,installed,2026-12-20,2026-12-24
+anh-wks-auh-053,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-19,ok,installed,2026-12-17,2026-12-18
+anh-wks-auh-054,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-14,ok,installed,2026-12-19,2026-12-21
+anh-wks-auh-055,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-24,ok,installed,2026-12-16,2026-12-17
+anh-wks-auh-056,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-09-11,not scanned,installed,2026-12-18,2026-12-19
+anh-wks-auh-057,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-12,ok,installed,2026-12-15,2026-12-16
+anh-wks-auh-058,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-09,ok,failed,none,2026-12-04
+anh-wks-auh-059,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-28,ok,installed,2026-12-20,2026-12-23
+anh-wks-auh-060,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-26,ok,installed,2026-12-11,2026-11-18
+anh-wks-auh-061,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-15,ok,installed,2026-12-13,2026-12-19
+anh-wks-auh-062,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-19,ok,installed,2026-12-21,2026-12-23
+anh-wks-auh-063,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-17,ok,installed,2026-12-21,2026-12-24
+anh-wks-auh-064,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-17,ok,installed,2026-12-19,2026-12-22
+anh-wks-auh-065,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-18,ok,installed,2026-12-14,2026-12-18
+anh-wks-auh-066,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-19,ok,installed,2026-12-11,2026-12-13
+anh-wks-auh-067,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-09,ok,installed,2026-12-15,2026-11-16
+anh-wks-auh-068,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-24,ok,installed,2026-12-19,2026-12-20
+anh-wks-auh-069,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-28,ok,installed,2026-12-12,2026-12-17
+anh-wks-auh-070,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-10,ok,installed,2026-12-12,2026-11-18
+anh-wks-auh-071,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,installed,2026-12-20,2026-12-25
+anh-wks-auh-072,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-11,ok,installed,2026-12-12,2026-12-14
+anh-wks-auh-073,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-11-19,not scanned,installed,2026-12-15,2026-12-16
+anh-wks-auh-074,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-11-22,not scanned,installed,2026-12-19,2026-12-24
+anh-wks-auh-075,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,failed,none,2026-11-18
+anh-wks-auh-076,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-24,ok,installed,2026-12-17,2026-12-18
+anh-wks-auh-077,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-15,not scanned,installed,2026-12-18,2026-12-20
+anh-wks-auh-078,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-08,ok,installed,2026-12-14,2026-12-20
+anh-wks-auh-079,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-15,2026-12-21
+anh-wks-auh-080,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-02,not scanned,installed,2026-12-16,2026-12-21
+anh-wks-auh-081,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-16,ok,installed,2026-12-17,2026-12-20
+anh-wks-auh-082,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,installed,2026-12-20,2026-12-23
+anh-wks-auh-083,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-03,not scanned,installed,2026-12-19,2026-12-20
+anh-wks-auh-084,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-09-14,not scanned,installed,2026-12-15,2026-12-18
+anh-wks-auh-085,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-14,ok,installed,2026-12-16,2026-12-22
+anh-wks-auh-086,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-21,ok,installed,2026-12-12,2026-11-25
+anh-wks-auh-087,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,installed,2026-12-12,2026-12-18
+anh-wks-auh-088,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-25,not scanned,installed,2026-12-18,2026-12-19
+anh-wks-auh-089,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-09-24,not scanned,installed,2026-12-17,2026-12-18
+anh-wks-auh-090,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-10,ok,installed,2026-12-17,2026-12-18
+anh-wks-auh-091,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-14,2026-12-19
+anh-wks-auh-092,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,installed,2026-12-18,2026-12-21
+anh-wks-auh-093,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-07,ok,installed,2026-12-11,2026-11-29
+anh-wks-auh-094,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-21,2026-12-22
+anh-wks-auh-095,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-10,not scanned,installed,2026-12-18,2026-12-24
+anh-wks-auh-096,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-27,not scanned,installed,2026-12-21,2026-12-25
+anh-wks-auh-097,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-10,ok,installed,2026-12-10,2026-12-14
+anh-wks-auh-098,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-18,not scanned,no report,none,2026-11-14
+anh-wks-auh-099,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-25,ok,installed,2026-12-14,2026-12-18
+anh-wks-auh-100,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,installed,2026-12-17,2026-12-21
+anh-wks-auh-272,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-21,ok,installed,2026-12-20,2026-12-23
+anh-wks-auh-273,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-11,ok,installed,2026-12-13,2026-12-16
+anh-wks-auh-274,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-04,not scanned,installed,2026-12-19,2026-12-22
+anh-wks-auh-275,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-11,ok,installed,2026-12-11,2026-12-14
+anh-wks-auh-276,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,installed,2026-12-20,2026-11-22
+anh-wks-auh-277,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-09,ok,installed,2026-12-14,2026-11-15
+anh-wks-auh-278,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-17,ok,installed,2026-12-21,2026-12-22
+anh-wks-auh-279,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-22,ok,installed,2026-12-19,2026-12-22
+anh-wks-auh-280,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-25,ok,installed,2026-12-19,2026-12-23
+anh-wks-auh-281,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-18,ok,installed,2026-12-16,2026-12-17
+anh-wks-auh-282,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-21,ok,installed,2026-12-15,2026-12-16
+anh-wks-auh-283,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-02,not scanned,installed,2026-12-13,2026-12-16
+anh-wks-auh-284,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-11,ok,installed,2026-12-16,2026-12-20
+anh-wks-auh-285,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-10,ok,installed,2026-12-14,2026-12-19
+anh-wks-auh-286,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-20,ok,failed,none,2026-12-04
+anh-wks-auh-287,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-07,ok,installed,2026-12-19,2026-12-21
+anh-wks-auh-288,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-16,ok,installed,2026-12-10,2026-12-13
+anh-wks-auh-289,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-20,ok,installed,2026-12-20,2026-12-21
+anh-wks-auh-290,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,installed,2026-12-15,2026-12-18
+anh-wks-auh-291,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-16,ok,installed,2026-12-16,2026-12-19
+anh-wks-auh-292,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-10,ok,installed,2026-12-11,2026-12-13
+anh-wks-auh-293,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,installed,2026-12-11,2026-12-15
+anh-wks-auh-294,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-20,ok,installed,2026-12-10,2026-12-14
+anh-wks-auh-295,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-21,ok,installed,2026-12-14,2026-12-17
+anh-wks-auh-296,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-11,ok,installed,2026-12-16,2026-12-18
+anh-wks-auh-297,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-28,ok,installed,2026-12-10,2026-12-15
+anh-wks-auh-298,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-26,ok,installed,2026-12-11,2026-12-15
+anh-wks-auh-299,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-21,ok,installed,2026-12-21,2026-12-24
+anh-wks-auh-300,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-13,not scanned,no report,none,2026-11-29
+anh-wks-auh-301,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-15,ok,installed,2026-12-20,2026-12-22
+anh-wks-auh-302,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-15,ok,installed,2026-12-13,2026-12-16
+anh-wks-auh-303,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-18,ok,installed,2026-12-20,2026-12-21
+anh-wks-auh-304,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-10,ok,installed,2026-12-11,2026-12-17
+anh-wks-auh-305,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,installed,2026-12-19,2026-12-23
+anh-wks-auh-306,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-14,ok,installed,2026-12-11,2026-12-13
+anh-wks-auh-307,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-12,ok,installed,2026-12-12,2026-12-13
+anh-wks-auh-308,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-09,ok,installed,2026-12-17,2026-12-20
+anh-wks-auh-309,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-09-21,not scanned,installed,2026-12-12,2026-12-17
+anh-wks-auh-310,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-11,ok,installed,2026-12-15,2026-12-20
+anh-wks-auh-311,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-26,ok,installed,2026-12-10,2026-12-13
+anh-wks-auh-312,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-16,ok,installed,2026-12-19,2026-12-20
+anh-wks-auh-313,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-10,ok,installed,2026-12-15,2026-12-20
+anh-wks-auh-314,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-12,ok,installed,2026-12-14,2026-12-15
+anh-wks-auh-315,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,installed,2026-12-14,2026-12-15
+anh-wks-auh-316,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-10,ok,installed,2026-12-10,2026-12-13
+anh-wks-auh-317,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-22,ok,installed,2026-12-14,2026-12-19
+anh-wks-auh-318,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-11-18,not scanned,no report,none,2026-12-02
+anh-wks-auh-319,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,installed,2026-12-10,2026-12-15
+anh-wks-auh-320,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-12,2026-12-14
+anh-wks-auh-321,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-16,2026-12-17
+anh-wks-auh-322,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,installed,2026-12-17,2026-12-21
+anh-wks-auh-323,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,failed,none,2026-11-26
+anh-wks-auh-324,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-09,ok,installed,2026-12-20,2026-12-24
+anh-wks-auh-325,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,installed,2026-12-15,2026-12-17
+anh-wks-auh-326,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-09-19,not scanned,no report,none,2026-11-23
+anh-wks-auh-327,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-20,ok,installed,2026-12-10,2026-12-14
+anh-wks-auh-328,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-10,ok,installed,2026-12-10,2026-12-13
+anh-wks-auh-329,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-18,ok,installed,2026-12-21,2026-12-27
+anh-wks-auh-330,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,installed,2026-12-18,2026-12-19
+anh-wks-auh-331,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-22,ok,installed,2026-12-21,2026-12-25
+anh-wks-auh-332,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-16,ok,installed,2026-12-13,2026-12-16
+anh-wks-auh-333,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-25,ok,installed,2026-12-12,2026-12-14
+anh-wks-auh-334,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-26,ok,installed,2026-12-16,2026-12-20
+anh-wks-auh-335,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-28,ok,installed,2026-12-21,2026-12-23
+anh-wks-auh-336,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-16,2026-12-19
+anh-wks-auh-337,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-10,ok,installed,2026-12-10,2026-12-15
+anh-wks-auh-338,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-14,ok,installed,2026-12-19,2026-12-20
+anh-wks-auh-339,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-12,ok,installed,2026-12-10,2026-12-14
+anh-wks-auh-340,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-25,ok,installed,2026-12-18,2026-12-24
+anh-wks-auh-341,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-11-11,not scanned,installed,2026-12-20,2026-12-24
+anh-wks-auh-342,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-12,ok,installed,2026-12-12,2026-12-18
+anh-wks-auh-343,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,failed,none,2026-11-14
+anh-wks-auh-344,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-17,2026-12-19
+anh-wks-auh-345,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-06,not scanned,installed,2026-12-11,2026-12-12
+anh-wks-auh-346,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-09-27,not scanned,installed,2026-12-18,2026-12-21
+anh-wks-auh-347,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-10,ok,installed,2026-12-21,2026-12-26
+anh-wks-auh-348,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-24,ok,installed,2026-12-14,2026-12-15
+anh-wks-auh-349,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-08,not scanned,installed,2026-12-17,2026-12-20
+anh-wks-auh-350,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-14,ok,installed,2026-12-17,2026-12-21
+anh-wks-auh-351,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-19,ok,installed,2026-12-18,2026-12-20
+anh-wks-auh-352,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-26,ok,installed,2026-12-14,2026-12-19
+anh-wks-auh-353,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-17,ok,installed,2026-12-19,2026-12-03
+anh-wks-auh-354,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-26,ok,installed,2026-12-17,2026-12-22
+anh-wks-auh-355,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-12,ok,installed,2026-12-15,2026-12-18
+anh-wks-auh-356,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-20,ok,installed,2026-12-18,2026-12-20
+anh-wks-auh-357,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,failed,none,2026-12-02
+anh-wks-auh-358,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-12,ok,installed,2026-12-13,2026-12-18
+anh-wks-auh-359,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-21,2026-11-11
+anh-wks-auh-360,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-09-30,not scanned,installed,2026-12-20,2026-12-26
+anh-wks-auh-361,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-26,ok,installed,2026-12-12,2026-12-16
+anh-wks-auh-362,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-17,ok,installed,2026-12-12,2026-12-16
+anh-wks-auh-363,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-19,ok,installed,2026-12-19,2026-12-23
+anh-wks-auh-364,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-11,ok,installed,2026-12-11,2026-12-14
+anh-wks-auh-365,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,installed,2026-12-19,2026-12-21
+anh-wks-auh-366,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-16,ok,installed,2026-12-12,2026-12-17
+anh-wks-auh-367,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-12,ok,installed,2026-12-20,2026-12-25
+anh-wks-auh-368,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-12,ok,installed,2026-12-21,2026-12-26
+anh-wks-auh-369,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-16,ok,failed,none,2026-11-22
+anh-wks-auh-370,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-22,ok,installed,2026-12-20,2026-12-23
+anh-wks-auh-371,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-09-21,not scanned,installed,2026-12-12,2026-12-16
+anh-wks-auh-372,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-12,ok,installed,2026-12-12,2026-12-13
+anh-wks-auh-373,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-22,ok,installed,2026-12-13,2026-12-16
+anh-wks-auh-374,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,installed,2026-12-18,2026-12-23
+anh-wks-auh-375,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-06,not scanned,installed,2026-12-13,2026-12-16
+anh-wks-auh-376,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,installed,2026-12-12,2026-12-16
+anh-wks-auh-377,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-21,ok,installed,2026-12-14,2026-12-17
+anh-wks-auh-378,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-17,2026-12-23
+anh-wks-auh-379,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-11-08,not scanned,installed,2026-12-18,2026-12-19
+anh-wks-auh-380,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,installed,2026-12-19,2026-12-25
+anh-wks-auh-381,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-11-03,not scanned,installed,2026-12-21,2026-12-22
+anh-wks-auh-382,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-09-19,not scanned,installed,2026-12-19,2026-12-23
+anh-wks-auh-383,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-08,ok,installed,2026-12-18,2026-12-20
+anh-wks-auh-384,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,failed,none,2026-11-18
+anh-wks-auh-385,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-22,not scanned,installed,2026-12-11,2026-12-14
+anh-wks-auh-386,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-18,ok,installed,2026-12-19,2026-12-25
+anh-wks-auh-387,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-19,ok,installed,2026-12-19,2026-12-23
+anh-wks-auh-388,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-25,ok,installed,2026-12-19,2026-12-22
+anh-wks-auh-389,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-20,ok,installed,2026-12-12,2026-12-13
+anh-wks-auh-390,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-18,ok,installed,2026-12-12,2026-12-15
+anh-wks-auh-391,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,installed,2026-12-21,2026-12-27
+anh-wks-auh-392,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-20,ok,installed,2026-12-17,2026-12-21
+anh-wks-auh-393,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-26,ok,installed,2026-12-20,2026-12-21
+anh-wks-auh-394,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-12,2026-12-13
+anh-wks-auh-395,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-11-15,not scanned,no report,none,2026-11-10
+anh-wks-auh-396,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-16,ok,installed,2026-12-18,2026-12-22
+anh-wks-auh-397,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-17,ok,installed,2026-12-13,2026-12-16
+anh-wks-auh-398,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-15,ok,installed,2026-12-17,2026-12-23
+anh-wks-auh-399,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-08,ok,failed,none,2026-11-14
+anh-wks-auh-400,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-29,not scanned,no report,none,2026-11-20
+anh-wks-auh-401,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-28,ok,installed,2026-12-16,2026-12-21
+anh-wks-auh-402,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,failed,none,2026-11-17
+anh-wks-auh-403,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-10,2026-12-13
+anh-wks-auh-404,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-22,ok,failed,none,2026-11-27
+anh-wks-auh-405,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-20,ok,installed,2026-12-15,2026-12-19
+anh-wks-auh-406,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-08,ok,installed,2026-12-12,2026-12-17
+anh-wks-auh-407,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-09-28,not scanned,installed,2026-12-19,2026-12-20
+anh-wks-auh-408,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-12,ok,failed,none,2026-11-26
+anh-wks-auh-409,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-16,not scanned,installed,2026-12-16,2026-12-20
+anh-wks-auh-410,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-11,not scanned,installed,2026-12-10,2026-12-14
+anh-wks-auh-411,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-04,not scanned,no report,none,2026-11-20
+anh-wks-auh-412,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-16,ok,installed,2026-12-13,2026-12-17
+anh-wks-auh-413,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-14,ok,installed,2026-12-13,2026-12-16
+anh-wks-auh-414,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-09,ok,installed,2026-12-13,2026-12-18
+anh-wks-auh-415,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-18,ok,installed,2026-12-16,2026-12-20
+anh-wks-auh-416,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-14,ok,installed,2026-12-20,2026-12-21
+anh-wks-auh-417,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,installed,2026-12-10,2026-12-13
+anh-wks-auh-418,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-18,ok,installed,2026-12-18,2026-12-23
+anh-wks-auh-419,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-12,ok,installed,2026-12-20,2026-12-22
+anh-wks-auh-420,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-26,ok,installed,2026-12-13,2026-12-14
+anh-wks-auh-421,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-21,ok,installed,2026-12-11,2026-12-13
+anh-wks-auh-422,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-25,ok,installed,2026-12-12,2026-12-14
+anh-wks-auh-423,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,installed,2026-12-12,2026-12-17
+anh-wks-auh-424,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-08,ok,installed,2026-12-13,2026-12-15
+anh-wks-auh-425,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-29,not scanned,no report,none,2026-11-28
+anh-wks-auh-426,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-11,ok,installed,2026-12-16,2026-12-19
+anh-wks-auh-427,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-09-19,not scanned,no report,none,2026-11-23
+anh-wks-auh-428,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-25,ok,installed,2026-12-13,2026-12-16
+anh-wks-auh-429,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-08,ok,failed,none,2026-11-18
+anh-wks-auh-430,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-22,ok,installed,2026-12-20,2026-12-22
+anh-wks-auh-431,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-15,ok,installed,2026-12-11,2026-12-12
+anh-wks-auh-432,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-18,ok,installed,2026-12-21,2026-12-23
+anh-wks-auh-433,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-25,ok,installed,2026-12-21,2026-12-27
+anh-wks-auh-434,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-22,ok,installed,2026-12-10,2026-12-11
+anh-wks-auh-435,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-17,2026-12-22
+anh-wks-auh-436,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-22,ok,installed,2026-12-11,2026-12-15
+anh-wks-auh-437,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-15,ok,installed,2026-12-16,2026-12-22
+anh-wks-auh-438,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,installed,2026-12-13,2026-12-17
+anh-wks-auh-439,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-15,ok,installed,2026-12-12,2026-12-15
+anh-wks-auh-440,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-11,ok,installed,2026-12-10,2026-12-16
+anh-wks-auh-441,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-08,ok,installed,2026-12-15,2026-12-20
+anh-wks-auh-442,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-09-17,not scanned,installed,2026-12-13,2026-12-17
+anh-wks-auh-443,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-19,ok,installed,2026-12-10,2026-11-26
+anh-wks-auh-444,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-19,ok,installed,2026-12-10,2026-12-11
+anh-wks-auh-445,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-22,ok,installed,2026-12-12,2026-12-13
+anh-wks-auh-446,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-20,ok,installed,2026-12-10,2026-12-16
+anh-wks-auh-447,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-11-13,not scanned,installed,2026-12-19,2026-12-23
+anh-wks-auh-448,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-15,2026-12-18
+anh-wks-auh-449,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,installed,2026-12-17,2026-12-21
+anh-wks-auh-450,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-11-12,not scanned,installed,2026-12-12,2026-12-16
+anh-wks-auh-451,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,installed,2026-12-15,2026-12-19
+anh-wks-auh-452,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-29,not scanned,installed,2026-12-16,2026-12-20
+anh-wks-auh-453,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-18,ok,installed,2026-12-18,2026-12-24
+anh-wks-auh-454,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-19,ok,installed,2026-12-16,2026-12-21
+anh-wks-auh-455,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-19,ok,installed,2026-12-12,2026-12-17
+anh-wks-auh-456,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-11,ok,installed,2026-12-20,2026-12-22
+anh-wks-auh-457,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-27,ok,installed,2026-12-16,2026-12-18
+anh-wks-auh-458,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-10,ok,installed,2026-12-12,2026-12-18
+anh-wks-auh-459,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-11-18,not scanned,installed,2026-12-18,2026-12-19
+anh-wks-auh-460,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-20,ok,installed,2026-12-10,2026-12-11
+anh-wks-auh-461,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,installed,2026-12-11,2026-12-17
+anh-wks-auh-462,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,failed,none,2026-11-18
+anh-wks-auh-463,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-21,ok,installed,2026-12-12,2026-11-24
+anh-wks-auh-464,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-08,not scanned,installed,2026-12-20,2026-12-24
+anh-wks-auh-465,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-26,ok,installed,2026-12-14,2026-12-19
+anh-wks-auh-466,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-20,ok,failed,none,2026-11-27
+anh-wks-auh-467,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-11,ok,installed,2026-12-17,2026-12-19
+anh-wks-auh-468,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-16,ok,installed,2026-12-18,2026-12-23
+anh-wks-auh-469,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-08,ok,installed,2026-12-19,2026-12-21
+anh-wks-auh-470,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-19,ok,installed,2026-12-20,2026-12-23
+anh-wks-auh-471,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-21,2026-11-17
+anh-wks-auh-472,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-09,ok,installed,2026-12-15,2026-12-21
+anh-wks-auh-473,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-16,2026-12-20
+anh-wks-auh-474,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-25,ok,installed,2026-12-17,2026-12-19
+anh-wks-auh-475,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-09,ok,installed,2026-12-21,2026-11-24
+anh-wks-auh-476,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-21,ok,installed,2026-12-11,2026-12-15
+anh-wks-auh-477,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-11-23,not scanned,installed,2026-12-12,2026-12-18
+anh-wks-auh-478,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-21,ok,installed,2026-12-20,2026-12-26
+anh-wks-auh-479,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-19,2026-12-25
+anh-wks-auh-480,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-22,ok,installed,2026-12-15,2026-12-21
+anh-wks-auh-481,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-15,ok,failed,none,2026-12-01
+anh-wks-auh-482,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-15,2026-12-21
+anh-wks-auh-483,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-21,ok,installed,2026-12-12,2026-12-14
+anh-wks-auh-484,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-23,ok,installed,2026-12-12,2026-12-18
+anh-wks-auh-485,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-09-12,not scanned,installed,2026-12-11,2026-12-12
+anh-wks-auh-486,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-15,2026-12-17
+anh-wks-auh-487,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-04,not scanned,installed,2026-12-11,2026-12-12
+anh-wks-auh-488,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-12,ok,installed,2026-12-10,2026-12-11
+anh-wks-auh-489,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-09-29,not scanned,installed,2026-12-14,2026-12-20
+anh-wks-auh-490,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-25,not scanned,installed,2026-12-10,2026-12-11
+anh-wks-auh-491,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-10-18,not scanned,installed,2026-12-21,2026-12-24
+anh-wks-auh-492,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-21,ok,installed,2026-12-12,2026-12-15
+anh-wks-auh-493,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-11,ok,installed,2026-12-20,2026-12-23
+anh-wks-auh-494,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-19,ok,installed,2026-12-17,2026-12-23
+anh-wks-auh-495,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-22,ok,installed,2026-12-15,2026-12-19
+anh-wks-auh-496,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-18,ok,failed,none,2026-11-11
+anh-wks-auh-497,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-15,ok,installed,2026-12-12,2026-12-14
+anh-wks-auh-498,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-07,ok,installed,2026-12-15,2026-12-19
+anh-wks-auh-499,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-07,ok,installed,2026-12-12,2026-12-13
+anh-wks-auh-500,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-24,ok,installed,2026-12-19,2026-12-21
+anh-wks-auh-501,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-16,ok,installed,2026-12-14,2026-12-17
+anh-wks-auh-502,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-09,ok,installed,2026-12-19,2026-11-26
+anh-wks-adm-001,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-14,ok,installed,2026-12-13,2026-12-18
+anh-wks-adm-002,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-21,ok,failed,none,2026-11-26
+anh-wks-adm-003,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-17,ok,installed,2026-12-18,2026-12-23
+anh-wks-adm-004,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-17,2026-12-22
+anh-wks-adm-005,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-14,ok,installed,2026-12-21,2026-12-27
+anh-wks-adm-006,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-13,ok,installed,2026-12-16,2026-12-18
+anh-wks-adm-007,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-20,ok,no report,none,2026-11-17
+anh-wks-adm-008,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-15,ok,installed,2026-12-11,2026-12-16
+anh-wks-adm-009,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-21,ok,no report,none,2026-11-12
+anh-wks-adm-010,in use,workstation,office workstation,no,Abu Dhabi,Windows 11 25H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2028-10-10,2026-12-10,ok,installed,2026-12-17,2026-12-23
+anh-wks-aan-061,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-15,ok,none offered,none,2026-11-21
+anh-wks-aan-062,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-19,ok,none offered,none,2026-11-14
+anh-wks-aan-063,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-11,ok,none offered,none,2026-11-27
+anh-wks-aan-064,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-20,ok,none offered,none,2026-11-26
+anh-wks-aan-065,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-15,ok,none offered,none,2026-11-15
+anh-wks-aan-066,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-24,ok,none offered,none,2026-11-24
+anh-wks-aan-067,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-15,ok,none offered,none,2026-12-02
+anh-wks-aan-068,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-20,ok,none offered,none,2026-11-14
+anh-wks-aan-069,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-26,ok,none offered,none,2026-11-21
+anh-wks-aan-070,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-24,ok,none offered,none,2026-11-14
+anh-wks-aan-071,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-24,ok,none offered,none,2026-11-25
+anh-wks-aan-072,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-12,ok,none offered,none,2026-11-30
+anh-wks-aan-073,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-28,ok,none offered,none,2026-11-19
+anh-wks-aan-074,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-12,ok,none offered,none,2026-11-10
+anh-wks-aan-075,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-26,ok,none offered,none,2026-11-30
+anh-wks-aan-076,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-27,ok,none offered,none,2026-11-11
+anh-wks-aan-077,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-09,ok,none offered,none,2026-11-27
+anh-wks-aan-078,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-25,ok,none offered,none,2026-11-22
+anh-wks-aan-079,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-13,ok,none offered,none,2026-11-24
+anh-wks-aan-080,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-07,ok,none offered,none,2026-11-20
+anh-wks-aan-081,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-21,ok,none offered,none,2026-11-29
+anh-wks-aan-082,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-19,ok,none offered,none,2026-11-27
+anh-wks-aan-083,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-24,ok,none offered,none,2026-12-04
+anh-wks-aan-084,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-18,ok,none offered,none,2026-11-25
+anh-wks-aan-085,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-15,ok,none offered,none,2026-11-30
+anh-wks-aan-086,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-28,ok,none offered,none,2026-11-17
+anh-wks-aan-087,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-18,ok,none offered,none,2026-12-01
+anh-wks-aan-088,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-22,ok,none offered,none,2026-11-28
+anh-wks-aan-089,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-26,ok,none offered,none,2026-11-12
+anh-wks-aan-090,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-21,ok,none offered,none,2026-11-15
+anh-wks-aan-091,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-26,ok,none offered,none,2026-11-10
+anh-wks-aan-092,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-08,ok,none offered,none,2026-11-14
+anh-wks-aan-093,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-26,ok,none offered,none,2026-11-14
+anh-wks-aan-094,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-10,ok,none offered,none,2026-11-28
+anh-wks-aan-095,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-27,ok,none offered,none,2026-11-17
+anh-wks-aan-096,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-20,ok,none offered,none,2026-11-19
+anh-wks-aan-097,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-25,ok,none offered,none,2026-12-02
+anh-wks-aan-098,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-16,ok,none offered,none,2026-11-13
+anh-wks-aan-099,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-20,ok,none offered,none,2026-11-27
+anh-wks-aan-100,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-15,ok,none offered,none,2026-11-13
+anh-wks-aan-101,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-10,ok,none offered,none,2026-11-19
+anh-wks-aan-102,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-12,ok,none offered,none,2026-11-22
+anh-wks-aan-103,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-27,ok,none offered,none,2026-11-24
+anh-wks-aan-104,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-28,ok,none offered,none,2026-11-13
+anh-wks-aan-105,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-19,ok,none offered,none,2026-12-04
+anh-wks-aan-106,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-11,ok,none offered,none,2026-11-24
+anh-wks-aan-107,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-18,ok,none offered,none,2026-11-29
+anh-wks-aan-108,in use,workstation,office workstation,no,Al Ain,Windows 11 24H2 Pro,Medium,internal,Endpoint team,Endpoint,2026-10-13,2026-12-24,ok,none offered,none,2026-11-21
+anh-wks-auh-044,in use,workstation,research workstation,no,Abu Dhabi,Windows 10 22H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2025-10-14,2026-12-11,ok,none offered,none,2026-12-01
+anh-wks-auh-045,in use,workstation,research workstation,no,Abu Dhabi,Windows 10 22H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2025-10-14,2026-12-14,ok,none offered,none,2026-11-10
+anh-wks-auh-046,in use,workstation,research workstation,no,Abu Dhabi,Windows 10 22H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2025-10-14,2026-12-24,ok,none offered,none,2026-11-21
+anh-wks-auh-047,in use,workstation,research workstation,no,Abu Dhabi,Windows 10 22H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2025-10-14,2026-12-19,ok,none offered,none,2026-11-26
+anh-wks-auh-264,in use,workstation,research workstation,no,Abu Dhabi,Windows 10 22H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2025-10-14,2026-12-17,ok,none offered,none,2026-11-14
+anh-wks-auh-265,in use,workstation,research workstation,no,Abu Dhabi,Windows 10 22H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2025-10-14,2026-12-11,ok,none offered,none,2026-11-10
+anh-wks-auh-266,in use,workstation,research workstation,no,Abu Dhabi,Windows 10 22H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2025-10-14,2026-12-17,ok,none offered,none,2026-11-30
+anh-wks-auh-267,in use,workstation,research workstation,no,Abu Dhabi,Windows 10 22H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2025-10-14,2026-12-15,ok,none offered,none,2026-11-21
+anh-wks-auh-268,in use,workstation,research workstation,no,Abu Dhabi,Windows 10 22H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2025-10-14,2026-12-19,ok,none offered,none,2026-11-14
+anh-wks-auh-269,in use,workstation,research workstation,no,Abu Dhabi,Windows 10 22H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2025-10-14,2026-12-20,ok,none offered,none,2026-11-22
+anh-wks-auh-270,in use,workstation,research workstation,no,Abu Dhabi,Windows 10 22H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2025-10-14,2026-12-24,ok,none offered,none,2026-11-12
+anh-wks-auh-271,in use,workstation,research workstation,no,Abu Dhabi,Windows 10 22H2 Enterprise,Medium,internal,Endpoint team,Endpoint,2025-10-14,2026-12-26,ok,none offered,none,2026-11-11
+anh-fw-01,in use,appliance,internet firewall,no,Abu Dhabi,Vendor firmware,Critical,internet,Infrastructure team,Infrastructure,not given,2026-12-28,not planned,not by the tool,none,not read
+anh-fw-02,in use,appliance,internet firewall,no,Al Ain,Vendor firmware,Critical,internet,Infrastructure team,Infrastructure,not given,2026-12-26,not planned,not by the tool,none,not read
+anh-vpn-01,in use,appliance,remote access,no,Abu Dhabi,Vendor firmware,High,internet,Infrastructure team,Infrastructure,not given,2026-12-28,not planned,not by the tool,none,not read
+anh-vpn-02,in use,appliance,remote access,no,Abu Dhabi,Vendor firmware,High,internet,Infrastructure team,Infrastructure,not given,2026-12-21,not planned,not by the tool,none,not read
+anh-mntr-01,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-02,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-03,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-04,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-05,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-06,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-07,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-08,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-09,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-10,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-11,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-12,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-13,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-14,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-15,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-16,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-17,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-18,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-19,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-20,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-21,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-22,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-23,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-24,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-25,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-26,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-27,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-28,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-29,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-30,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-31,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-32,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-33,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-34,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-35,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-36,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-37,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-38,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-39,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-40,in use,medical device,patient monitor,yes,Abu Dhabi,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-41,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-42,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-43,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-44,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-45,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-46,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-47,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-48,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-49,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-50,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-51,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-52,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-53,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-54,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-55,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-56,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-57,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-58,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-59,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-60,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-61,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-62,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-63,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read
+anh-mntr-64,in use,medical device,patient monitor,yes,Al Ain,Vendor firmware,Critical,internal,Clinical engineering,Vendor,not given,never,not planned,not by the tool,none,not read

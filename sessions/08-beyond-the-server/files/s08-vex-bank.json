@@ -1,0 +1,155 @@
+{
+ "@context": "https://openvex.dev/ns/v0.2.0",
+ "@id": "https://docs.example.com/vex/gmb-2027-01",
+ "author": "Gulf Meridian Bank, Cloud team",
+ "timestamp": "2027-01-13T10:25:00+04:00",
+ "version": 8,
+ "statements": [
+  {
+   "vulnerability": {
+    "name": "CVE-2026-59374"
+   },
+   "timestamp": "2027-01-12T11:20:00+04:00",
+   "products": [
+    {
+     "@id": "pkg:oci/mobile-api@sha256%3A1de30544bf457a28bcfafea3a9b68654a61fcdfc4206a461140105fed11d3618?tag=v5.4.0",
+     "subcomponents": [
+      {
+       "@id": "pkg:maven/org.springframework/spring-context@7.0.8"
+      }
+     ]
+    }
+   ],
+   "status": "affected",
+   "action_statement": "All three conditions of the maker are true: the service binds form fields of the request to an object, it protects a nested field only with an exact list of forbidden fields, and this list holds no wildcard. Build again with Spring Framework 7.0.11 or later."
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-59374"
+   },
+   "timestamp": "2027-01-12T15:05:00+04:00",
+   "products": [
+    {
+     "@id": "pkg:oci/web-login@sha256%3Aa9ccdc8512848e0f483e2d55089507d88aa29ccdd2c7faf763b670929be6486c?tag=v3.1.2",
+     "subcomponents": [
+      {
+       "@id": "pkg:maven/org.springframework/spring-context@7.0.10"
+      }
+     ]
+    }
+   ],
+   "status": "under_investigation",
+   "status_notes": "The developers are still reading the sign-in form code."
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-59374"
+   },
+   "timestamp": "2027-01-12T09:40:00+04:00",
+   "products": [
+    {
+     "@id": "pkg:oci/fraud-score@sha256%3A172d2c7db42d43f8c59a1a756759bc80a99b5e64f7acecc9e81ac647f45855c7?tag=v1.9.1",
+     "subcomponents": [
+      {
+       "@id": "pkg:maven/org.springframework/spring-context@7.0.11"
+      }
+     ]
+    }
+   ],
+   "status": "fixed",
+   "status_notes": "This build holds Spring Framework 7.0.11."
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-59374"
+   },
+   "timestamp": "2027-01-12T09:45:00+04:00",
+   "products": [
+    {
+     "@id": "pkg:oci/card-notify@sha256%3A1723b23ae726538fac529b36a44b9a34047dded5a36300fde837558c77cb685e?tag=v2.2.0",
+     "subcomponents": [
+      {
+       "@id": "pkg:maven/org.springframework/spring-context@7.0.11"
+      }
+     ]
+    }
+   ],
+   "status": "fixed",
+   "status_notes": "This build holds Spring Framework 7.0.11."
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-59374"
+   },
+   "timestamp": "2027-01-12T13:30:00+04:00",
+   "products": [
+    {
+     "@id": "pkg:oci/fx-rates@sha256%3A03ca8635b4f2c6604499da370f30ba7adc6f52877a212f473eb35570a38c74cb?tag=v1.7.3",
+     "subcomponents": [
+      {
+       "@id": "pkg:maven/org.springframework/spring-context@7.0.7"
+      }
+     ]
+    }
+   ],
+   "status": "not_affected",
+   "justification": "component_not_present"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-59374"
+   },
+   "timestamp": "2027-01-11T16:10:00+04:00",
+   "products": [
+    {
+     "@id": "pkg:oci/report-export@sha256%3Ad18f81fe22ad16bc47ad42667397d64c4f446d0c33e056b40e3683c12ed477b0?tag=v1.2.0",
+     "subcomponents": [
+      {
+       "@id": "pkg:maven/org.springframework/spring-context@7.0.6"
+      }
+     ]
+    }
+   ],
+   "status": "not_affected",
+   "justification": "vulnerable_code_not_in_execute_path",
+   "impact_statement": "The service writes files. We found no web form in it."
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-59374"
+   },
+   "timestamp": "2027-01-13T10:25:00+04:00",
+   "products": [
+    {
+     "@id": "pkg:oci/report-export@sha256%3Ad18f81fe22ad16bc47ad42667397d64c4f446d0c33e056b40e3683c12ed477b0?tag=v1.2.0",
+     "subcomponents": [
+      {
+       "@id": "pkg:maven/org.springframework/spring-context@7.0.6"
+      }
+     ]
+    }
+   ],
+   "status": "affected",
+   "action_statement": "We missed the page on which staff choose the report. All three conditions of the maker are true: the service binds form fields of the request to an object, it protects a nested field only with an exact list of forbidden fields, and this list holds no wildcard. Build again with Spring Framework 7.0.11 or later."
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-59374"
+   },
+   "timestamp": "2027-01-12T10:15:00+04:00",
+   "products": [
+    {
+     "@id": "pkg:oci/job-scheduler@sha256%3A7af9d8971993e3d1fe17675824d10aec55f025d43b7fdb67fd89e8b30014478f?tag=v3.0.1",
+     "subcomponents": [
+      {
+       "@id": "pkg:maven/org.springframework/spring-context@7.0.10"
+      }
+     ]
+    }
+   ],
+   "status": "not_affected",
+   "justification": "vulnerable_code_not_in_execute_path",
+   "impact_statement": "The program starts jobs from its own timetable. It has no web page and receives no requests, so no form field is ever bound to an object."
+  }
+ ]
+}

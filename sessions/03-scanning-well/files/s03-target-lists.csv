@@ -1,0 +1,48 @@
+scan,first_address,last_address,what,list_changed_on
+SC-01,10.10.0.1,10.10.0.99,"Core servers, first network",2026-03-02
+SC-01,10.10.1.1,10.10.1.254,Bank servers in the data centre,2026-03-02
+SC-01,10.10.2.1,10.10.2.110,"Core servers, second network",2026-03-02
+SC-01,10.10.2.111,10.10.2.118,Old report servers,2026-03-02
+SC-01,10.10.5.1,10.10.5.19,Payments,2026-03-02
+SC-01,10.30.10.1,10.30.10.254,Servers in the head office,2026-03-02
+SC-02,10.20.1.1,10.20.3.254,"Part A, Dubai main office",2026-03-02
+SC-02,10.30.1.1,10.30.4.254,"Part B, Abu Dhabi head office with the kiosks",2026-03-02
+SC-02,10.60.1.11,10.60.1.254,"Part C, branch 01",2026-03-02
+SC-02,10.60.2.11,10.60.2.254,"Part C, branch 02",2026-03-02
+SC-02,10.60.3.11,10.60.3.254,"Part C, branch 03",2026-03-02
+SC-02,10.60.4.11,10.60.4.254,"Part C, branch 04",2026-03-02
+SC-02,10.60.5.11,10.60.5.254,"Part C, branch 05",2026-03-02
+SC-02,10.60.6.11,10.60.6.254,"Part C, branch 06",2026-03-02
+SC-02,10.60.7.11,10.60.7.254,"Part C, branch 07",2026-03-02
+SC-02,10.60.8.11,10.60.8.254,"Part C, branch 08",2026-03-02
+SC-02,10.60.9.11,10.60.9.254,"Part C, branch 09",2026-03-02
+SC-02,10.60.11.11,10.60.11.254,"Part C, branch 11",2026-03-02
+SC-02,10.60.12.11,10.60.12.254,"Part C, branch 12",2026-03-02
+SC-02,10.60.13.11,10.60.13.254,"Part C, branch 13",2026-03-02
+SC-02,10.60.14.11,10.60.14.254,"Part C, branch 14",2026-03-02
+SC-03,10.10.5.20,10.10.5.39,Core banking and card management,2026-11-16
+SC-03,10.10.6.11,10.10.6.20,Internal DNS,2026-11-16
+SC-03,172.16.20.11,172.16.20.34,Internet banking web servers,2026-11-16
+SC-03,172.16.21.11,172.16.21.20,Partner file exchange,2026-11-16
+SC-04,10.10.6.21,10.10.6.31,Web proxies and EDR console,2026-11-16
+SC-04,172.16.21.21,172.16.21.39,VPN gateways and firewalls,2026-11-16
+SC-04,10.60.1.1,10.60.1.1,Router of branch 01,2026-11-16
+SC-04,10.60.2.1,10.60.2.1,Router of branch 02,2026-11-16
+SC-04,10.60.3.1,10.60.3.1,Router of branch 03,2026-11-16
+SC-04,10.60.4.1,10.60.4.1,Router of branch 04,2026-11-16
+SC-04,10.60.5.1,10.60.5.1,Router of branch 05,2026-11-16
+SC-04,10.60.6.1,10.60.6.1,Router of branch 06,2026-11-16
+SC-04,10.60.7.1,10.60.7.1,Router of branch 07,2026-11-16
+SC-04,10.60.8.1,10.60.8.1,Router of branch 08,2026-11-16
+SC-04,10.60.9.1,10.60.9.1,Router of branch 09,2026-11-16
+SC-04,10.60.10.1,10.60.10.1,Router of branch 10,2026-11-16
+SC-04,10.60.11.1,10.60.11.1,Router of branch 11,2026-11-16
+SC-04,10.60.12.1,10.60.12.1,Router of branch 12,2026-11-16
+SC-04,10.60.13.1,10.60.13.1,Router of branch 13,2026-11-16
+SC-04,10.60.14.1,10.60.14.1,Router of branch 14,2026-11-16
+SC-05,10.10.3.1,10.10.3.254,Vendor-managed servers,2026-11-16
+SC-06,10.10.0.1,10.10.6.254,All servers in the data centre,2026-11-16
+SC-06,10.30.10.1,10.30.10.254,Servers in the head office,2026-11-16
+SC-06,172.16.20.1,172.16.21.20,Servers in the DMZ,2026-11-16
+SC-09,10.10.4.11,10.10.4.13,Unknown addresses of the sweep of 4 December,2026-12-04
+SC-09,10.10.4.21,10.10.4.22,Unknown addresses of the sweep of 4 December,2026-12-04

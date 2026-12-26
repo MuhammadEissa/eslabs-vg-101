@@ -1,0 +1,228 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S04-L05 — A ticket that nobody has to call about | VG 101</title><meta name="description" content="Session 04: Checking findings"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/04-checking-findings/S04-L05-a-ticket-that-nobody-has-to-call-about.md">View on GitHub</a></div></div><main><p class="ses">Session 04: Checking findings</p><h1>S04-L05 — A ticket that nobody has to call about</h1><h2 id="overview">Overview</h2>
+<p>All the work of this session ends in a ticket. If the ticket is good, a person whom you have never met reads it once and does the right thing at night. If it is not, that person calls you, or guesses. This lesson shows what a good ticket holds, how to write the hard lines, and what to do when the ticket comes back.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S04-O5</strong> Write a ticket an administrator can act on
+</li>
+</ul>
+<h2 id="1-the-ticket-that-came-back-five-times">1. The ticket that came back five times</h2>
+<p>On a Monday, the Server team of the bank receives this ticket. It is invented, and you will see many like it.</p>
+<blockquote><p><strong>Title:</strong> URGENT - critical vulnerabilities <strong>Text:</strong> The scan found 14 critical vulnerabilities on the file servers. Please patch as soon as possible. The scan report is attached (212 pages).</p>
+</blockquote>
+<p>Be the administrator for a moment. It is 16:30, and you want to do this properly. What do you have to ask before you can begin? Write down your questions, and count them.</p>
+<p>Most people find at least these:</p>
+<ol><li>Which file servers? The bank has more than 40.
+</li>
+<li>Which program or update? "14 vulnerabilities" can be one update or fourteen.
+</li>
+<li>Which version do you want in the end?
+</li>
+<li>May I stop the servers? When, and who has agreed?
+</li>
+<li>When am I finished? What will you look at?
+</li>
+</ol>
+<p>Five questions, and each one costs a message and an answer. If each takes half a day, more than two days have gone before anything is repaired. The writer saved ten minutes and lost two days.</p>
+<p>There is a second problem, and it is less visible. An administrator who does <em>not</em> ask will guess. He will update the servers that he thinks are meant, to the version that he thinks is right. Then the ticket is closed, and the flaw is perhaps still there.</p>
+<p>A ticket is <strong>actionable</strong> when the person who does the work can start and finish it without asking the writer anything. This is the only test that counts.</p>
+<h2 id="2-what-the-reader-needs">2. What the reader needs</h2>
+<p>The bank uses a form with twelve lines. You will use it in the lab. The lines answer five questions.</p>
+<div class="t"><table><tr><th>Question of the reader
+</th><th>Lines
+</th><th>A short example
+</th></tr>
+<tr><td><strong>What</strong> must I do, and where?
+</td><td>1 work, 2 team and owner, 3 hosts, 4 findings
+</td><td>"Update the scan-to-mail program on three print servers"
+</td></tr>
+<tr><td><strong>Why</strong> is it needed?
+</td><td>5 what we saw, 6 cause
+</td><td>"Version 2.0 was read on 11 January. No tool looks after this program"
+</td></tr>
+<tr><td><strong>What exactly</strong> is the target?
+</td><td>7 target, 8 order and care
+</td><td>"2.3.1 or later. GMB-PRN02 first; if it prints for one hour, the others"
+</td></tr>
+<tr><td><strong>When</strong>, and how do I get back?
+</td><td>9 window and approval, 10 backup and way back
+</td><td>"Wed 20 January, 01:05 to 04:05 GST. Way back: uninstall"
+</td></tr>
+<tr><td><strong>When am I done?</strong>
+</td><td>11 done when, 12 who checks
+</td><td>"On each server, the program file shows 2.3.1 or later, and the service was started after the installation"
+</td></tr>
+</table></div>
+<p>Below the twelve lines there is the due date. At the bank, the vulnerability management lead adds it when all findings are in order. Session 05 is about that order.</p>
+<p>A few lines need some thought.</p>
+<p><strong>Hosts (line 3).</strong> Write the full names, one after the other. "All print servers" changes its meaning when somebody buys a new one. "See attachment" is a second document that the reader must open at night. If there are more than about 20 hosts, attach a list, and write the <em>number</em> into the ticket. Then a missing line is noticed.</p>
+<p><strong>Findings (line 4).</strong> The administrator does not need these numbers. You do. Without them, nobody can find out later which findings this work has closed.</p>
+<p><strong>What we saw (line 5).</strong> One or two facts with a date, and not the whole report. This line builds trust. It shows that somebody looked at the host, and it gives the administrator a chance to say, "Wait, that was yesterday, I have changed it since."</p>
+<p><strong>The cause (line 6).</strong> Without it, the reader repeats what failed before. "The last two installations stopped because the program was in use" saves a whole night.</p>
+<p><strong>Order and care (line 8).</strong> Which host first? What must not happen at the same time? If two servers do the same work for each other, write that one of them must always run.</p>
+<h2 id="3-the-target-and-the-proof">3. The target and the proof</h2>
+<p>Two lines decide if the ticket works: the target and "done when". Both must be so exact that two people understand the same.</p>
+<div class="t"><table><tr><th>Weak
+</th><th>Why it fails
+</th><th>Strong
+</th></tr>
+<tr><td>"Patch the server"
+</td><td>With what? Until when is it enough?
+</td><td>"Install version 2.3.1 or later"
+</td></tr>
+<tr><td>"Update to the latest version"
+</td><td>Tomorrow another version is the latest
+</td><td>"2.3.1 or later. Repaired from 2.3.1"
+</td></tr>
+<tr><td>"Install the update of January"
+</td><td>On this system there are three of them
+</td><td>"The update that brings the build to 9.1.880 or higher"
+</td></tr>
+<tr><td>"Upgrade the library to 3.4", for a Linux server
+</td><td>3.4 is the upstream number. It may not exist for this system
+</td><td>"Package release 3.1-7+deb12u6 or later, from the normal archive"
+</td></tr>
+<tr><td>"Fix the setting"
+</td><td>Which one, and to what?
+</td><td>"In the mail settings, set <em>old encryption</em> to <em>off</em>, and restart the mail service"
+</td></tr>
+</table></div>
+<p>The versions in this table are invented. Always write <strong>"or later"</strong>. If a newer version appears between the ticket and the night of the work, the administrator should take the newer one. Without these two words, a careful person installs exactly the old one.</p>
+<p>There is one exception. If a new update will appear just before the window, "or later" could mean an update that nobody has tested. The bank puts no update on a server on the day it appears. Then name the update that you want, and add one line: "Do not take the update of next Tuesday." A calendar tells you: Microsoft publishes its monthly updates on the second Tuesday.</p>
+<h3 id="done-when">Done when</h3>
+<p>This line is the contract between you and the team. It names <strong>what is read from each host after the work</strong>. At the bank, the proof has two halves: the repaired version is there, and it is the one that runs.</p>
+<ul><li>Weak: <em>"Done when patched."</em>
+</li>
+<li>Weak: <em>"Done when the tool shows green."</em> The tool knows that the installation program finished. It does not know what is running.
+</li>
+<li>Better: <em>"Done when the new version is installed on all servers."</em> The second half is missing.
+</li>
+<li>Good: <em>"Done when, on each of the three servers, the program file shows 2.3.1 or later, and the service has a start time after the installation."</em>
+</li>
+</ul>
+<p>If the job is only a restart, do not write "install" anywhere. Then "done when" is the start time together with the version that is running.</p>
+<p>Name the command if a wrong one is easy to take. For a Windows build, write "<code>winver</code> shows", because <code>systeminfo</code> leaves out the last part.</p>
+<p>Also say who looks, and by when: "The vulnerability management team checks on Wednesday, before 17:00." The person who did the work is tired and proud, and should not be the only one who checks it.</p>
+<h3 id="repair-this-one">Repair this one</h3>
+<p>Here are three lines from a ticket about an invented chat program. Rewrite each one before you read on. The facts that you may use: the flaw is repaired from version 5.8; the program runs as a service with the name <em>chatd</em>; the servers are GMB-SRV061 and GMB-SRV062.</p>
+<blockquote><p>Hosts: the chat servers Target: newest version of the chat program Done when: installed</p>
+</blockquote>
+<p>One good answer looks like this:</p>
+<blockquote><p>Hosts: GMB-SRV061 and GMB-SRV062 (2 hosts) Target: version 5.8 or later Done when: on each of the two servers, the program file shows 5.8 or later, and <em>chatd</em> was started after the installation</p>
+</blockquote>
+<p>Did you write "5.8" without "or later"? Then a team that finds 5.9 has to ask you. Did you write "both servers show 5.8" and forget the service? Then an old <em>chatd</em> can go on running, and your ticket would still be closed.</p>
+<p>The third line is longer than before. This is the one place where more words save time. The person at night reads it when the work is finished and can compare the screen with the sentence. If the two fit, the person can go home without a doubt.</p>
+<h2 id="4-the-window-and-the-way-back">4. The window and the way back</h2>
+<p>You will learn to plan changes in Session 06. For a ticket you need four facts, and you do not invent them. You look them up in the rules of the company.</p>
+<ol><li><strong>The window.</strong> A <strong>maintenance window</strong> is an agreed time in which a team may change or restart hosts. Write the date and both times, with the time zone. For a window after midnight, write the date of the morning: "Wednesday 20 January, 01:05 to 04:05 GST", and not "Tuesday night".
+</li>
+<li><strong>The limit.</strong> Some groups of hosts may never be changed all at once, because the others must carry the work.
+</li>
+<li><strong>The approval.</strong> Who must agree, and how many days before? Count the days on a calendar. If the rule says "3 working days" and today is Thursday, then Friday, Monday and Tuesday are the three days, and the work can start on Tuesday night at the earliest.
+</li>
+<li><strong>The way back.</strong> What does the team do if the service does not work after the change? There must be a good backup <em>before</em> the work, and one sentence about the way back. For a server this is often the removal of the update, or the return to a <strong>snapshot</strong>, a saved state of the whole server from just before the change.
+</li>
+</ol>
+<p>If you do not know one of these facts, do not leave the line empty. Write: "Window: to be agreed with the owner of the service, IT Service Desk, by Friday." An empty line looks like "none", and this is dangerous.</p>
+<p>Sometimes the next normal window is far away, and the hosts can be reached from the internet. It is not the job of the ticket to decide this alone. Write the normal window, and tell the person who leads the work today, so that she can request an <strong>emergency change</strong>, a change on any night with a faster approval. At the bank, the change manager and the CISO approve it, by phone, and only for the most urgent class of findings. The CISO is the head of information security. If they agree, the host gets its own ticket with its own night.</p>
+<h2 id="5-how-it-sounds">5. How it sounds</h2>
+<p>Read these two sentences. Both ask for the same thing.</p>
+<blockquote><p><em>"You have failed to update three print servers. This must be fixed immediately."</em></p>
+</blockquote>
+<blockquote><p><em>"Three print servers have version 2.0 of the scan-to-mail program. No tool looks after this program, so nobody could know. The target is 2.3.1."</em></p>
+</blockquote>
+<p>The first one starts a discussion about guilt. The second one starts the work. A ticket is read by a person who has other tickets, and who will read the next one from you with the feeling that this one left behind. Three simple habits help:</p>
+<ul><li><strong>Facts first, no adjectives.</strong> "Urgent", "critical" and "dangerous" are in every ticket, and so they say nothing. A date says more.
+</li>
+<li><strong>No fear and no jokes.</strong> You are asking a colleague for work at two o'clock at night.
+</li>
+<li><strong>One ticket, one group.</strong> If the ticket has two different jobs, one of them will be done and the other forgotten, and the ticket will be closed.
+</li>
+</ul>
+<p>There is one more habit that costs nothing: thank people for the hard part, and name it. "The two servers must be done one after the other, and this makes the night longer for you" shows that you know what you ask for.</p>
+<p>Keep it short. All twelve lines fit on one page. A second page is not read at night.</p>
+<h3 id="when-it-comes-back">When it comes back</h3>
+<p>Sending the ticket is not the end. Three answers are common.</p>
+<p><strong>"This is not true for my server."</strong> Good. Do not defend yourself. Ask for the fact, look at it, and change your result if the fact is right. Administrators often know something that no scan can see.</p>
+<p><strong>"I cannot do it on this date."</strong> Ask for the first date on which it is possible, and write it down with the reason. If it is later than the due date, it is no longer a matter between the two of you. The owner of the service must know it.</p>
+<p><strong>"Done."</strong> Thank the team, and check. The ticket is closed when the proof of line 11 is there, and not when the message arrives. If the proof is missing on one of three servers, two are done and one is open. Do not close the ticket and open a new one for the third. The clock for this server never stopped.</p>
+<h3 id="look-at-your-tickets-once-a-month">Look at your tickets once a month</h3>
+<p>Your tickets are also evidence about you. Take the last ten and read what happened after you sent them. How many came back with a question? Which line was it about? If it was line 9 four times, you do not know the windows well enough, and one talk with the change manager will help more than ten apologies. If the teams ask about the target, you probably write upstream numbers for Linux servers.</p>
+<p>Keep one good ticket as a model for each kind of work: one for an installation, one for a restart, one for a device that has a twin. The next time, you change the names and the numbers, and you read each line again with care. The danger of a model is the line that you forgot to change. An old date in line 9 is the most frequent mistake, so check it last.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>The program, the flaw and the versions are invented.</p>
+<h3 id="finding">Finding</h3>
+<p>On Monday 11 January 2027 the analyst has one group ready: "Scan-to-mail program older than 2.3.1 on the two print servers GMB-PRN01 and GMB-PRN02". There are four confirmed findings, two on each server. They have the numbers F-20011 to F-20014.</p>
+<h3 id="evidence">Evidence</h3>
+<ul><li>Version 2.0 was read from the program file on both servers on 11 January.
+</li>
+<li>The program is not in any update tool. Somebody installed it by hand in 2023.
+</li>
+<li>The owner of the service is the IT Service Desk. The Server team makes the changes.
+</li>
+<li>If one print server is down, the other one takes over its printers.
+</li>
+<li>Rules: Windows servers can be changed on Wednesdays from 01:05 to 04:05 GST. The approval needs 3 working days.
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<p>One team, one kind of work, one cause: one ticket. The three working days are Tuesday, Wednesday and Thursday. The first window after them is Wednesday 20 January.</p>
+<h3 id="action">Action</h3>
+<p>She fills in the form.</p>
+<pre><code> 1. Work: update the scan-to-mail program on 2 print servers, by hand
+ 2. Team: Server. Must agree: IT Service Desk (owner)
+ 3. Hosts: GMB-PRN01, GMB-PRN02
+ 4. Findings: F-20011, F-20012, F-20013, F-20014
+ 5. Seen: program file version 2.0 on both, read on 11 January 2027
+ 6. Cause: installed by hand in 2023; no tool looks after this program
+ 7. Target: version 2.3.1 or later, from the maker's own page
+ 8. Order: GMB-PRN02 first. Send one test page by mail. Only then PRN01.
+    One of the two must always run
+ 9. Window: Wed 20 January 2027, 01:05 to 04:05 GST. Approval: change
+    manager and IT Service Desk, asked on 11 January
+10. Before: backup of the evening is good; snapshot at the start.
+    Way back: return to the snapshot
+11. Done when, on EACH server: the program file shows 2.3.1 or later, and
+    the service was started after the installation
+12. Check: vulnerability management team, Wed 20 January, before 17:00</code></pre>
+<h3 id="check">Check</h3>
+<p>She gives the ticket to a colleague from another team and asks: "Could you do this tonight?" He finds one gap: which mail address should the test page go to? She adds it. The reading took him two minutes, and it saved a call at 02:00.</p>
+<p>On 20 January both servers show 2.3.1, with start times of 01:50 and 02:35. The four findings are closed with these facts. The cause is still there: no tool looks after the program. This is a second note, for the lead of the Server team.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A ticket says: "Done when the update tool reports success on all hosts." What is wrong, and how do you write it better?
+</li>
+</ol>
+<p>Answer: The report of the tool is not a proof. It does not show what is running. Better: on each host, read the repaired version or a later one, and a start time after the installation.</p>
+<ol start="2"><li>Why does a ticket name the cause, if the administrator only has to install something?
+</li>
+</ol>
+<p>Answer: The cause often decides how to install it. If the last attempt failed because a password had expired or the program was in use, the same installation will fail again.</p>
+<ol start="3"><li>A rule asks for 3 working days. You send the ticket on Wednesday 13 January 2027. The window is every Tuesday night, which means Wednesday from 01:05. What is the first possible date?
+</li>
+</ol>
+<p>Answer: The three working days are Thursday 14, Friday 15 and Monday 18 January. The next window is Wednesday 20 January, from 01:05.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Actionable</strong> — Of a ticket: the person who does the work can start and finish it without asking the writer anything.
+</li>
+<li><strong>Emergency change</strong> — A change that uses a faster approval and any night, because waiting for the normal window is too dangerous.
+</li>
+<li><strong>Maintenance window</strong> — A planned time in which changes to a system may be made.
+</li>
+<li><strong>Snapshot</strong> — A saved state of a whole server, to which it can return if a change goes wrong.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>A ticket is good if nobody has to call about it. Test it with a colleague before you send it.
+</li>
+<li>Write full host names, one exact target with "or later", and the cause.
+</li>
+<li>"Done when" names what is read from each host: the repaired version, and that it is running.
+</li>
+<li>Look up the window, its limit, the approval and the way back. Never leave these lines empty.
+</li>
+<li><strong>At work this week:</strong> take the last ticket that you wrote or received. Count the questions that somebody had to ask about it.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Guide to Enterprise Patch Management Planning: Preventive Maintenance for Technology</em>, NIST SP 800-40 Rev. 4 (April 2022), National Institute of Standards and Technology: <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">https://csrc.nist.gov/pubs/sp/800/40/r4/final</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S04-L04.html">← S04-L04 — Many findings, few jobs</a><a href="S04-lab.html">Lab 04 — Check 40 findings and write three tickets →</a></nav></main></body></html>

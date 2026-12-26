@@ -1,0 +1,608 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capstone — A programme pack for Al Noor Health | VG 101</title><meta name="description" content="Session 10: Running the programme"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/10-running-the-programme/lab.md">View on GitHub</a></div></div><main><p class="ses">Session 10: Running the programme</p><h1>Capstone — A programme pack for Al Noor Health</h1><p class="note">Submit your work on <a href="https://eslabs.academy/courses/vg-101">ESLabs Academy</a>. Your instructor marks it there.</p><section class="files"><h2>Files</h2><ul><li><a href="../sessions/10-running-the-programme/files/s10-hosts.csv" download>Capstone: systems of Al Noor Health (CSV)</a></li><li><a href="../sessions/10-running-the-programme/files/s10-findings.csv" download>Capstone: serious findings (CSV)</a></li><li><a href="../sessions/10-running-the-programme/files/s10-exceptions.csv" download>Capstone: exceptions (CSV)</a></li><li><a href="../sessions/10-running-the-programme/files/s10-jobs.csv" download>Capstone: jobs that are waiting (CSV)</a></li><li><a href="../sessions/10-running-the-programme/files/s10-report-q4.txt" download>Capstone: the report for October to December 2026 (TXT)</a></li><li><a href="../sessions/10-running-the-programme/files/s10-notes.txt" download>Capstone: notes from the talks (TXT)</a></li><li><a href="../sessions/10-running-the-programme/files/s10-audit-letter.txt" download>Capstone: letter of the internal auditor (TXT)</a></li><li><a href="../sessions/10-running-the-programme/files/s10-pack-template.txt" download>Capstone: form for the pack (TXT)</a></li><li><a href="../sessions/10-running-the-programme/worksheet.txt" download>Answer template (TXT)</a></li></ul></section><h2 id="objectives">Objectives</h2>
+<p>By the end of this capstone you will be able to:</p>
+<ul><li><strong>VG101-S10-O1</strong> Choose metrics that resist gaming
+</li>
+<li><strong>VG101-S10-O2</strong> Report to engineers, executives and auditors
+</li>
+<li><strong>VG101-S10-O3</strong> Show compliance evidence from the same data
+</li>
+<li><strong>VG101-S10-O4</strong> Reduce the causes, not only the count
+</li>
+<li><strong>VG101-S10-O5</strong> Set a 12-month roadmap
+</li>
+</ul>
+<p>Time: about 11 hours, in eight sittings. If you read English slowly, plan 13. No scanner is needed.</p>
+<div class="t"><table><tr><th>Sitting
+</th><th>Work
+</th><th>Time
+</th></tr>
+<tr><td>1
+</td><td>Task 1 and Task 2: read the files, prepare the workbook, calculate the eight figures
+</td><td>About 2 hours
+</td></tr>
+<tr><td>2
+</td><td>Task 3: last quarter's figure, and three metrics
+</td><td>About 75 minutes
+</td></tr>
+<tr><td>3
+</td><td>Task 4, first half: the rule, and which jobs fit
+</td><td>About 75 minutes
+</td></tr>
+<tr><td>4
+</td><td>Task 4, second half: the lines of the list
+</td><td>About 75 minutes
+</td></tr>
+<tr><td>5
+</td><td>Task 5: three causes
+</td><td>About 45 minutes
+</td></tr>
+<tr><td>6
+</td><td>Task 6: the hours, then the roadmap
+</td><td>About 2 hours
+</td></tr>
+<tr><td>7
+</td><td>Task 7: the evidence for the auditor
+</td><td>About 60 minutes
+</td></tr>
+<tr><td>8
+</td><td>Task 8 and the last check: the page for the director
+</td><td>About 90 minutes
+</td></tr>
+</table></div>
+<p>Take a day between two sittings if you can. A page that you read again the next morning gets better.</p>
+<h2 id="scenario">Scenario</h2>
+<p>It is Thursday 28 January 2027. Al Noor Health is a fictional hospital group with two hospitals, one in Abu Dhabi and one in Al Ain. You have met it in earlier lessons. It has no team for vulnerability management. Four teams do the work beside their other work.</p>
+<p>Maha Idris, the IT operations manager, writes to you:</p>
+<blockquote><p>The director has read our report for the last quarter. It says 94 per cent, and it says that no decision is needed. Yesterday she asked me one question: "Is that so?" I could not answer. The internal auditor has questions too, and my engineers want to know what to do first.</p>
+<p>Please look at our data and give me one pack that I can use for all three. I would like to run this as a programme from now on, and not as a list. If a figure is bad, write it down. I will stand behind it.</p>
+</blockquote>
+<p><strong>One thing is different in a hospital.</strong> A flaw can harm a patient, if somebody stops a system or changes what it shows. But a repair can harm a patient as well: a restart in the wrong minute, a scan of a device that was not made for it. So "as fast as possible" is not a rule here. For every step, ask who is treated at that moment and how the staff work without the system.</p>
+<p>None of the rules of Gulf Meridian Bank apply at Al Noor. It has no update rings, no change freeze, and no days for a repair. Its list names a team or a role for each system, and never a person. You propose what it needs.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p><strong>Files.</strong> All eight are attached to this capstone. Everything in them is invented.</p>
+<div class="t"><table><tr><th>File
+</th><th>What it holds
+</th></tr>
+<tr><td><code>s10-hosts.csv</code>
+</td><td>927 rows: every system in the hospital's list, with its scan and its December update
+</td></tr>
+<tr><td><code>s10-findings.csv</code>
+</td><td>214 rows: the serious findings since March 2026
+</td></tr>
+<tr><td><code>s10-exceptions.csv</code>
+</td><td>10 rows: the papers with which somebody allowed a system to stay as it is
+</td></tr>
+<tr><td><code>s10-jobs.csv</code>
+</td><td>18 rows: work that is waiting, with the hours that the teams estimate
+</td></tr>
+<tr><td><code>s10-report-q4.txt</code>
+</td><td>The report for October to December 2026 that the director has read
+</td></tr>
+<tr><td><code>s10-notes.txt</code>
+</td><td>What nine people said this week
+</td></tr>
+<tr><td><code>s10-audit-letter.txt</code>
+</td><td>The letter of the internal auditor
+</td></tr>
+<tr><td><code>s10-pack-template.txt</code>
+</td><td>The form for your pack
+</td></tr>
+</table></div>
+<p>The CSV files show the state of <strong>31 December 2026</strong>, and every row is right. If a fact is missing, the row says so. The report and the notes are what people wrote and said. Check them. What has happened since 1 January is not in the files, and you do not need it.</p>
+<p><strong>What the list of 926 systems leaves out.</strong> It holds servers, workstations, network devices and patient monitors. Mobile devices such as the shared tablets of the nurses, ward printers, door controllers and cloud services are not in it. Nobody has given you a number for them. All your figures are about the 926. Say this once in your pack, where the reader needs it.</p>
+<h3 id="the-columns">The columns</h3>
+<p><strong>Hosts</strong></p>
+<div class="t"><table><tr><th>Column
+</th><th>Meaning
+</th></tr>
+<tr><td><code>host</code>, <code>kind</code>, <code>used_for</code>, <code>site</code>, <code>system</code>
+</td><td>The name, the type, the purpose, the hospital and the operating system
+</td></tr>
+<tr><td><code>state</code>
+</td><td><code>in use</code> or <code>switched off</code>
+</td></tr>
+<tr><td><code>patient_care</code>
+</td><td><code>yes</code> if the staff treat patients with it
+</td></tr>
+<tr><td><code>importance</code>
+</td><td>How important the system is for the hospital: Critical, High or Medium
+</td></tr>
+<tr><td><code>reached_from</code>
+</td><td><code>internet</code> if a stranger outside can reach it, otherwise <code>internal</code>
+</td></tr>
+<tr><td><code>service_owner</code>, <code>patched_by</code>
+</td><td>Who answers for the system, and who installs updates. <code>Vendor</code> means that only the vendor may do it
+</td></tr>
+<tr><td><code>support_ends</code>
+</td><td>The last day on which the maker gives security updates
+</td></tr>
+<tr><td><code>last_scan</code>
+</td><td>The day of the last scan that reached the system
+</td></tr>
+<tr><td><code>scan_login</code>
+</td><td>What happened to the login of the scanner. <code>not planned</code>: the hospital never tries one there. <code>not scanned</code>: the system was not reached in December
+</td></tr>
+<tr><td><code>december_update</code>
+</td><td>What the update tool AnhDeploy says about the December update. <code>none offered</code>: there was no update for this system. <code>no report</code>: the tool has heard nothing from this system, or does not know it
+</td></tr>
+<tr><td><code>installed_on</code>, <code>last_restart</code>
+</td><td>The day of the installation, and the last start of the system
+</td></tr>
+</table></div>
+<p><strong>Findings</strong></p>
+<div class="t"><table><tr><th>Column
+</th><th>Meaning
+</th></tr>
+<tr><td><code>finding_id</code>, <code>host</code>, <code>patient_care</code>, <code>flaw</code>
+</td><td>One row is one flaw on one host
+</td></tr>
+<tr><td><code>fix_id</code>
+</td><td>Findings with the same number need the same repair. The file of jobs uses it too
+</td></tr>
+<tr><td><code>rating</code>, <code>on_kev_list</code>
+</td><td>How severe the flaw is, and if it is on the KEV list, the public list of flaws that attackers have used
+</td></tr>
+<tr><td><code>first_seen</code>, <code>ticket_closed</code>
+</td><td>The day of the first report, and the day on which the ticket was closed. <code>none</code>: not closed
+</td></tr>
+<tr><td><code>proof</code>, <code>proof_date</code>
+</td><td>How somebody looked again after the repair, and when
+</td></tr>
+<tr><td><code>state</code>, <code>note</code>
+</td><td>What the ticket system says today
+</td></tr>
+</table></div>
+<p>The columns of the other two CSV files explain themselves. In <code>s10-jobs.csv</code>, <code>fix_id</code> is <code>none</code> if a job does not belong to a finding in the list.</p>
+<h3 id="the-rules-for-counting">The rules for counting</h3>
+<p>These rules are choices for this capstone. Use them, so that everybody counts in the same way.</p>
+<div class="t"><table><tr><th>Word
+</th><th>Rule
+</th></tr>
+<tr><td><strong>In use</strong>
+</td><td><code>state</code> is <code>in use</code>. Leave out everything else in every figure
+</td></tr>
+<tr><td><strong>Scanned in December</strong>
+</td><td><code>last_scan</code> is 1 December 2026 or later
+</td></tr>
+<tr><td><strong>December update working</strong>
+</td><td>The tool says <code>installed</code>, and the last restart is later than the installation
+</td></tr>
+<tr><td><strong>Out of support</strong>
+</td><td>The date in <code>support_ends</code> is before 28 January 2027
+</td></tr>
+<tr><td><strong>Serious finding</strong>
+</td><td>The rating is High or Critical, or the flaw is on the KEV list. All 214 rows are serious
+</td></tr>
+<tr><td><strong>Proved gone</strong>
+</td><td>A scan <strong>with a login</strong>, after the repair, did not find the flaw any more. Where no login is planned (<code>not planned</code>), a dated reading of the version counts in its place. A closed ticket is not a proof
+</td></tr>
+<tr><td><strong>Findings of the quarter</strong>
+</td><td>First seen from 1 September to 1 December 2026. Their 30 days ended between 1 October and 31 December, so we can judge them
+</td></tr>
+<tr><td><strong>Valid exception</strong>
+</td><td>On 28 January 2027 all four are true: the owner of the system signed it, it names a protection that was tested, it has an end date that has not passed, and the system is in use
+</td></tr>
+</table></div>
+<p>The limit of 30 days comes from the old report. Nobody has approved it. Use it for your figures, and propose your own days in Task 4.</p>
+<h3 id="planning-facts">Planning facts</h3>
+<p>These numbers are estimates for this capstone.</p>
+<div class="t"><table><tr><th>Team
+</th><th>Free hours for the list, 1 to 28 February, after the monthly updates
+</th><th>Free hours a month for the roadmap, from March
+</th></tr>
+<tr><td>Server
+</td><td>30
+</td><td>20
+</td></tr>
+<tr><td>Endpoint (workstations)
+</td><td>20
+</td><td>20
+</td></tr>
+<tr><td>Infrastructure
+</td><td>18
+</td><td>10
+</td></tr>
+<tr><td>Clinical engineering
+</td><td>16
+</td><td>8
+</td></tr>
+</table></div>
+<div class="t"><table><tr><th>Night work
+</th><th>When
+</th><th>Work that fits into one night
+</th></tr>
+<tr><td>Servers
+</td><td>Sunday nights, 23:00 to 03:00: 7, 14, 21 and 28 February
+</td><td>3 people for 4 hours: at most 12 hours in one night
+</td></tr>
+<tr><td>Firewalls
+</td><td>Thursday 4 February, 01:00 to 03:00
+</td><td>2 people for 2 hours: at most 4 hours
+</td></tr>
+<tr><td>Pharmacy servers
+</td><td>A night that the pharmacy manager agrees to
+</td><td>At most 2 hours
+</td></tr>
+</table></div>
+<div class="t"><table><tr><th>Work for the roadmap
+</th><th>Hours
+</th></tr>
+<tr><td>Set up one workstation again with the supported Windows 11 of the hospital
+</td><td>1
+</td></tr>
+<tr><td>Replace one server that nobody can update
+</td><td>16 hours of the Server team. The work of the vendor comes on top and is not counted
+</td></tr>
+<tr><td>Write one exception, with review and signature
+</td><td>2
+</td></tr>
+</table></div>
+<p><strong>Four rules for the February list</strong></p>
+<ol><li><strong>Hours.</strong> <code>hours</code> is the work of the whole team. <code>day_hours</code> is preparation and work by day, and <code>night_hours</code> is work in the night. Both count against the free hours. Only <code>night_hours</code> count against the night. Jobs without night hours need no night.
+</li>
+<li><strong>Two nights.</strong> A job may use two nights if its facts say so. It is still one job: plan both halves in February, or none.
+</li>
+<li><strong>One paper time.</strong> All restarts at one hospital in one night fit into the same 40 minutes on paper.
+</li>
+<li><strong>Proof.</strong> A job is done when its proof exists, and not when the update is installed. The night of Sunday 28 February ends on Monday morning, so a proof on Monday 1 March counts for this night. No other proof may come later than 28 February.
+</li>
+</ol>
+<h3 id="what-you-take-from-the-earlier-sessions">What you take from the earlier sessions</h3>
+<div class="t"><table><tr><th>Session
+</th><th>What you need now
+</th></tr>
+<tr><td>1
+</td><td>A sentence that can be measured; four kinds of evidence
+</td></tr>
+<tr><td>2
+</td><td>One list of systems; what is missing from it
+</td></tr>
+<tr><td>3
+</td><td>Reached by the scan, and with a login
+</td></tr>
+<tr><td>4
+</td><td>Why a finding disappears; one ticket for one cause
+</td></tr>
+<tr><td>5
+</td><td>A rule for the order; the hours of a team; reasons for waiting
+</td></tr>
+<tr><td>6
+</td><td>Installed is not yet in use
+</td></tr>
+<tr><td>7
+</td><td>Take a percentage apart
+</td></tr>
+<tr><td>8
+</td><td>Systems of a vendor: safety first, a date, a protection
+</td></tr>
+<tr><td>9
+</td><td>A good exception; one text for each reader
+</td></tr>
+</table></div>
+<p>You do not need any file from these sessions.</p>
+<h2 id="tasks">Tasks</h2>
+<h3 id="task-1-prepare-the-workbook">Task 1. Prepare the workbook</h3>
+<ol><li>Read the report, the notes and the letter once, from start to end. Mark every sentence that you want to check. This takes about 30 minutes.
+</li>
+<li>Open <code>s10-hosts.csv</code> in Excel or LibreOffice Calc. If a window asks about the separator, choose the comma. If your computer writes 0,5 and not 0.5, use a semicolon in place of each comma inside a formula.
+</li>
+<li>Save it at once as a new workbook, for example <code>capstone.xlsx</code>. <strong>Do not save over the CSV file.</strong> Name the sheet <code>hosts</code>.
+</li>
+<li>Add three sheets: <code>findings</code>, <code>exceptions</code> and <code>jobs</code>. Open each of the other CSV files, copy all its cells and paste them into cell A1 of its sheet.
+</li>
+<li>Type these formulas into empty cells far to the right, for example in column X of the sheet that is named.
+</li>
+</ol>
+<div class="t"><table><tr><th>Sheet
+</th><th>Formula
+</th><th>Result
+</th></tr>
+<tr><td><code>hosts</code>
+</td><td><code>=COUNTA(A2:A928)</code>
+</td><td>927
+</td></tr>
+<tr><td><code>hosts</code>
+</td><td><code>=COUNTIF(B2:B928,"in use")</code>
+</td><td>926
+</td></tr>
+<tr><td><code>hosts</code>
+</td><td><code>=ISNUMBER(L2)</code>
+</td><td>TRUE
+</td></tr>
+<tr><td><code>findings</code>
+</td><td><code>=COUNTA(A2:A215)</code>
+</td><td>214
+</td></tr>
+<tr><td><code>hosts</code>
+</td><td><code>=ISNUMBER(M2)</code>
+</td><td>TRUE
+</td></tr>
+<tr><td><code>hosts</code>
+</td><td><code>=ISNUMBER(P2)</code>
+</td><td>TRUE
+</td></tr>
+<tr><td><code>hosts</code>
+</td><td><code>=ISNUMBER(Q2)</code>
+</td><td>TRUE
+</td></tr>
+<tr><td><code>findings</code>
+</td><td><code>=ISNUMBER(H2)</code>
+</td><td>TRUE
+</td></tr>
+</table></div>
+<p>If a number differs, a copy is not complete. If you see FALSE, your spreadsheet has read the dates as text. Import the file again, and choose the date form "YMD" (year, month, day) for the columns with dates.</p>
+<p><strong>Do not sort a sheet that has your own formulas.</strong> Use the filter.</p>
+<h3 id="task-2-calculate-the-eight-figures">Task 2. Calculate the eight figures</h3>
+<p><strong>Step 1.</strong> On the sheet <code>hosts</code>, write <code>update_works</code> in R1. Type this formula in R2 and copy it down to R928:</p>
+<p><code>=IF(AND(B2="in use",O2="installed",Q2&gt;P2),1,0)</code></p>
+<p><strong>Step 2.</strong> On the sheet <code>findings</code>, write the names in row 1, type the formulas in row 2 and copy them down to row 215:</p>
+<div class="t"><table><tr><th>Column
+</th><th>Name
+</th><th>Formula
+</th></tr>
+<tr><td>N
+</td><td><code>of_quarter</code>
+</td><td><code>=IF(AND(H2&gt;=DATE(2026,9,1),H2&lt;=DATE(2026,12,1)),1,0)</code>
+</td></tr>
+<tr><td>O
+</td><td><code>ticket_days</code>
+</td><td><code>=IF(ISNUMBER(I2),I2-H2,"")</code>
+</td></tr>
+<tr><td>P
+</td><td><code>proof_days</code>
+</td><td><code>=IF(AND(ISNUMBER(K2),J2="scan with login"),K2-H2,"")</code>
+</td></tr>
+</table></div>
+<p>O is the number of days until the ticket was closed. P is the number of days until the proof. An empty cell means that this has not happened.</p>
+<p><strong>Checkpoint.</strong> <code>=COUNTIF(H2:H215,"&lt;="&amp;DATE(2026,12,1))</code> on the sheet <code>findings</code> gives <strong>165</strong>, and <code>=SUM(R2:R928)</code> on the sheet <code>hosts</code> is a number between 550 and 650.</p>
+<p><strong>Step 3.</strong> Calculate the eight figures. Give each one as "above of below", for example "40 of 50", and then as a percentage with one decimal. A figure that is only a count has no "below".</p>
+<div class="t"><table><tr><th>Figure
+</th><th>What to calculate
+</th></tr>
+<tr><td>F1
+</td><td>Systems scanned in December, of all systems in use
+</td></tr>
+<tr><td>F2
+</td><td>The same, only for systems with the importance Critical
+</td></tr>
+<tr><td>F3
+</td><td>Systems where the login of the scanner worked (<code>ok</code>), of all systems in use where a login is planned
+</td></tr>
+<tr><td>F4
+</td><td>Systems with a working December update, of all systems that the update tool should look after. For the others, <code>december_update</code> is <code>not by the tool</code>
+</td></tr>
+<tr><td>F5
+</td><td>Systems in use that are out of support
+</td></tr>
+<tr><td>F6
+</td><td>Findings of the quarter that were proved gone within 30 days, of all findings of the quarter
+</td></tr>
+<tr><td>F7
+</td><td>Serious findings that are <strong>not proved gone</strong> on 31 December, of all 214 rows; and how many of these were first seen before 2 October, so more than 90 days earlier
+</td></tr>
+<tr><td>F8
+</td><td>Valid exceptions, of all exceptions
+</td></tr>
+</table></div>
+<p>You need <code>COUNTIFS</code> for most of them. It counts the rows for which all conditions are true. This example counts the workstations in use in Al Ain:</p>
+<p><code>=COUNTIFS(B2:B928,"in use",C2:C928,"workstation",F2:F928,"Al Ain")</code></p>
+<p>It gives 108. Take care with neighbours: <code>support_ends</code> is column L, and <code>last_scan</code> is column M. A condition with a date looks like this: <code>"&gt;="&amp;DATE(2026,12,1)</code>. "Not equal" is written <code>"&lt;&gt;not planned"</code>. For F8, read the ten rows and decide by hand.</p>
+<p><strong>Step 4.</strong> For each figure, look at the report of the old quarter. What does it say about the same thing? Write one short reason for the difference, or "the report is silent".</p>
+<p><strong>Stop here.</strong> Save the workbook. This is the end of sitting 1.</p>
+<h3 id="task-3-last-quarters-figure-and-your-own-metrics">Task 3. Last quarter's figure, and your own metrics</h3>
+<p><strong>First part.</strong> The report says "94 per cent (83 of 88)". Find out how this figure was made. Use the sheet <code>findings</code>, the filter, and the notes.</p>
+<ol><li>Which rows are the 88? Which findings of the quarter are not among them, and how many are there?
+</li>
+<li>Put the rows that are not among the 88 into groups by <code>fix_id</code>. How many of them are on systems with <code>patient_care</code> = <code>yes</code>?
+</li>
+<li>Look at the 88 as well. Can each of the 83 really be called closed?
+</li>
+<li>The report compares 94 per cent with 71 per cent in the third quarter. Were both counted in the same way? If not, calculate the new quarter once more in the old way. What do you see?
+</li>
+<li>Nobody had to lie to produce this figure. Say in two sentences how it came about, without blaming a person.
+</li>
+</ol>
+<p><strong>Second part.</strong> Choose <strong>three metrics</strong> that the hospital will use from the next quarter on. For each one, write:</p>
+<ul><li>the name, and what is counted above and below the line;
+</li>
+<li>which systems of the hospital people would like to leave out, by name;
+</li>
+<li>how somebody could make it look better without better work;
+</li>
+<li>which second number shows this.
+</li>
+</ul>
+<p>At least one metric must be about what the hospital cannot see. At least one must be about systems for patients.</p>
+<h3 id="task-4-the-work-list-for-the-engineers">Task 4. The work list for the engineers</h3>
+<p><strong>First, the rule.</strong> The hospital's only written rule says: "important patches are installed promptly." Replace it with <strong>at most five sentences</strong>. They say what goes first, in how many days, who agrees before a system for patients is touched, and who may allow an exception.</p>
+<p><strong>Then the list for 1 to 28 February.</strong> Take the 18 jobs. For each team, choose the jobs that fit into its free hours. The 18 jobs together need more hours than the teams have. JB-04 and JB-10 can be split. All others are done completely or not at all. Fill in this table first, and check it against the four rules:</p>
+<div class="t"><table><tr><th>Night
+</th><th>Jobs, and at which hospital
+</th><th>Night hours together
+</th></tr>
+<tr><td>Sunday 7 February
+</td><td>
+</td><td>
+</td></tr>
+<tr><td>Sunday 14 February
+</td><td>
+</td><td>
+</td></tr>
+<tr><td>Sunday 21 February
+</td><td>
+</td><td>
+</td></tr>
+<tr><td>Sunday 28 February
+</td><td>
+</td><td>
+</td></tr>
+</table></div>
+<p>The table is for you. In the pack, write the lines:</p>
+<ul><li><strong>A full line</strong> for each chosen job that restarts a system or changes who can reach it: the number, the date or the night, who agrees and by when, what the staff do in the meantime, and what proves that the job is done.
+</li>
+<li><strong>A short line</strong> for each other chosen job: the number, the last day, and the proof.
+</li>
+<li><strong>A waiting line</strong> for each job or rest of a job that waits: the reason in a few words, and the date on which you look again.
+</li>
+</ul>
+<p>Read the column <code>facts</code> and the notes before you choose a night. Some nights are not possible, some jobs exclude each other, and some must come before others.</p>
+<p><strong>Stop here.</strong> You have the first three parts of the pack.</p>
+<h3 id="task-5-the-causes">Task 5. The causes</h3>
+<p>Look at the open findings and at the systems where the December update does not work. Why did this happen? Find <strong>three causes</strong>. A cause is something that will produce new findings next year even if all of today's are repaired. Something that hides findings, so that nobody can see them, counts as a cause too.</p>
+<p>For each cause, write: what it is, the evidence (a number from the files, and not only a sentence from the notes), <strong>one</strong> measure against it, who does it, and the number that will show in three months that the measure works.</p>
+<h3 id="task-6-the-roadmap">Task 6. The roadmap</h3>
+<p>Plan the time from <strong>1 February 2027 to 31 January 2028</strong> in <strong>six to nine steps</strong>. First fill in the hours. Then write for each step: from when to when, what will be true at the end, one owner, and how you can check it.</p>
+<ul><li>The measures from Task 5 belong in it.
+</li>
+<li>The hospital's gaps belong in it: who leads this work, who owns each system, what happens in which order when updates come out.
+</li>
+<li>Look at every date in the files that falls into these 12 months. <code>support_ends</code> and the ends of the contracts are dates that you cannot move.
+</li>
+<li>Exceptions end too. Say what happens to those that are not valid, and to the valid ones when their date comes.
+</li>
+<li>Compare the work with the free hours in the table below. If it does not fit, say so with numbers, and make <strong>one</strong> request for both teams together.
+</li>
+<li>One person or one team answers for each step. "IT" is not an owner.
+</li>
+</ul>
+<p><strong>The hours, for the two teams with the most work.</strong> Use the hours under "Planning facts". Count only what your February list leaves over in row A.</p>
+<div class="t"><table><tr><th>Row
+</th><th>Endpoint, 1 March to 30 September
+</th><th>Server, 1 March to 31 January
+</th></tr>
+<tr><td>A Left over from February
+</td><td>
+</td><td>
+</td></tr>
+<tr><td>B Systems that are out of support today
+</td><td>
+</td><td>
+</td></tr>
+<tr><td>C Systems whose support ends before 1 February 2028
+</td><td>
+</td><td>
+</td></tr>
+<tr><td>D Exceptions that are not valid and must be written again: Endpoint for workstations, Server for the servers that the Server team owns
+</td><td>
+</td><td>
+</td></tr>
+<tr><td>E Together
+</td><td>
+</td><td>
+</td></tr>
+<tr><td>F Free hours
+</td><td>7 months
+</td><td>11 months
+</td></tr>
+<tr><td>G Missing
+</td><td>
+</td><td>
+</td></tr>
+</table></div>
+<p>Other small work, such as meetings and lists, is not in the table. Say it if you think that it is too much.</p>
+<h3 id="task-7-the-evidence-for-the-auditor">Task 7. The evidence for the auditor</h3>
+<p>Answer the letter. For each of the five points A to E, write four short things:</p>
+<ol><li><strong>What we can show</strong>, with a number.
+</li>
+<li><strong>Where it is:</strong> the file and the column, so that the auditor can count it again.
+</li>
+<li><strong>What it does not show.</strong> Think of the time as well: does a file for one month prove three months?
+</li>
+<li><strong>Your word for it:</strong> "shown", "shown in part" or "not shown".
+</li>
+</ol>
+<p>Then answer for the three findings in the letter: was it gone within 30 days, and what proves it?</p>
+<p>Do not promise repairs here. The auditor asks what was true from October to December.</p>
+<h3 id="task-8-the-page-for-the-director">Task 8. The page for the director</h3>
+<p>Write one page with <strong>at most 300 words</strong>. The director is a doctor. She reads it between two meetings, and she decides on money on 15 March.</p>
+<ul><li>The first two sentences answer her question.
+</li>
+<li>Use at most four figures. Dates and the numbers inside a decision do not count. Correct the old "94 per cent" openly.
+</li>
+<li>Say what could happen to a patient, in words that a doctor uses.
+</li>
+<li>Say what is not known.
+</li>
+<li>Ask for one to three decisions. Each one needs a date, and what happens without it.
+</li>
+<li>Use no names of flaws, no job numbers and no abbreviations that she does not know.
+</li>
+</ul>
+<h3 id="the-last-check">The last check</h3>
+<p>Read the seven parts once more, one after the other, with these questions:</p>
+<ol><li>Does the same thing have the same number in every part?
+</li>
+<li>Does every step have an owner and a date?
+</li>
+<li>If a restart, a scan or a cut in the network is planned: did you say who agrees and how patients are safe?
+</li>
+<li>Is there a sentence that sounds better than the data?
+</li>
+</ol>
+<h2 id="what-to-submit">What to submit</h2>
+<p>Fill in <code>s10-pack-template.txt</code> and paste the whole pack into the <strong>Capstone deliverable</strong> practical as one answer. You cannot attach files.</p>
+<div class="t"><table><tr><th>Part
+</th><th>Content
+</th><th>Task
+</th><th>At most
+</th><th>About
+</th></tr>
+<tr><td>1
+</td><td>The eight honest figures
+</td><td>2
+</td><td>25 words for each figure
+</td><td>1,600 characters
+</td></tr>
+<tr><td>2
+</td><td>The figure of 94 per cent, and your three metrics
+</td><td>3
+</td><td>350 words
+</td><td>2,500 characters
+</td></tr>
+<tr><td>3
+</td><td>The rule and the work list for February
+</td><td>4
+</td><td>550 words
+</td><td>3,800 characters
+</td></tr>
+<tr><td>4
+</td><td>Three causes, each with one measure
+</td><td>5
+</td><td>200 words
+</td><td>1,500 characters
+</td></tr>
+<tr><td>5
+</td><td>The hours and the roadmap
+</td><td>6
+</td><td>400 words
+</td><td>2,800 characters
+</td></tr>
+<tr><td>6
+</td><td>The evidence for the auditor
+</td><td>7
+</td><td>350 words
+</td><td>2,400 characters
+</td></tr>
+<tr><td>7
+</td><td>The page for the director
+</td><td>8
+</td><td>300 words
+</td><td>2,000 characters
+</td></tr>
+<tr><td>
+</td><td><strong>Together</strong>
+</td><td>
+</td><td><strong>2,350 words</strong>
+</td><td><strong>16,600 characters</strong>
+</td></tr>
+</table></div>
+<p>Short notes are welcome in Parts 1 to 6. Part 7 is a text in whole sentences. The words of the form and the sign "|" do not count as words. If a part is longer than its limit, your instructor reads up to the limit and then stops.</p>
+<p>One answer holds at most 20,000 characters, counting spaces and line ends. Text beyond that is lost, and you may see no warning. Keep the whole pack <strong>under 18,000</strong>. The words are the limit for each part. The characters are a guide, and they include the lines of the form. Do not submit the workbook, but keep it until you have your mark.</p>
+<p>The pass mark is 70 of 100. Different choices can earn full marks if you give a reason from the files.</p>
+<h2 id="references">References</h2>
+<ul><li>NIST, <em>SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning</em>, section 3.6: <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">https://csrc.nist.gov/pubs/sp/800/40/r4/final</a>
+</li>
+<li>Center for Internet Security, <em>CIS Controls Assessment Specification, Control 7</em>, version 8.1: <a href="https://cas.docs.cisecurity.org/en/latest/source/Controls7/">https://cas.docs.cisecurity.org/en/latest/source/Controls7/</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S10-L05.html">← S10-L05 — A year that can be kept</a></nav></main></body></html>

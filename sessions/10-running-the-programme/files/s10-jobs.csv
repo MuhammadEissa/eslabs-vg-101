@@ -1,0 +1,19 @@
+job_id,fix_id,team,job,hours,day_hours,night_hours,facts
+JB-01,AX-10,Server,Update the backup console on 14 servers,8,2,6,One Sunday night for all 14. The servers restart. No other server work in that night
+JB-02,AX-13,Server,"Update the database component on 13 clinical application servers, with the December restart",12,4,8,"Two Sunday nights, one for each hospital: 2 hours by day and 4 at night for each. The wards work on paper"
+JB-03,none,Server,Restart 10 clinical servers that wait since December,3,1,2,"One Sunday night, with the wards' agreement. All are in Abu Dhabi"
+JB-04,none,Server,Repair the failed December update on 12 clinical servers,12,0,12,"1 hour for each server, so it can be split. All are in Abu Dhabi. Sunday night, with the wards' agreement"
+JB-05,AX-15,Server,Turn off the old sign-in method on 4 file servers,6,6,0,First find out which devices still use it
+JB-06,AX-05,Endpoint,Restart 88 clinical workstations with the wards,6,6,0,22 of them also wait for the PDF reader
+JB-07,AX-06,Endpoint,Update the template of March 2026,4,4,0,Every new setup uses it
+JB-08,AX-06,Endpoint,Update the image viewer on 14 neonatal workstations,4,4,0,"By the tool. A restart is needed, two computers at a time"
+JB-09,AX-12,Endpoint,Send the update of the meeting program to 20 office workstations,4,4,0,"By the tool, no restart"
+JB-10,none,Endpoint,Repair the failed December update on 19 office workstations,19,19,0,"1 hour for each computer, so it can be split"
+JB-11,AX-11,Infrastructure,New firmware on 2 internet firewalls,8,5,3,"Both in the night of Thursday 4 February, 01:00 to 03:00, one after the other"
+JB-12,AX-02,Infrastructure,"Give the scanner its login back on 62 servers in Al Ain, and scan them again",6,6,0,No restart
+JB-13,AX-14,Infrastructure,Let only named systems reach the 4 pharmacy servers,4,3,1,"By day: list every system that sends orders or needs access, and prepare the rule. At night: switch it on and test it with the pharmacy manager"
+JB-14,AX-09,Infrastructure,Put the 12 research workstations in a network of their own,6,6,0,No restart
+JB-15,AX-14,Clinical engineering,"Get a written date from the pharmacy vendor, as early as possible, and agree how the vendor proves the update",4,4,0,The visit itself takes no hours of the hospital's teams
+JB-16,AX-07,Clinical engineering,Get a date and a protection for the 12 laboratory servers,4,4,0,The system is also out of support since 12 January
+JB-17,AX-08,Clinical engineering,Prepare the imaging visit of 20 March,4,4,0,Can be done in the first week of March
+JB-18,none,Clinical engineering,"Make a list of the versions of the 64 patient monitors, and compare it with the maker's notices",8,8,0,The monitors stay out of the scan

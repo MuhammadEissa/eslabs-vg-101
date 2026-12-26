@@ -1,0 +1,262 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S04-L01 — What the scanner really saw | VG 101</title><meta name="description" content="Session 04: Checking findings"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/04-checking-findings/S04-L01-what-the-scanner-really-saw.md">View on GitHub</a></div></div><main><p class="ses">Session 04: Checking findings</p><h1>S04-L01 — What the scanner really saw</h1><h2 id="overview">Overview</h2>
+<p>A scanner does not see flaws. It sees small facts, such as a file, a number or a line of text, and it draws a conclusion from them. Most wrong findings are made in this last step. One such test inside the scanner is called a plugin, and the text that it prints is the plugin output. This lesson shows how to take a finding apart, so that you know what was seen, what was concluded, and where the two can come apart.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S04-O1</strong> Read a finding critically: plugin output, version logic, evidence
+</li>
+</ul>
+<h2 id="1-two-honest-people-one-server">1. Two honest people, one server</h2>
+<p>It is Monday morning at Gulf Meridian Bank. A new finding is on the screen:</p>
+<blockquote><p><strong>GMB-PRN01</strong> — The print console is older than version 5.2.4 and has a known flaw.</p>
+</blockquote>
+<p>You call the administrator of the print servers. "That is not possible," he says. "I installed 5.2.4 on Friday evening. I can see it in front of me."</p>
+<p>The scan ran on Saturday, after his work. Somebody must be wrong. You can do three things now:</p>
+<ul><li>send him a ticket anyway, because the tool says so;
+</li>
+<li>close the finding, because he says so;
+</li>
+<li>look at what the scanner wrote under the title.
+</li>
+</ul>
+<p>Before you read on, decide what you would do.</p>
+<p>If you open the finding, you see this:</p>
+<pre><code>Path              : C:\OldTools\PrintConsole\console.exe
+Installed version : 5.1.9
+Fixed version     : 5.2.4</code></pre>
+<p>Now the picture changes. The administrator installed 5.2.4 in the normal folder. An older copy of the same program is still in a second folder, and nobody remembered it. The scanner is right: a vulnerable program is on this server. The administrator is right too: he did install the new version.</p>
+<p>The title told you nothing about the second folder. The three lines under it told you everything. <strong>The title of a finding is a conclusion. The lines under it are what the scanner saw.</strong> You will read the second part first from now on.</p>
+<h2 id="2-the-parts-of-a-finding">2. The parts of a finding</h2>
+<p>A scanner is a collection of many thousands of small tests, the <strong>plugins</strong>. Each plugin looks for one flaw, or for a small group of flaws. It knows three things: what to look at, which value is bad, and which text to print when it finds the bad value.</p>
+<p>The text that a plugin prints for one host is the <strong>plugin output</strong>. The words differ from product to product, but you will nearly always find these parts:</p>
+<div class="t"><table><tr><th>Part
+</th><th>Example
+</th><th>The question it answers
+</th></tr>
+<tr><td>Title and CVE ID
+</td><td>"Print console older than 5.2.4"
+</td><td>What does the scanner claim?
+</td></tr>
+<tr><td>Host, and sometimes a port or a path
+</td><td>GMB-PRN01, <code>C:\OldTools\PrintConsole</code>
+</td><td>Where exactly?
+</td></tr>
+<tr><td>Method
+</td><td>"Read the file version after login"
+</td><td>How does it know?
+</td></tr>
+<tr><td>Seen value
+</td><td>5.1.9
+</td><td>What did it really see?
+</td></tr>
+<tr><td>Compared value
+</td><td>5.2.4
+</td><td>What did it compare this with?
+</td></tr>
+<tr><td>Date
+</td><td>Saturday, 05:40
+</td><td>When was this true?
+</td></tr>
+</table></div>
+<p>A <strong>port</strong> is a numbered entrance of a host, one for each service that listens to the network.</p>
+<p>Two of these parts are easily forgotten.</p>
+<p><strong>The date.</strong> A finding is a photograph and not a window. It shows the host at one moment. If the administrator works on Sunday, Saturday's finding still says 5.1.9. Nobody lied. Before you argue about a finding, put two dates beside each other: when the scan looked, and when somebody last changed the host.</p>
+<p><strong>The method.</strong> "Installed version: 5.1.9" can come from the file itself, from a list of installed programs, or from a line of text that a service sent over the network. These three are not equally strong. The next section is about this difference.</p>
+<h2 id="3-four-ways-to-know-something">3. Four ways to know something</h2>
+<p>Imagine that you want to know if your neighbour's kitchen has a gas cooker. You can read the advertisement for his flat. You can ask him to let you in, and look. You can check the setting of the gas valve. Or you can ring the bell, ask a harmless question and draw a conclusion from the answer. A scanner has the same four ways.</p>
+<h3 id="reading-a-banner">Reading a banner</h3>
+<p>Many services introduce themselves when somebody connects. A web server may send this line:</p>
+<pre><code>Server: ExampleWeb/2.4</code></pre>
+<p>Such a line is called a <strong>banner</strong>. A scanner can read it without a login, from anywhere that it can reach the service. This is fast and cheap. It is also the weakest of the four ways:</p>
+<ul><li>The banner may be shortened. "2.4" does not say if it is 2.4.1 or 2.4.60.
+</li>
+<li>An administrator can change it or turn it off. The US institute NIST says this in its guide to security testing: reading versions in this way "is not foolproof", because an administrator can alter the banner.
+</li>
+<li>It gives the version of the original program. A repair that was added later by somebody else is often not visible. Lesson S04-L03 is about this case.
+</li>
+</ul>
+<h3 id="reading-the-host-after-a-login">Reading the host after a login</h3>
+<p>A scan <strong>with credentials</strong> signs in to the host with an account of its own. <strong>Credentials</strong> are the name of an account together with its secret, such as a password or a private key. Then the scanner can read the list of packages, the build number of the system or the version inside a file. This is much stronger. But "the scan had a login" does not mean that every test used it. One and the same scan often mixes both ways. Look at the method of each finding.</p>
+<p>Also ask <em>what</em> was read. The list of installed programs can say "removed", while the program is still in a folder. The file on the disk can be new, while the old one is still running in the memory. Both are true facts, and each is only a part of the answer.</p>
+<h3 id="reading-a-setting">Reading a setting</h3>
+<p>Some flaws are not in a version but in a configuration. The plugin reads a setting, for example "is the old encryption switched on?". Here a version number proves nothing in either direction. You need the setting itself.</p>
+<h3 id="asking-a-harmless-question">Asking a harmless question</h3>
+<p>Some tests send a normal request and watch how the service answers. The answer of a repaired version looks a little different. This can be strong evidence, because the test looks at the behaviour and not at a label. It is only as good as the difference it relies on: another device between the scanner and the host can answer in its place.</p>
+<h3 id="put-together">Put together</h3>
+<div class="t"><table><tr><th>Way
+</th><th>It really saw
+</th><th>It cannot see
+</th></tr>
+<tr><td>Banner
+</td><td>A line of text from a service
+</td><td>Later repairs, the exact release, what the administrator hid
+</td></tr>
+<tr><td>Login: version
+</td><td>A file, a package or a build number
+</td><td>If this copy is the one that runs, and if the flawed part is switched on
+</td></tr>
+<tr><td>Login: setting
+</td><td>One line of the configuration
+</td><td>If the service was restarted since the line changed
+</td></tr>
+<tr><td>Harmless question
+</td><td>One answer
+</td><td>Who really answered
+</td></tr>
+</table></div>
+<p>None of the four is useless, and none is a proof by itself. When you read a finding, say this sentence silently: "It saw ___, and from this it concluded ___." If you cannot fill the first gap, you do not know enough yet to agree or to disagree.</p>
+<h2 id="4-the-arithmetic-of-versions">4. The arithmetic of versions</h2>
+<p>Most plugins finish with a comparison: is the version that I saw older than the version with the repair? This looks like simple arithmetic. It is a common source of mistakes, for people as well as for tools.</p>
+<p><strong>Compare number by number, from left to right.</strong> A version is not one number with a decimal point. It is several whole numbers with points between them. The first number that differs decides.</p>
+<div class="t"><table><tr><th>Seen
+</th><th>Repaired from
+</th><th>Older?
+</th><th>Why
+</th></tr>
+<tr><td>5.1.9
+</td><td>5.2.4
+</td><td>Yes
+</td><td>1 is less than 2. The 9 no longer matters
+</td></tr>
+<tr><td>3.10.0
+</td><td>3.9.6
+</td><td>No
+</td><td>10 is more than 9
+</td></tr>
+<tr><td>7.4
+</td><td>7.4.2
+</td><td>Cannot say
+</td><td>The third number was not printed
+</td></tr>
+<tr><td>2.0.15
+</td><td>2.0.15
+</td><td>No
+</td><td>"Repaired <strong>from</strong>" includes this version
+</td></tr>
+</table></div>
+<p>The second line surprises many people. As a decimal number, 3.10 is smaller than 3.9. As a version, it is newer. If you sort versions in a spreadsheet as text, you get the same mistake.</p>
+<p>The third line is the important one. A shortened version cannot be compared. The honest answer is not "yes" and not "no".</p>
+<p><strong>Look for more than one repaired version.</strong> Many makers look after several lines of a product at the same time. Then the notice says something like this:</p>
+<blockquote><p>Repaired in 4.2.8 and 5.1.3.</p>
+</blockquote>
+<p>A <strong>branch</strong> is one such line of versions, for example everything that starts with 4.2. Ask first which branch the host is on.</p>
+<ul><li>4.2.9 is on the first branch and later than 4.2.8. It has the repair.
+</li>
+<li>5.1.1 is on the second branch and older than 5.1.3. It does not have the repair, although 5.1.1 is a "higher number" than 4.2.8.
+</li>
+<li>4.1.7 is on neither branch. The maker may not repair this line any more, and then the flaw is open and only a move to 4.2 or 5.1 closes it. Read the notice.
+</li>
+</ul>
+<p>A plugin that knows only one of the two lines gets some hosts wrong. So do people who remember only the highest number.</p>
+<p><strong>Compare things of the same kind.</strong> The number on a repaired version belongs to the one who published it. The maker of a program has its numbers. A company that packs this program into its own system has different ones. A comparison across the two is a comparison between two calendars. Write down whose number each side is. If the two sides have different publishers, you have found the weak point of the finding.</p>
+<h3 id="try-four">Try four</h3>
+<p>The program is repaired in 8.0.36 and 8.4.3. Which of these versions have the flaw? Decide before you read the answers.</p>
+<ol><li>8.0.9
+</li>
+<li>8.4.12
+</li>
+<li>8.4
+</li>
+<li>8.0.100
+</li>
+</ol>
+<p><strong>The answers.</strong> Number 1 has the flaw, because 9 is less than 36. Number 2 has the repair, because 12 is more than 3. Number 3 cannot be decided: the last number is missing. Number 4 has the repair, because 100 is more than 36.</p>
+<h2 id="5-five-questions-for-any-finding">5. Five questions for any finding</h2>
+<p>With practice, you will read a finding in half a minute. Until then, ask these questions in this order. The order matters: each one can save you the next.</p>
+<ol><li><strong>What is claimed, and where?</strong> One flaw, one host, one place on this host.
+</li>
+<li><strong>What was really seen?</strong> Copy the seen value, word for word.
+</li>
+<li><strong>How was it seen?</strong> Banner, login, setting or answer.
+</li>
+<li><strong>When?</strong> Has anybody changed the host since then?
+</li>
+<li><strong>What was it compared with?</strong> Which version, and published by whom?
+</li>
+</ol>
+<p>Then write one sentence: "The scanner saw ___ on this day by ___, and compared it with ___ from ___." With this sentence, you can call an administrator without embarrassment. You no longer say "you have a critical flaw". You say "the scan saw version 5.1.9 in the folder OldTools on Saturday. Do you know this copy?" In the first case he must defend himself. In the second he can help you.</p>
+<h3 id="read-one-together">Read one together</h3>
+<p>Here is another finding on an invented program. Cover the text below it, and answer the five questions yourself first.</p>
+<pre><code>Title             : Archive service older than 9.2 can be stopped
+Host              : GMB-SRV031, port 8443
+Method            : greeting of the service, no login
+Seen              : "ArchiveService 9"
+Repaired from     : 9.2 (maker of the program)
+Date              : Saturday 2 January 2027</code></pre>
+<p><em>What is claimed?</em> The archive service on GMB-SRV031 can be stopped by somebody on the network. <em>What was seen?</em> The words "ArchiveService 9" and nothing more. <em>How?</em> From the greeting. <em>When?</em> On Saturday; ask if anybody has changed the server since. <em>Compared with what?</em> With 9.2, from the maker, so the two numbers are of the same kind.</p>
+<p>The weak point is now easy to see. "9" can be 9.0, 9.1, 9.2 or 9.7. The scanner printed a finding because it could not exclude the flaw, and not because it found one. Some scanners say this in the output, with words such as "may be affected" or "based only on the reported version". Look for these words. They are the tool's own warning.</p>
+<p>So your next step is one question to one person: "Which full version does the program file on GMB-SRV031 have today?" You did not call the finding wrong, and you did not call it true.</p>
+<p>One warning. After a few wrong findings, some people begin to distrust all of them. This is as dangerous as believing everything. The scanner on GMB-PRN01 was right, and the person was in the wrong folder. You are not looking for a reason to reject the finding. You are looking for what is true.</p>
+<h3 id="keep-the-finding-and-your-reading-apart">Keep the finding and your reading apart</h3>
+<p>When you make notes, use two columns. In the first one, write what the scanner said, without changing a word. In the second one, write what you think about it. Three weeks later you will not remember which of the two was yours. This matters most when you pass the work to somebody else. "Version 9, from the greeting" is a fact that a colleague can use. "Probably old" is your feeling on a Tuesday afternoon, and he cannot check it.</p>
+<p>The same habit protects you when a finding turns out to be different from what you expected. You can go back to the first column and see if the scanner was wrong, or if you read too fast. Both happen. Only one of them is a problem of the tool.</p>
+<h3 id="what-a-missing-finding-means">What a missing finding means</h3>
+<p>The same questions work for hosts <strong>without</strong> a finding. If a scan could not sign in, the plugins that need a login did not run. The report for this host is then short and looks healthy. "No findings" can mean "nothing wrong" or "nothing seen". So look at how the scan ended before you praise a host. A flaw that is there but not reported is called a <strong>false negative</strong>, and no list will ever show it to you.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>The program, the flaw and the versions are invented.</p>
+<h3 id="finding">Finding</h3>
+<p>The scan of Saturday 9 January 2027 reports GMB-SQL06, a database server: "Backup agent has a known flaw. Installed version 11.6. Repaired from 11.6.4." The administrator of the server asks if he must work this week.</p>
+<h3 id="evidence">Evidence</h3>
+<ul><li><strong>Seen:</strong> the text "11.6".
+</li>
+<li><strong>How:</strong> from the greeting of the agent on its network port. No login was used for this test, although the scan did sign in for others.
+</li>
+<li><strong>When:</strong> Saturday, 06:20. No change is recorded for this server since December.
+</li>
+<li><strong>Compared with:</strong> 11.6.4, from the notice of the program's maker. The notice also names a second line: 12.0.2.
+</li>
+<li><strong>Missing:</strong> the third number. 11.6.0 and 11.6.9 send the same greeting.
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<p>The finding cannot be decided from this text. The comparison is of the right kind, because both numbers come from the maker, but the seen value is too short. The analyst does not send a ticket, and does not close the finding either.</p>
+<h3 id="action">Action</h3>
+<p>She asks the administrator for one fact: the full version of the agent's program file, read on the server today. She tells him why: "The greeting shows only the first two numbers."</p>
+<h3 id="check">Check</h3>
+<p>He answers within the hour: version 11.6.2, file dated March 2026. The first two numbers are equal, and 2 is less than 4. Now the finding rests on a file and not on a greeting. It is true, and it can go to the next step with this fact beside it. The analyst also writes a note for the person who runs the scanner: the test for this agent should read the file after the login.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A finding says: "Installed version: 2.12.1. Repaired from: 2.9.8." The administrator says that the tool is wrong. Who is right, and why?
+</li>
+</ol>
+<p>Answer: The administrator. Compare number by number: the first numbers are equal, and 12 is more than 9. The seen version is newer than the repair. Somebody or something read the versions as decimal numbers.</p>
+<ol start="2"><li>The same flaw is reported for two servers. For server A, the output shows a file with its full version. For server B, it shows a greeting with a short version. Do you treat both in the same way?
+</li>
+</ol>
+<p>Answer: No. For server A you can compare now. For server B you first need the full version, read on the host. The title is the same, but the two findings do not rest on the same strength of evidence.</p>
+<ol start="3"><li>A report shows no findings for a server that had 40 last month. What do you check before you celebrate?
+</li>
+</ol>
+<p>Answer: If the scan reached the server and could sign in. Without the login, most tests do not run, and an empty report means only that nothing was seen.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Banner</strong> — The greeting text that a network service sends when somebody connects to it.
+</li>
+<li><strong>Branch</strong> — One line of versions of a product that its maker looks after separately, such as everything that starts with 4.2.
+</li>
+<li><strong>Credentials</strong> — The name of an account together with its secret, such as a password or a private key.
+</li>
+<li><strong>False negative</strong> — A flaw that is there and that the scan does not report.
+</li>
+<li><strong>Plugin</strong> — One test of a scanner.
+</li>
+<li><strong>Plugin output</strong> — The text that a plugin prints for one host: what it saw and what it compared this with.
+</li>
+<li><strong>Port</strong> — A numbered entrance on a host through which one program can receive messages.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>The title is a conclusion. The output shows what was seen. Read the output first.
+</li>
+<li>A banner, a login, a setting and an answer are four ways of knowing, and each has something it cannot see.
+</li>
+<li>Compare versions number by number, on the right branch, with a number from the same publisher.
+</li>
+<li>If a number is missing, the answer is "cannot decide yet", and you know what to ask for.
+</li>
+<li><strong>At work this week:</strong> take one finding that somebody argued about. Write the sentence "It saw ___ and concluded ___" and see if the argument is still there.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Technical Guide to Information Security Testing and Assessment</em>, NIST SP 800-115 (September 2008), National Institute of Standards and Technology: <a href="https://csrc.nist.gov/pubs/sp/800/115/final">https://csrc.nist.gov/pubs/sp/800/115/final</a>
+</li>
+<li><em>What version of Windows am I running?</em>, Microsoft Learn: <a href="https://learn.microsoft.com/en-us/windows/client-management/client-tools/windows-version-search">https://learn.microsoft.com/en-us/windows/client-management/client-tools/windows-version-search</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S03-lab.html">← Lab 03 — What was really scanned, and a better plan</a><a href="S04-L02.html">S04-L02 — Proof without an attack →</a></nav></main></body></html>

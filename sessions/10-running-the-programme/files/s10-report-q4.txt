@@ -1,0 +1,18 @@
+AL NOOR HEALTH - IT OPERATIONS
+Security updates and vulnerabilities: report for October to December 2026
+Prepared on 11 January 2027. State of the data: 31 December 2026.
+
+SUMMARY
+The quarter was a success. The hospital's systems are well protected.
+
+ 1. Serious findings closed within 30 days:  94 per cent (83 of 88).
+    Third quarter: 71 per cent.
+ 2. December updates installed:              96 per cent (730 of 761 computers).
+ 3. Open serious findings:                   126.
+ 4. Systems out of support:                  60.
+ 5. Scans:                                   all planned scans ran to the end.
+ 6. Medical devices:                         no findings.
+ 7. Exceptions:                              10, all signed.
+
+NEXT STEPS
+Continue as before. No decision is needed.

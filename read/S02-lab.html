@@ -1,0 +1,716 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 02 — One list of systems from four exports | VG 101</title><meta name="description" content="Session 02: Knowing what you own"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/02-knowing-what-you-own/lab.md">View on GitHub</a></div></div><main><p class="ses">Session 02: Knowing what you own</p><h1>Lab 02 — One list of systems from four exports</h1><p class="note">Submit your work on <a href="https://eslabs.academy/courses/vg-101">ESLabs Academy</a>. Your instructor marks it there.</p><section class="files"><h2>Files</h2><ul><li><a href="../sessions/02-knowing-what-you-own/files/s02-directory.csv" download>Lab 02: export of the directory (CSV)</a></li><li><a href="../sessions/02-knowing-what-you-own/files/s02-agent.csv" download>Lab 02: export of the endpoint agent (CSV)</a></li><li><a href="../sessions/02-knowing-what-you-own/files/s02-scanner.csv" download>Lab 02: export of the scanner (CSV)</a></li><li><a href="../sessions/02-knowing-what-you-own/files/s02-purchases.csv" download>Lab 02: purchase records (CSV)</a></li><li><a href="../sessions/02-knowing-what-you-own/worksheet.txt" download>Answer template (TXT)</a></li></ul></section><h2 id="objectives">Objectives</h2>
+<p>By the end of this lab you will be able to:</p>
+<ul><li><strong>VG101-S02-O2</strong> Reconcile conflicting inventories into one list
+</li>
+<li><strong>VG101-S02-O3</strong> Rate criticality and exposure, including internet-facing services
+</li>
+<li><strong>VG101-S02-O4</strong> Assign an accountable owner and handle orphan and end-of-life systems
+</li>
+<li><strong>VG101-S02-O5</strong> Measure inventory coverage
+</li>
+</ul>
+<p>Time: about 3.5 to 4.5 hours, in two sittings. No scanner is needed.</p>
+<p>The first sitting is Tasks 1 to 4, and the second is Tasks 5 to 8. Task 4 ends with a good place to stop.</p>
+<h2 id="scenario">Scenario</h2>
+<p>It is Monday 4 January 2027 at Gulf Meridian Bank, a fictional bank in the UAE. Four teams have each sent an export of "all our computers". The four lists do not agree.</p>
+<p>Mariam Qasim leads vulnerability management. She writes to you:</p>
+<blockquote><p>I need one list, and I must be able to defend every line of it. Tell me what we have, who answers for it, how important it is and who can reach it. Then tell me how much of the list each source really sees. Do not hide what you could not settle. Write it down as a question, with the name of the team that can answer it.</p>
+</blockquote>
+<p>The lab uses an extract of the bank: the main servers and network devices of the data centre, and everything in branch 13.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p><strong>Files.</strong> All four are attached to this lab. They show the position on 31 December 2026. The hosts, the teams and all results are invented.</p>
+<div class="t"><table><tr><th>File
+</th><th>Rows
+</th><th>Comes from
+</th><th>Holds
+</th></tr>
+<tr><td><code>s02-directory.csv</code>
+</td><td>100
+</td><td>The directory, in which Windows computers of the bank have an account
+</td><td>One row for each computer account
+</td></tr>
+<tr><td><code>s02-agent.csv</code>
+</td><td>52
+</td><td>The console of the endpoint agent, a security program on the bank's own Windows servers
+</td><td>One row for each installation of the agent
+</td></tr>
+<tr><td><code>s02-scanner.csv</code>
+</td><td>140
+</td><td>The scanner, its full scans of December. The search for new addresses and the short checks after an update are not in it
+</td><td>One row for each address that answered, with its latest scan
+</td></tr>
+<tr><td><code>s02-purchases.csv</code>
+</td><td>146
+</td><td>The purchase records of the finance department, called the register below
+</td><td>One row for each machine that was bought
+</td></tr>
+</table></div>
+<h3 id="the-columns">The columns</h3>
+<div class="t"><table><tr><th>File
+</th><th>Column
+</th><th>Letter
+</th><th>Meaning
+</th></tr>
+<tr><td>directory
+</td><td><code>computer_name</code>
+</td><td>A
+</td><td>Name of the account
+</td></tr>
+<tr><td>
+</td><td><code>operating_system</code>
+</td><td>B
+</td><td>What the computer told the directory
+</td></tr>
+<tr><td>
+</td><td><code>last_sign_in</code>
+</td><td>C
+</td><td>Last day on which the directory noted a sign-in by this computer. It can be up to 14 days behind
+</td></tr>
+<tr><td>
+</td><td><code>account</code>
+</td><td>D
+</td><td>enabled or disabled
+</td></tr>
+<tr><td>
+</td><td><code>managed_by</code>
+</td><td>E
+</td><td>The department that answers for the service. Service owners check this field every quarter
+</td></tr>
+<tr><td>agent
+</td><td><code>device_name</code>
+</td><td>A
+</td><td>Name that the computer gives itself
+</td></tr>
+<tr><td>
+</td><td><code>serial_number</code>
+</td><td>B
+</td><td>A number that belongs to one machine. In this bank a real one starts with SN-
+</td></tr>
+<tr><td>
+</td><td><code>operating_system</code>
+</td><td>C
+</td><td>What the agent read
+</td></tr>
+<tr><td>
+</td><td><code>last_contact</code>
+</td><td>D
+</td><td>Last day on which the agent spoke to the console
+</td></tr>
+<tr><td>scanner
+</td><td><code>address</code>
+</td><td>A
+</td><td>Address that answered
+</td></tr>
+<tr><td>
+</td><td><code>dns_name</code>
+</td><td>B
+</td><td>Name for this address in the bank's address book of names, the DNS
+</td></tr>
+<tr><td>
+</td><td><code>serial_number</code>
+</td><td>C
+</td><td>Read from the machine, only if the scan could log in
+</td></tr>
+<tr><td>
+</td><td><code>operating_system</code>
+</td><td>D
+</td><td>Read from the machine, or guessed and marked "likely (no login)"
+</td></tr>
+<tr><td>
+</td><td><code>login</code>
+</td><td>E
+</td><td>yes if the scan could log in
+</td></tr>
+<tr><td>
+</td><td><code>scan</code>
+</td><td>F
+</td><td>Number of the scan
+</td></tr>
+<tr><td>
+</td><td><code>last_scanned</code>
+</td><td>G
+</td><td>Day of the latest scan that got an answer
+</td></tr>
+<tr><td>
+</td><td><code>services_seen</code>
+</td><td>H
+</td><td>Filled only if the scan could not log in: what the network services say about themselves
+</td></tr>
+<tr><td>purchases
+</td><td><code>asset_tag</code>
+</td><td>A
+</td><td>Number of the row in the register
+</td></tr>
+<tr><td>
+</td><td><code>item</code>
+</td><td>B
+</td><td>What was bought
+</td></tr>
+<tr><td>
+</td><td><code>serial_number</code>
+</td><td>C
+</td><td>From the delivery papers
+</td></tr>
+<tr><td>
+</td><td><code>name_noted</code>
+</td><td>D
+</td><td>Computer name, typed by hand. Empty for network devices
+</td></tr>
+<tr><td>
+</td><td><code>paid_by</code>
+</td><td>E
+</td><td>The department that pays for the machine today
+</td></tr>
+<tr><td>
+</td><td><code>network_plan</code>
+</td><td>F
+</td><td>Where the buyer planned to use it: internal or internet
+</td></tr>
+<tr><td>
+</td><td><code>status</code>
+</td><td>G
+</td><td>in use or disposed
+</td></tr>
+<tr><td>
+</td><td><code>disposed_on</code>
+</td><td>H
+</td><td>Day on which finance closed the line
+</td></tr>
+</table></div>
+<p><strong>Words in the files</strong></p>
+<div class="t"><table><tr><th>Word
+</th><th>Meaning
+</th></tr>
+<tr><td><code>GMB-LEG</code>
+</td><td>LEG stands for legacy: an old server that stands alone and never joined the domain
+</td></tr>
+<tr><td>SSH
+</td><td>The usual way to sign in to a Linux server over the network
+</td></tr>
+<tr><td>VPN gateway
+</td><td>The device through which staff connect to the bank's network from outside
+</td></tr>
+<tr><td>Web proxy
+</td><td>The device through which the bank's computers open web pages
+</td></tr>
+<tr><td>EDR console
+</td><td>The system to which the endpoint agents report
+</td></tr>
+</table></div>
+<h3 id="the-banks-rules-for-the-list">The bank's rules for the list</h3>
+<p>These rules are the choices of this bank. Use them in this lab, also where you would choose another way. You can say so in your answer.</p>
+<p><strong>Rule 1. What is on the list?</strong> A machine is on the list if the directory, the agent or the scanner saw it on or after <strong>1 December 2026</strong>. The register alone never puts a machine on the list, and it never takes one off. Paper shows what somebody bought or closed, and not what is running.</p>
+<p><strong>Rule 2. What is one machine?</strong> Two rows with the same real serial number are the same machine, also if the names differ. Use the name that the machine itself gave most recently, in the agent or at its sign-in to the directory. A machine with two addresses is still one machine.</p>
+<p><strong>Rule 3. Which source wins?</strong></p>
+<div class="t"><table><tr><th>Fact
+</th><th>First
+</th><th>Then
+</th><th>Why
+</th></tr>
+<tr><td>Operating system
+</td><td>A scan with login
+</td><td>The agent, if it made contact in December; then the directory, if it noted a sign-in in December; then a scan without login, marked "likely"
+</td><td>A fresh reading from the machine itself comes first. A guess from outside comes last
+</td></tr>
+<tr><td>Owner
+</td><td><code>managed_by</code>
+</td><td><code>paid_by</code>
+</td><td>Owners check the first field every quarter. The second says only who pays
+</td></tr>
+<tr><td>Address
+</td><td>The scanner
+</td><td>none
+</td><td>The address answered there
+</td></tr>
+<tr><td>Exposure
+</td><td>The test from outside
+</td><td>none
+</td><td>The register holds only the plan of the buyer
+</td></tr>
+</table></div>
+<p><strong>Rule 4. Who answers for it?</strong> The owner is one of these departments: IT Infrastructure, IT Service Desk, IT Collaboration, Security Engineering, Payments IT, Branch IT, Digital Channels, Core Banking IT, Card Services IT, Network Team. If <code>managed_by</code> is empty, or holds a name that is not in this list, the head of the department that pays is the owner. If nobody pays, IT Infrastructure is the temporary owner for 30 days, counted from 31 December 2026. If no other owner is found by then, the host is switched off.</p>
+<p><strong>Rule 5. How important is it?</strong> Take the highest rating whose test is met. Judge the facts, and not the words of the owner. If several machines do the same job together, rate the job.</p>
+<p>A <strong>main function</strong> is the work of a whole branch, or a service that customers or all departments need. It <em>stops</em> if nobody can do it in another way on the same day.</p>
+<div class="t"><table><tr><th>Rating
+</th><th>Test
+</th></tr>
+<tr><td>Critical
+</td><td>The bank cannot serve customers or pay within 4 hours without it, <strong>or</strong> it controls access to everything else
+</td></tr>
+<tr><td>High
+</td><td>A main function stops within a day, <strong>or</strong> it holds confidential records
+</td></tr>
+<tr><td>Medium
+</td><td>One team is slowed
+</td></tr>
+<tr><td>Low
+</td><td>Little effect for a week
+</td></tr>
+<tr><td>not rated
+</td><td>Nobody could answer yet
+</td></tr>
+</table></div>
+<p><strong>Rule 6. Who can reach it?</strong> <code>internet</code> if any service on the host answers an outside address, directly or through a shared address. Otherwise <code>internal</code>.</p>
+<p><strong>Rule 7. What is coverage?</strong> The hosts on the list that a source also shows, divided by all hosts on the list that the source should show. The directory, the agent and the scanner "show" a host if they saw it on or after 1 December 2026. The register shows a host if it has a line for it.</p>
+<div class="t"><table><tr><th>Source
+</th><th>Should show
+</th></tr>
+<tr><td>Directory
+</td><td>Every Windows computer that has joined the domain: all hosts with a name that starts with <code>GMB-</code>, except <code>GMB-LEG</code>
+</td></tr>
+<tr><td>Agent
+</td><td>The same, without the branch workstations (<code>GMB-WKS</code>), for which the bank bought no agent here
+</td></tr>
+<tr><td>Scanner
+</td><td>Every host
+</td></tr>
+<tr><td>Register
+</td><td>Every host
+</td></tr>
+</table></div>
+<h3 id="what-answers-from-outside">What answers from outside</h3>
+<p>On Monday 28 December 2026 the network team tried these public addresses from a connection outside the bank. The team added where each address leads.</p>
+<div class="t"><table><tr><th>Public address
+</th><th>Did a service answer?
+</th><th>Where the traffic goes
+</th></tr>
+<tr><td>203.0.113.10 and .11
+</td><td>No, neither
+</td><td>Used only by outgoing traffic of the web proxies, 10.10.6.21 and .22
+</td></tr>
+<tr><td>203.0.113.12
+</td><td>Yes, web pages
+</td><td>Shared by 172.16.20.11 to 172.16.20.34
+</td></tr>
+<tr><td>203.0.113.13
+</td><td>Yes, a sign-in page
+</td><td>Shared by 172.16.21.21 and .22
+</td></tr>
+<tr><td>203.0.113.14
+</td><td>Yes, file transfer
+</td><td>Shared by 172.16.21.11 and .12
+</td></tr>
+<tr><td>203.0.113.15
+</td><td>Yes, remote desktop
+</td><td>10.10.0.30
+</td></tr>
+<tr><td>203.0.113.16 and .17
+</td><td>Yes, both
+</td><td>The firewalls themselves, 172.16.21.31 and .32
+</td></tr>
+<tr><td>203.0.113.18
+</td><td>No
+</td><td>10.10.2.47, by a rule from an old test
+</td></tr>
+<tr><td>203.0.113.58
+</td><td>Yes, a management page
+</td><td>The router at 10.60.13.1
+</td></tr>
+</table></div>
+<h3 id="when-support-ends">When support ends</h3>
+<div class="t"><table><tr><th>System
+</th><th>Support ends
+</th></tr>
+<tr><td>Windows Server 2016
+</td><td>12 January 2027
+</td></tr>
+<tr><td>Windows Server 2019
+</td><td>9 January 2029
+</td></tr>
+<tr><td>Windows Server 2022
+</td><td>14 October 2031
+</td></tr>
+<tr><td>Windows 11 24H2 Enterprise
+</td><td>12 October 2027
+</td></tr>
+<tr><td>Windows 11 24H2 Pro
+</td><td>13 October 2026
+</td></tr>
+<tr><td>Ubuntu 20.04 LTS
+</td><td>May 2025
+</td></tr>
+<tr><td>Ubuntu 22.04 LTS
+</td><td>May 2027
+</td></tr>
+<tr><td>Ubuntu 24.04 LTS
+</td><td>May 2029
+</td></tr>
+<tr><td>Debian 12
+</td><td>30 June 2028 (long-term support, by a separate group; full support ended on 11 July 2026)
+</td></tr>
+<tr><td>Red Hat Enterprise Linux 8
+</td><td>31 May 2029 (approximate)
+</td></tr>
+<tr><td>Red Hat Enterprise Linux 9
+</td><td>31 May 2032 (approximate)
+</td></tr>
+<tr><td>Branch router, model BR-2 (invented)
+</td><td>30 September 2026
+</td></tr>
+<tr><td>VPN gateways, firewalls, web proxies, EDR console
+</td><td>Still supported; no date given
+</td></tr>
+</table></div>
+<p><strong>The bank uses the long-term support date for Debian</strong>, and it has bought no paid extension of support. The dates of real products are those published in December 2026.</p>
+<h3 id="what-the-owners-say">What the owners say</h3>
+<p>You asked eight owners what happens if their host stops, and what is on it.</p>
+<div class="t"><table><tr><th>Host
+</th><th>Answer
+</th></tr>
+<tr><td>GMB-CA01
+</td><td>"It makes the certificates with which our servers and staff prove who they are. If it stops, nobody notices for two days, because the old ones still work. Whoever controls it can make a certificate in any name."
+</td></tr>
+<tr><td>GMB-SQL04
+</td><td>"Scanned loan contracts of our customers, with their salaries. If it stops, the loan officers write on paper and type it in later. Loans go on all week."
+</td></tr>
+<tr><td>GMB-MAIL01
+</td><td>"This server is absolutely critical! It sends automatic messages from some programs to our staff. No customer data. When it stopped in May, the messages left one day late, and my team sent a few reminders by hand."
+</td></tr>
+<tr><td>GMB-PRN02
+</td><td>"It is the second of two print servers. Both print servers do the same job. In August both were off for nine days. Everybody printed directly on the printer in the room, and one person asked about it."
+</td></tr>
+<tr><td>sftp-02
+</td><td>"Companies send us their salary files here, with names and amounts. Both servers of the pair do the same job. If the job stops, we cannot take new files that day. Payments that we already have go on."
+</td></tr>
+<tr><td>web-21
+</td><td>"One of the 24 web servers of internet banking. If only this one stops, customers notice nothing. If internet banking stops, they cannot see their accounts or pay."
+</td></tr>
+<tr><td>GMB-RDS01
+</td><td>"Support staff open a desktop here from home. If it stops, no branch or office gets IT support that day. Counters and payments go on."
+</td></tr>
+<tr><td>br-rtr-13
+</td><td>"It connects branch 13. If it stops, the counters there close within the hour, and the branch cannot work until it is back. Customers can go to another branch or use internet banking."
+</td></tr>
+</table></div>
+<h2 id="tasks">Tasks</h2>
+<h3 id="task-1-prepare-the-workbook">Task 1. Prepare the workbook</h3>
+<ol><li>Make a new workbook, for example <code>lab02.xlsx</code>. Import each CSV file into its own sheet. In Excel use "Data", then "From Text/CSV". In LibreOffice Calc use "Sheet", then "Insert Sheet from File". Choose the <strong>comma</strong> as the separator. The headings must be in row 1.
+</li>
+<li>Name the sheets <code>directory</code>, <code>agent</code>, <code>scanner</code> and <code>purchases</code>. Excel gives a new sheet a name of its own, so rename it. It may also turn the rows into a table and fill a new column by itself. Both do no harm.
+</li>
+<li><strong>Do not save over the CSV files.</strong> Your spreadsheet may show dates in your local format, and a saved CSV would keep the changed form.
+</li>
+</ol>
+<p>If your spreadsheet uses semicolons between the parts of a formula, replace each comma in the formulas below with a semicolon. If a formula shows an error after you copy it from this page, type the quotation marks again: some programs change them into curly ones.</p>
+<p><strong>Check that dates are dates.</strong> Type each formula into an empty cell far to the right on its sheet, for example Z1:</p>
+<div class="t"><table><tr><th>Sheet
+</th><th>Formula
+</th><th>Result
+</th></tr>
+<tr><td>directory
+</td><td><code>=COUNT(C2:C101)</code>
+</td><td>100
+</td></tr>
+<tr><td>agent
+</td><td><code>=COUNT(D2:D53)</code>
+</td><td>52
+</td></tr>
+<tr><td>scanner
+</td><td><code>=COUNT(G2:G141)</code>
+</td><td>140
+</td></tr>
+</table></div>
+<p>If you get 0, the dates were read as text. Import the file again and choose the type "Date (YMD)" for this column.</p>
+<p><strong>Do not sort any sheet in this lab.</strong> Some formulas count from the top. Use filters.</p>
+<h3 id="task-2-give-every-row-a-clean-name">Task 2. Give every row a clean name</h3>
+<p>The same name is written in several ways. Add one column to each sheet. Type the heading in row 1 and the formula in row 2, and copy the formula down to the last row.</p>
+<div class="t"><table><tr><th>Sheet
+</th><th>Column
+</th><th>Heading
+</th><th>Formula in row 2
+</th></tr>
+<tr><td>directory
+</td><td>F
+</td><td><code>key</code>
+</td><td><code>=UPPER(SUBSTITUTE(SUBSTITUTE(A2,"_","-")," ",""))</code>
+</td></tr>
+<tr><td>agent
+</td><td>E
+</td><td><code>key</code>
+</td><td><code>=UPPER(SUBSTITUTE(SUBSTITUTE(A2,"_","-")," ",""))</code>
+</td></tr>
+<tr><td>scanner
+</td><td>I
+</td><td><code>key</code>
+</td><td><code>=IF(B2="",C2,UPPER(LEFT(B2,FIND(".",B2&amp;".")-1)))</code>
+</td></tr>
+<tr><td>purchases
+</td><td>I
+</td><td><code>key</code>
+</td><td><code>=IF(D2="",C2,UPPER(SUBSTITUTE(SUBSTITUTE(D2,"_","-")," ","")))</code>
+</td></tr>
+</table></div>
+<p>The formulas write everything in capital letters, turn an underscore into a hyphen, remove spaces and cut off the part after the first point. A row without a name takes its serial number as its key.</p>
+<p>Now make a fifth sheet with the name <code>all</code>, with the headings <code>source</code>, <code>key</code> and <code>serial</code> in A1 to C1. Copy the rows of the four sheets into it, one block below the other: the word <code>directory</code>, <code>agent</code>, <code>scanner</code> or <code>purchases</code> in A, the key in B, the serial number in C (empty for the directory). Paste with "Paste special", then "Values". Add two columns and copy them down to row 439:</p>
+<div class="t"><table><tr><th>Column
+</th><th>Heading
+</th><th>Formula in row 2
+</th><th>What it does
+</th></tr>
+<tr><td>D
+</td><td><code>first</code>
+</td><td><code>=IF(COUNTIF(B$2:B2,B2)=1,1,0)</code>
+</td><td>1 the first time a key appears
+</td></tr>
+<tr><td>E
+</td><td><code>look</code>
+</td><td><code>=IF(C2="",0,IF(COUNTIF(C$2:C$439,C2)&gt;COUNTIFS(C$2:C$439,C2,B$2:B$439,B2),1,0))</code>
+</td><td>1 if this serial number also stands beside another key
+</td></tr>
+</table></div>
+<p><strong>Checkpoint.</strong> The sheet <code>all</code> has 438 rows under the headings, and <code>=SUM(D2:D439)</code> gives <strong>167 different keys</strong>. If you have another number, look first at the last row of each block. This is a number of names. It is not yet a number of machines.</p>
+<h3 id="task-3-find-the-machines-with-two-names">Task 3. Find the machines with two names</h3>
+<ol><li>Filter the sheet <code>all</code> for <code>look</code> = 1. Compare the rows with the same serial number, and look at the full rows on their own sheets. Decide by Rule 2: is this one machine, and which name stays?
+</li>
+<li>Filter for keys that start with <code>SN-</code>. These rows had no name. Some already have an answer from step 1. For the network devices in the register, find the host on the sheet <code>scanner</code> by the kind of device. If several devices of one kind exist, take them in any order: the files cannot show which serial number belongs to which of them, so every order gets full marks. Write a line only for a host that you have found.
+</li>
+<li>Make a sheet <code>other_names</code> with the headings <code>other_name</code>, <code>host</code> and <code>reason</code> in A1 to C1. Write one line for each key that must disappear: the key in A, the name that stays in B (in capital letters), your reason in C.
+</li>
+<li>Add a column to each of the four source sheets and copy it down. It replaces each other name by the right one:
+</li>
+</ol>
+<div class="t"><table><tr><th>Sheet
+</th><th>Column
+</th><th>Heading
+</th><th>Formula in row 2
+</th></tr>
+<tr><td>directory
+</td><td>G
+</td><td><code>host</code>
+</td><td><code>=IFERROR(VLOOKUP(F2,other_names!A$2:B$40,2,FALSE),F2)</code>
+</td></tr>
+<tr><td>agent
+</td><td>F
+</td><td><code>host</code>
+</td><td><code>=IFERROR(VLOOKUP(E2,other_names!A$2:B$40,2,FALSE),E2)</code>
+</td></tr>
+<tr><td>scanner
+</td><td>J
+</td><td><code>host</code>
+</td><td><code>=IFERROR(VLOOKUP(I2,other_names!A$2:B$40,2,FALSE),I2)</code>
+</td></tr>
+<tr><td>purchases
+</td><td>J
+</td><td><code>host</code>
+</td><td><code>=IFERROR(VLOOKUP(I2,other_names!A$2:B$40,2,FALSE),I2)</code>
+</td></tr>
+</table></div>
+<ol start="5"><li>Now check your work. Add three columns to the sheet <code>all</code>, and copy them down to row 439. The column <code>look</code> in step 1 finds one number with two names. The last column here finds the opposite, one name with two numbers.
+</li>
+</ol>
+<div class="t"><table><tr><th>Column
+</th><th>Heading
+</th><th>Formula in row 2
+</th><th>What it does
+</th></tr>
+<tr><td>F
+</td><td><code>host</code>
+</td><td><code>=IFERROR(VLOOKUP(B2,other_names!A$2:B$40,2,FALSE),B2)</code>
+</td><td>The name after your work
+</td></tr>
+<tr><td>G
+</td><td><code>two_names</code>
+</td><td><code>=IF(LEFT(C2,3)="SN-",IF(COUNTIF(C$2:C$439,C2)&gt;COUNTIFS(C$2:C$439,C2,F$2:F$439,F2),1,0),0)</code>
+</td><td>1 if this real serial number still stands beside two hosts
+</td></tr>
+<tr><td>H
+</td><td><code>two_numbers</code>
+</td><td><code>=IF(LEFT(C2,3)="SN-",IF(COUNTIFS(F$2:F$439,F2,C$2:C$439,"SN-*")&gt;COUNTIFS(F$2:F$439,F2,C$2:C$439,C2),1,0),0)</code>
+</td><td>1 if this host has two different real serial numbers
+</td></tr>
+</table></div>
+<p><strong>Checkpoint.</strong> <code>=SUM(G2:G439)</code> must give <strong>0</strong>. If it does not, filter for <code>two_names</code> = 1: a line is missing in <code>other_names</code>, or a name in it is not written exactly as in column B. Then filter for <code>two_numbers</code> = 1. There can be two reasons for such a host. You joined two machines that are not one, or a machine was replaced and its name was used again. Read the full rows, and decide which reason is true.</p>
+<h3 id="task-4-decide-what-is-on-the-list">Task 4. Decide what is on the list</h3>
+<p>Make a sheet <code>list</code>. Filter the sheet <code>all</code> for <code>first</code> = 1, copy the column <code>key</code> and paste it as values into A2 of <code>list</code>. You should have 167 rows, down to row 168. Write the heading <code>host</code> in A1. Then add:</p>
+<div class="t"><table><tr><th>Column
+</th><th>Heading
+</th><th>Formula in row 2
+</th></tr>
+<tr><td>B
+</td><td><code>other</code>
+</td><td><code>=COUNTIF(other_names!A$2:A$40,A2)</code>
+</td></tr>
+<tr><td>C
+</td><td><code>directory</code>
+</td><td><code>=COUNTIFS(directory!G$2:G$101,A2,directory!C$2:C$101,"&gt;="&amp;DATE(2026,12,1))</code>
+</td></tr>
+<tr><td>D
+</td><td><code>agent</code>
+</td><td><code>=COUNTIFS(agent!F$2:F$53,A2,agent!D$2:D$53,"&gt;="&amp;DATE(2026,12,1))</code>
+</td></tr>
+<tr><td>E
+</td><td><code>scanner</code>
+</td><td><code>=COUNTIFS(scanner!J$2:J$141,A2,scanner!G$2:G$141,"&gt;="&amp;DATE(2026,12,1))</code>
+</td></tr>
+<tr><td>F
+</td><td><code>register</code>
+</td><td><code>=COUNTIF(purchases!J$2:J$147,A2)</code>
+</td></tr>
+<tr><td>G
+</td><td><code>on_list</code>
+</td><td><code>=IF(AND(B2=0,C2+D2+E2&gt;0),1,0)</code>
+</td></tr>
+</table></div>
+<p><code>=SUM(G2:G168)</code> counts the hosts on the list.</p>
+<p>Then filter for <code>other</code> = 0 and <code>on_list</code> = 0. These machines stand in at least one export, and nobody saw them in December. Read their rows on the source sheets and divide them into two groups:</p>
+<ul><li><strong>retired:</strong> the register says that the machine was disposed of, so the silence is explained;
+</li>
+<li><strong>to confirm:</strong> nothing explains the silence. Write down which team you ask, and what.
+</li>
+</ul>
+<p><strong>This is a good place to stop.</strong> Save the workbook, and write Part 1 of your answer.</p>
+<h3 id="task-5-choose-between-the-sources">Task 5. Choose between the sources</h3>
+<p>Add three helper columns. They keep a host name only where the row may be used under Rule 3:</p>
+<div class="t"><table><tr><th>Sheet
+</th><th>Column
+</th><th>Heading
+</th><th>Formula in row 2
+</th></tr>
+<tr><td>directory
+</td><td>H
+</td><td><code>fresh</code>
+</td><td><code>=IF(C2&gt;=DATE(2026,12,1),G2,"")</code>
+</td></tr>
+<tr><td>agent
+</td><td>G
+</td><td><code>fresh</code>
+</td><td><code>=IF(D2&gt;=DATE(2026,12,1),F2,"")</code>
+</td></tr>
+<tr><td>scanner
+</td><td>K
+</td><td><code>with_login</code>
+</td><td><code>=IF(E2="yes",J2,"")</code>
+</td></tr>
+</table></div>
+<p>Then add to the sheet <code>list</code>:</p>
+<div class="t"><table><tr><th>Column
+</th><th>Heading
+</th><th>Formula in row 2
+</th></tr>
+<tr><td>H
+</td><td><code>os</code>
+</td><td><code>=IFERROR(INDEX(scanner!D$2:D$141,MATCH(A2,scanner!K$2:K$141,0)),IFERROR(INDEX(agent!C$2:C$53,MATCH(A2,agent!G$2:G$53,0)),IFERROR(INDEX(directory!B$2:B$101,MATCH(A2,directory!H$2:H$101,0)),IFERROR(INDEX(scanner!D$2:D$141,MATCH(A2,scanner!J$2:J$141,0)),""))))</code>
+</td></tr>
+<tr><td>I
+</td><td><code>managed_by</code>
+</td><td><code>=IFERROR(INDEX(directory!E$2:E$101,MATCH(A2,directory!G$2:G$101,0))&amp;"","")</code>
+</td></tr>
+<tr><td>J
+</td><td><code>paid_by</code>
+</td><td><code>=IFERROR(INDEX(purchases!E$2:E$147,MATCH(A2,purchases!J$2:J$147,0))&amp;"","")</code>
+</td></tr>
+<tr><td>K
+</td><td><code>owner</code>
+</td><td><code>=IF(I2&lt;&gt;"",I2,J2)</code>
+</td></tr>
+</table></div>
+<p>Now settle these six cases. For each one, write what the sources say, what you put on the list, and why:</p>
+<ol><li><code>GMB-PRN02</code>: is it on the list?
+</li>
+<li><code>GMB-SQL05</code>: which operating system?
+</li>
+<li><code>GMB-BKP03</code>: the register has two lines. Is it on the list, and how many machines is it today?
+</li>
+<li><code>GMB-JMP03</code>: is it on the list, and which operating system?
+</li>
+<li><code>GMB-WKS-B13-015</code>: which edition of Windows 11, Pro or Enterprise?
+</li>
+<li><code>GMB-APP03</code> and <code>GMB-APP04</code>: one machine or two?
+</li>
+</ol>
+<h3 id="task-6-rate-importance-and-exposure">Task 6. Rate importance and exposure</h3>
+<ol><li>Add two columns to the sheet <code>list</code>:
+</li>
+</ol>
+<div class="t"><table><tr><th>Column
+</th><th>Heading
+</th><th>Formula in row 2
+</th></tr>
+<tr><td>L
+</td><td><code>address</code>
+</td><td><code>=IFERROR(INDEX(scanner!A$2:A$141,MATCH(A2,scanner!J$2:J$141,0)),"")</code>
+</td></tr>
+<tr><td>M
+</td><td><code>network_plan</code>
+</td><td><code>=IFERROR(INDEX(purchases!F$2:F$147,MATCH(A2,purchases!J$2:J$147,0)),"")</code>
+</td></tr>
+</table></div>
+<ol start="2"><li>Add a column N with the heading <code>exposure</code> and fill it by hand. Use the table "What answers from outside" and Rule 6. Write <code>internet</code> or <code>internal</code> for each host with <code>on_list</code> = 1. The quick way: write <code>internal</code> in N2 and copy it down. Then filter by <code>address</code> and change the hosts that the table names.
+</li>
+<li>Count the internet-facing hosts on the list. Then compare the columns <code>network_plan</code> and <code>exposure</code>. For which hosts is the register wrong, and in which direction? An empty cell in <code>network_plan</code> means that the register has no line for this host. It says nothing, so do not count it as wrong.
+</li>
+<li>Rate the eight hosts under "What the owners say" by Rule 5, and give the exposure of each one. Name the test that decided.
+</li>
+</ol>
+<h3 id="task-7-find-an-owner-and-look-at-the-end-of-support">Task 7. Find an owner and look at the end of support</h3>
+<ol><li>Filter the sheet <code>list</code> for <code>on_list</code> = 1 and look at all the different values in <code>owner</code>. Find each host whose value is empty or is not in the list of departments in Rule 4. For each one, name the owner by Rule 4. If the formula has taken a department from <code>paid_by</code>, the host has an owner and does not belong here.
+</li>
+<li>For each host with a <strong>temporary</strong> owner, write: until which date, what the export shows about it, whom you ask first and why, and what you propose for the host. If the export gives no sign of a department, name a team that can find out more, such as the network team or the team that runs the platform for virtual machines.
+</li>
+<li>Which hosts on the list run a system whose support has already ended on 31 December 2026? Which systems lose support in the 90 days after that day, so by 31 March 2027? Give the number of hosts for each system, and name one action for each. The scanner does not know the model of a network device. The register does, in <code>item</code>.
+</li>
+</ol>
+<p>First open the filter list of the column <code>os</code> and read all the values. Then count. This formula, for example, counts the hosts on the list with Debian 12:</p>
+<p><code>=COUNTIFS(list!G$2:G$168,1,list!H$2:H$168,"Debian 12*")</code></p>
+<p>Keep the star before the last quotation mark. It means "and any text after this". Some values end with ", likely (no login)", and without the star the formula gives 0 for them.</p>
+<h3 id="task-8-measure-the-coverage">Task 8. Measure the coverage</h3>
+<ol><li>Add two columns to the sheet <code>list</code>:
+</li>
+</ol>
+<div class="t"><table><tr><th>Column
+</th><th>Heading
+</th><th>Formula in row 2
+</th><th>What it does
+</th></tr>
+<tr><td>O
+</td><td><code>should_directory</code>
+</td><td><code>=IF(AND(G2=1,LEFT(A2,4)="GMB-",LEFT(A2,7)&lt;&gt;"GMB-LEG"),1,0)</code>
+</td><td>1 if the directory should show it
+</td></tr>
+<tr><td>P
+</td><td><code>should_agent</code>
+</td><td><code>=IF(AND(O2=1,LEFT(A2,7)&lt;&gt;"GMB-WKS"),1,0)</code>
+</td><td>1 if the agent should show it
+</td></tr>
+</table></div>
+<ol start="2"><li>For each source, count the hosts that it should show and those that it does show. For the directory, <code>=SUM(O2:O168)</code> and <code>=COUNTIFS(O2:O168,1,C2:C168,"&gt;0")</code> give the two numbers. For the agent use the columns P and D. For the scanner use G and E, and for the register G and F.
+</li>
+<li>Write each coverage as a division and as a percentage with one decimal. Your spreadsheet may show a comma in place of the decimal point. Both are accepted.
+</li>
+<li>Name every host that the agent should show and does not. Give the reason that the export shows for each: no row at all, or an old one.
+</li>
+<li>Now look at the hosts that the directory or the scanner should show and does not. Which are the most important ones, and why?
+</li>
+<li>Which hosts does only <strong>one</strong> of the four sources show?
+</li>
+<li>Why is it wrong to divide the number of <strong>rows</strong> in an export by the number of hosts? Give one example from the files. And what can none of your four percentages tell the bank?
+</li>
+</ol>
+<h2 id="what-to-submit">What to submit</h2>
+<p>Submit the lab of this session before you open the next session. Later sessions show results of earlier labs.</p>
+<p>Copy the template from "Lab 02 deliverable" into your answer and fill in every line. It has five parts:</p>
+<ol><li>The list, from Tasks 2 to 4.
+</li>
+<li>The six cases, from Task 5.
+</li>
+<li>Importance and exposure, from Task 6.
+</li>
+<li>Owners and end of support, from Task 7.
+</li>
+<li>Coverage, from Task 8.
+</li>
+</ol>
+<p>One answer holds at most 20,000 characters, counting spaces and line ends, and no attachment. Keep yours under 18,000. Do not paste the whole list, and do not submit the workbook.</p>
+<h2 id="references">References</h2>
+<ul><li><em>Windows Server release information</em>, Microsoft: <a href="https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info">https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info</a>
+</li>
+<li><em>Windows 11 release information</em>, Microsoft: <a href="https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information">https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information</a>
+</li>
+<li><em>The Ubuntu lifecycle and release cadence</em>, Canonical: <a href="https://ubuntu.com/about/release-cycle">https://ubuntu.com/about/release-cycle</a>
+</li>
+<li><em>Debian Releases</em>, Debian: <a href="https://www.debian.org/releases/">https://www.debian.org/releases/</a>
+</li>
+<li><em>Red Hat Enterprise Linux Life Cycle</em>, Red Hat: <a href="https://access.redhat.com/support/policy/updates/errata">https://access.redhat.com/support/policy/updates/errata</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S02-L05.html">← S02-L05 — How much do you really see?</a><a href="S03-L01.html">S03-L01 — Four ways to look at a host →</a></nav></main></body></html>

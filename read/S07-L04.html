@@ -1,0 +1,358 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S07-L04 — When &quot;Installed&quot; is not true | VG 101</title><meta name="description" content="Session 07: Patching Windows, Linux and other software"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/07-patching-windows-linux-and-other-software/S07-L04-when-installed-is-not-true.md">View on GitHub</a></div></div><main><p class="ses">Session 07: Patching Windows, Linux and other software</p><h1>S07-L04 — When &quot;Installed&quot; is not true</h1><h2 id="overview">Overview</h2>
+<p>A report says 94 per cent, and the scanner disagrees. In this lesson you learn to take such a number apart: what it counted, what it left out, and what really happened on each computer. Then you find the cause of a failed installation before you press "install" again.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S07-O4</strong> Diagnose failed and falsely reported installs
+</li>
+</ul>
+<h2 id="1-forty-five-of-forty-eight">1. Forty-five of forty-eight</h2>
+<p>Harbour College is a fictional college with 60 Windows servers. On Friday the patch console prints: "Installed: 45 of 48, 94 per cent." The head of IT is pleased and wants to send it to the college board.</p>
+<p>You ask for one hour. A colleague signs in to all 60 servers and reads which update each one really runs. This is the result:</p>
+<div class="t"><table><tr><th>Group on the console
+</th><th>Servers
+</th><th>Run the new update
+</th><th>Run the old one
+</th><th>Could not be read
+</th></tr>
+<tr><td>Installed
+</td><td>45
+</td><td>38
+</td><td>6
+</td><td>1
+</td></tr>
+<tr><td>Failed
+</td><td>3
+</td><td>1
+</td><td>2
+</td><td>0
+</td></tr>
+<tr><td>No contact for three weeks
+</td><td>5
+</td><td>2
+</td><td>3
+</td><td>0
+</td></tr>
+<tr><td>Not on the console at all
+</td><td>7
+</td><td>0
+</td><td>7
+</td><td>0
+</td></tr>
+<tr><td><strong>Together</strong>
+</td><td><strong>60</strong>
+</td><td><strong>41</strong>
+</td><td><strong>18</strong>
+</td><td><strong>1</strong>
+</td></tr>
+</table></div>
+<p>What do you tell the head of IT? Work out two numbers first: the share that surely runs the update, and the highest share that is possible.</p>
+<p>41 of 60 is 68.3 per cent. If the one unread server is also good, it is 42 of 60, or 70 per cent. So the honest sentence is: "Between 68 and 70 per cent of our servers run the update. We know which 18 do not."</p>
+<p>Notice three things in the table.</p>
+<ul><li>The arithmetic of the console is right. 45 divided by 48 is 94 per cent. The number is a true answer to a small question.
+</li>
+<li>Twelve servers are missing from the 48. Nobody hid them. The console counts only what speaks to it.
+</li>
+<li>The console is wrong in <em>both</em> directions. One "failed" server and two silent ones run the new update. So "a bit too optimistic" is not a diagnosis. You must look at each group.
+</li>
+</ul>
+<p>The rest of this lesson is about the two parts of this work: taking the number apart, and finding the cause behind each line.</p>
+<h2 id="2-take-a-percentage-apart">2. Take a percentage apart</h2>
+<p>A percentage is a small fraction that has lost its two numbers. The number above the line is what was counted as good. The number below the line is what was counted at all; it is called the <strong>denominator</strong>. Ask for both, and then ask three questions.</p>
+<p><strong>Who is in the denominator?</strong> All the servers of the college, or those on the console, or those that answered this week? Each choice can be useful. But the sentence must say it. "94 per cent of the servers that contacted the console in the last three weeks" is honest. "94 per cent of our servers" is not.</p>
+<p><strong>What makes a server count as good?</strong> In many consoles it is the <strong>exit code</strong>, the number with which the installation program ends. On Windows, 0 means success. The code 3010 also belongs to success: Microsoft's text says that a restart is required to complete the installation, and then "This message indicates success". So a console that follows this text writes "Installed" for a server that still runs the old update.</p>
+<p><strong>What happens to a server that says nothing?</strong> Some tools keep its last state for months. Some drop it after some days, and the percentage <em>rises</em> because a sick server has left. This is the strangest effect of all: the worse the contact, the better the number.</p>
+<h3 id="three-states-in-place-of-two">Three states in place of two</h3>
+<p>"Patched" and "not patched" are not enough for an honest table. Use three states:</p>
+<ul><li><strong>Proved:</strong> evidence read on the server shows that the update is in use.
+</li>
+<li><strong>Missing:</strong> a fact shows that it is not in use.
+</li>
+<li><strong>Unknown:</strong> no fact decides.
+</li>
+</ul>
+<p>Only the first state goes above the line. All three go below it. And the unknown ones give you the second number: the highest share that is possible. Two numbers with a small distance are better than one number that hides a gap. If the distance is large, your first task is not patching. It is reading.</p>
+<p>Who decides what the denominator is? The inventory, and never the tool. Take the list of all servers and put the tool's list beside it. What is in the first list and not in the second is your blind spot. What is only in the second list is a surprise for the inventory.</p>
+<h2 id="3-what-really-happened">3. What really happened?</h2>
+<p>For one server, you need four facts: what the tool says, when the installation ended, when the server last started, and which update is running. Read together, they tell the story.</p>
+<div class="t"><table><tr><th>Tool says
+</th><th>Last start
+</th><th>Runs
+</th><th>What happened
+</th></tr>
+<tr><td>Installed
+</td><td>After the installation
+</td><td>New
+</td><td>It worked
+</td></tr>
+<tr><td>Installed
+</td><td><strong>Before</strong> the installation
+</td><td>Old
+</td><td>Nobody restarted it. The update waits
+</td></tr>
+<tr><td>Installed
+</td><td><strong>After</strong> the installation
+</td><td><strong>Old</strong>
+</td><td>The update did not survive the restart
+</td></tr>
+<tr><td>Failed
+</td><td>Before the attempt
+</td><td>Old
+</td><td>The installation did not take place
+</td></tr>
+<tr><td>Failed
+</td><td>After the attempt
+</td><td>New
+</td><td>Somebody repaired it later, and the console does not know
+</td></tr>
+<tr><td>Nothing for weeks
+</td><td>–
+</td><td>Any
+</td><td>The agent has stopped. Only the server can tell you
+</td></tr>
+</table></div>
+<p>The second and the third line need different work, and both look the same on the console. For the second, one restart in the next window is enough. For the third, a restart was already tried, and it did not help.</p>
+<h3 id="the-update-that-goes-back">The update that goes back</h3>
+<p>The third line surprises many people. Windows completes some of the work during the restart. If a step fails there, Windows removes the changes and starts with the old version. This is called a <strong>rollback at restart</strong>. From outside, the server looks healthy. It was restarted, it answers, and the console has its code 3010 from before the restart. Nobody looks again.</p>
+<p>You recognise it by the order of the times <em>and</em> the old version together. One of them alone does not decide. That is why the bank's evidence for Windows always has both parts.</p>
+<p>One exception, from Lesson S07-L01: if the update was a hotpatch, a start <em>before</em> the installation is normal. Then the running version decides alone.</p>
+<h3 id="look-for-what-the-servers-have-in-common">Look for what the servers have in common</h3>
+<p>If six servers have the same story, do not write six stories. Ask what these six share and the good ones do not. Do not guess. Put the six rows under each other and compare them column by column with six good ones.</p>
+<p>Sometimes the common point lies in the past, on the day on which the servers were made. A <strong>template</strong>, also called an image, is a prepared copy of a server from which new servers are made. A fault in the template is copied to each of them, and next month's servers will have it too.</p>
+<p>Be careful with the word "because". "All six stand in the same building" is a fact. "The building has a network problem" is an idea. Test it: are there other servers in this building that worked? If yes, the building alone does not explain it. Go on with the next column.</p>
+<h2 id="4-why-did-it-fail">4. Why did it fail?</h2>
+<p>Now to the servers with "Failed", and to those where the update went back. The first rule: <strong>do not press "install" again before you have read the reason.</strong> The same conditions give the same result, and you lose a window.</p>
+<h3 id="begin-with-the-code">Begin with the code</h3>
+<p>An error code is the shortest message that you get. Look it up on the maker's page, and not in a forum. Here are some that you will meet often. The words in quotation marks are Microsoft's.</p>
+<div class="t"><table><tr><th>Code
+</th><th>Meaning
+</th><th>What to do first
+</th></tr>
+<tr><td>0
+</td><td>Success
+</td><td>Check that it is in use
+</td></tr>
+<tr><td>3010
+</td><td>"A restart is required to complete the install"
+</td><td>Restart in the window
+</td></tr>
+<tr><td>1641
+</td><td>"The installer has initiated a restart"
+</td><td>Look at the server after the restart
+</td></tr>
+<tr><td>112, also seen as 0x80070070
+</td><td>"There is not enough space on the disk"
+</td><td>Make space, find out what filled it
+</td></tr>
+<tr><td>1618
+</td><td>"Another installation is already in progress"
+</td><td>Find the other one; wait until it has ended
+</td></tr>
+<tr><td>0x800f0922
+</td><td>A step of the installation failed
+</td><td>Read the log, see below
+</td></tr>
+</table></div>
+<p>Not all these codes come from the same place. 1618, 1641 and 3010 belong to the Windows Installer, the part of Windows that installs programs. 112 belongs to Windows itself. One console passes the code on, and another prints a code of its own. So note which program gave you the code. The invented console of this session's lab passes on each code as it receives it.</p>
+<p>The same problem can also have two codes. 0x80070070 is the code 112 in another form: 70 in this way of writing numbers (hexadecimal) is 112 in ours. When you search, search for both.</p>
+<p>The code tells you <em>what</em> failed. It does not always tell you <em>why</em>. A full disk is a good example. The easy repair is to delete something. But if a log file fills this disk every month, you will delete something every month. Ask what filled the disk, since when, and who can change it.</p>
+<h3 id="then-the-log">Then the log</h3>
+<p>Windows writes a record of its update work into the file <code>C:\Windows\Logs\CBS\CBS.log</code>. CBS is the part of Windows that installs its components. The file is long. Do not read it from the top. Go to the time at which the installation or the restart took place, and look for the words <code>error</code> or <code>rollback</code>. In one of its articles, Microsoft shows this line from a server whose update went back:</p>
+<pre><code>A rollback transaction will be created. [HRESULT = 0x800f0922 - CBS_E_INSTALLERS_FAILED]</code></pre>
+<p><code>HRESULT</code> is the name that Windows uses for a result code of this form. Two things are useful in the line: the word "rollback", which confirms your story, and the code, which you can look up. The lines <em>before</em> it often name the step that failed.</p>
+<h3 id="four-common-causes-and-a-check-for-each">Four common causes, and a check for each</h3>
+<ol><li><strong>No space.</strong> Read the free space on drive C:. How much is enough? The maker's notes for the update may say it. The bank uses its own limit of 20 GB before every update.
+</li>
+<li><strong>Something is still waiting.</strong> An earlier update needs a restart, or another installation is running. Restart in a window, then try again once.
+</li>
+<li><strong>The component files are damaged.</strong> Windows keeps a store of its own files. If a file there is damaged, updates may fail again and again.
+</li>
+<li><strong>Something interferes.</strong> A protection program, a driver, a setting that is not standard. The maker's page of known problems is the first place to look, because others may have reported it.
+</li>
+</ol>
+<p>For the third cause, Microsoft describes a check and a repair. The first two commands look and repair nothing:</p>
+<pre><code>DISM /Online /Cleanup-Image /ScanHealth
+DISM /Online /Cleanup-Image /CheckHealth</code></pre>
+<p>They do different work, so keep the order. <code>/ScanHealth</code> searches the store for damage, and this takes several minutes. <code>/CheckHealth</code> does not search. It only tells you whether damage has already been detected. Used alone, it can say that all is well although nobody has looked. The answer is healthy, repairable or not repairable. If the store is repairable, the next two commands repair it. <strong>They change the system. Use them first on a test server, and on others only in an approved window with a backup.</strong> The first may take a long time, and it normally fetches files from Windows Update. A server without internet needs a source of files that you prepare.</p>
+<pre><code>DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow</code></pre>
+<p>Do not run repair commands "just in case" on 40 servers. They cost time in the window, and they destroy traces that you need for the cause.</p>
+<h3 id="some-tools-show-only-a-part">Some tools show only a part</h3>
+<p><code>Get-HotFix</code> in PowerShell lists installed updates, and many people use it as a proof. Microsoft says what it leaves out: updates that came with another kind of installer, or that were downloaded from the update website. So an update that is missing in this list may still be there. And an update that is in the list is installed, but perhaps not in use. Session 04 showed you where to read the running version.</p>
+<h2 id="5-repair-one-then-the-others">5. Repair one, then the others</h2>
+<p>You know the groups and their causes. The order of the repair is nearly always the same.</p>
+<ol><li><strong>Start with the cheap ones.</strong> Servers that only need a restart are finished with one short interruption. They often make up the largest part of the gap.
+</li>
+<li><strong>Make the console complete again.</strong> Repair the agents and add the servers that it never saw. Otherwise next month's number is wrong again. But a repaired agent is not a patched server. It is only the way to it.
+</li>
+<li><strong>Test the hard ones on one server.</strong> Take a test server or the least important one of the group. Find the cause, repair it, try once more, and look after the restart. Only when this one is good do you go to the others.
+</li>
+<li><strong>Read the unknown ones.</strong> Repair the login, or ask the owner for the evidence.
+</li>
+</ol>
+<p>How do you know that you have found the <em>cause</em>, and not only made the problem go away? Use two questions. If I remove this cause, does the update work? And if the same thing returns next month, does somebody notice before the window? A repaired server without the second answer comes back.</p>
+<p>Write for each group one line with the owner, the work, the date and the proof. This is the smallest useful plan. Lesson S07-L05 adds the part that protects you when the repair itself goes wrong.</p>
+<h3 id="tell-the-bad-news-well">Tell the bad news well</h3>
+<p>You will have to say that 94 is really 68. Do this without blame. The person who printed the report used the tool as it was made. Three sentences are enough:</p>
+<ul><li><em>What we know:</em> "41 of our 60 servers run the update. For one we do not know."
+</li>
+<li><em>Why the number was different:</em> "The console counts installations, not restarts, and it did not see 12 servers."
+</li>
+<li><em>What happens now:</em> "Eighteen servers have an owner and a date. The report will count all 60 from next month."
+</li>
+</ul>
+<p>And be ready for the next question: "Was last month's number also wrong?" It probably was. Say so.</p>
+<h2 id="case">Case</h2>
+<p>In the other lessons of this session, a worked example shows how somebody else decides. Here a Case takes its place: you decide first, and then you compare your answers with ours.</p>
+<p>Al Noor Health is a fictional hospital group in Abu Dhabi. Its tool AnhDeploy installs updates. On Monday 18 January 2027, Maha Idris, the IT operations manager, reads this line about eight servers after the Sunday window: "4 of 6 successful, 67 per cent." She asks you what is true. This was read from the servers on Monday at 09:00. All times are local.</p>
+<div class="t"><table><tr><th>Server
+</th><th>AnhDeploy says
+</th><th>Installation ended
+</th><th>Last start
+</th><th>Runs the update of
+</th></tr>
+<tr><td>anh-file-01
+</td><td>Installed
+</td><td>Sun 17 Jan, 23:20
+</td><td>Sun 17 Jan, 23:31
+</td><td>January
+</td></tr>
+<tr><td>anh-file-02
+</td><td>Installed
+</td><td>Sun 17 Jan, 23:22
+</td><td>Sun 17 Jan, 23:40
+</td><td>December
+</td></tr>
+<tr><td>anh-file-03
+</td><td>Installed
+</td><td>Sun 17 Jan, 23:35
+</td><td>Sun 13 Dec, 23:50
+</td><td>December
+</td></tr>
+<tr><td>anh-file-04
+</td><td>Failed, code 112
+</td><td>Sun 17 Jan, 23:15
+</td><td>Sun 13 Dec, 23:55
+</td><td>December
+</td></tr>
+<tr><td>anh-file-05
+</td><td>No contact since 3 January
+</td><td>–
+</td><td>Sun 13 Dec, 23:48
+</td><td>December
+</td></tr>
+<tr><td>anh-bkp-01
+</td><td>Installed
+</td><td>Sun 17 Jan, 23:41
+</td><td>No login possible
+</td><td>No login possible
+</td></tr>
+<tr><td>anh-bkp-02
+</td><td>Failed, code 1618
+</td><td>Sun 17 Jan, 23:18
+</td><td>Mon 18 Jan, 07:50
+</td><td>January
+</td></tr>
+<tr><td>anh-bkp-03
+</td><td>Not in the tool
+</td><td>–
+</td><td>Sun 15 Nov, 23:30
+</td><td>November
+</td></tr>
+</table></div>
+<ol><li>How were the 4 and the 6 made? What is the true position of the eight servers, with the lowest and the highest share?
+</li>
+<li>Give each server that is not proved one line: what happened, and the next step.
+</li>
+<li>For which server is "install again" the <em>worst</em> next step, and why?
+</li>
+<li>AnhDeploy says that anh-bkp-02 has failed. What do you ask, and why is it not enough to be happy?
+</li>
+</ol>
+<p><strong>This Case is practice. You do not submit it.</strong> Write your own answers before you read on.</p>
+<h3 id="model-answers">Model answers</h3>
+<p><strong>1. The numbers.</strong> AnhDeploy counts the servers that had contact and an attempt: files 01 to 04 and backups 01 and 02, so 6. Four of them have the word "Installed". The true position: two are proved (anh-file-01 and anh-bkp-02), five are missing (anh-file-02 to 05 and anh-bkp-03), and one is unknown (anh-bkp-01). The lowest share is 2 of 8, or 25 per cent. The highest is 3 of 8, or 37.5 per cent.</p>
+<p><strong>2. One line each.</strong></p>
+<div class="t"><table><tr><th>Server
+</th><th>What happened
+</th><th>Next step
+</th></tr>
+<tr><td>anh-file-02
+</td><td>It was restarted after the installation and still runs December: the update went back
+</td><td>Read the log at the time of the restart, find the cause, then try one more time
+</td></tr>
+<tr><td>anh-file-03
+</td><td>Not restarted since December
+</td><td>Restart in the next window
+</td></tr>
+<tr><td>anh-file-04
+</td><td>Not enough space
+</td><td>Find what fills the disk, make space, install
+</td></tr>
+<tr><td>anh-file-05
+</td><td>The agent has been silent since 3 January
+</td><td>Repair the agent, install in the window, look for others that are silent
+</td></tr>
+<tr><td>anh-bkp-01
+</td><td>Unknown: no login
+</td><td>Repair the login today and read it. Do not count it as good
+</td></tr>
+<tr><td>anh-bkp-03
+</td><td>The tool does not know this server, and it is two updates behind
+</td><td>Add it to the tool, install; the January update holds the earlier ones. Compare the tool's list with the full server list
+</td></tr>
+</table></div>
+<p><strong>3. Install again.</strong> The worst is anh-file-02. The installation worked and the restart did not keep it. Without the cause, the same will happen, and the service is interrupted once more. For anh-file-04 it is also useless until there is space, but there it fails before anything changes.</p>
+<p><strong>4. The happy failure.</strong> Somebody probably installed the update by hand on Monday morning. Ask who did it, whether it was agreed, and what the other installation was that caused the code 1618. If it was a program that updates itself every Sunday at 23:15, it will meet the window again next month.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A console reports 90 of 90 servers "Installed". The inventory has 104 servers. Which number do you give your manager today?
+</li>
+</ol>
+<p>Answer: No percentage yet. You can say that the console reports 90 installations, that 14 servers are not on the console, and that the running version has not been read. The denominator is 104. The share that is proved comes only from evidence that was read on the servers.</p>
+<ol start="2"><li>A server says "Installed" on the console. It started two hours after the installation, and it still runs last month's update. A colleague wants to restart it again. What do you say?
+</li>
+</ol>
+<p>Answer: It was already restarted after the installation, and the update did not stay. A second restart will probably not help. Something went wrong during the first one, and the log of that minute can show what. One test server is the right place to try the repair.</p>
+<ol start="3"><li>After you repair the agents on ten silent servers, the percentage in the report falls. What is a good explanation?
+</li>
+</ol>
+<p>Answer: The ten servers were not counted before. Now they are, and most of them still have the old update. The work did not get worse. The report became more complete.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Denominator</strong> — The number under the line of a division; it says what the 100 per cent are.
+</li>
+<li><strong>Exit code</strong> — The number that a program gives back when it ends; zero usually means that it finished without an error.
+</li>
+<li><strong>Missing</strong> — In this session: a fact shows that the update is not in use on the server.
+</li>
+<li><strong>Proved</strong> — In this session: evidence read on the server shows that the update is in use.
+</li>
+<li><strong>Rollback at restart</strong> — Windows removes an update during the restart because a step failed, and starts with the old version.
+</li>
+<li><strong>Template</strong> — A prepared copy of a server from which new servers are made; also called an image.
+</li>
+<li><strong>Unknown</strong> — In this session: no fact decides whether the update is in use.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Ask every percentage for its two numbers. The inventory gives the denominator, and never the tool.
+</li>
+<li>Use three states: proved, missing and unknown. Give the lowest and the highest share.
+</li>
+<li>Tool status, installation time, last start and running version together tell the story. The third pattern, "restarted and still old", means that the update went back.
+</li>
+<li>Read the code and the log before you install again. Repair one server, then the others.
+</li>
+<li><strong>At work this week:</strong> take the last patch report that you received and find its denominator. Is it the same as the number of servers in your inventory?
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Error codes</em> (Windows Installer), Microsoft: <a href="https://learn.microsoft.com/en-us/windows/win32/msi/error-codes">https://learn.microsoft.com/en-us/windows/win32/msi/error-codes</a>
+</li>
+<li><em>System error codes (0-499)</em>, Microsoft: <a href="https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-">https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-</a>
+</li>
+<li><em>Fix Windows Update errors by using the DISM or System Update Readiness tool</em>, Microsoft: <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors">https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/fix-windows-update-errors</a>
+</li>
+<li><em>Error 0x800f0922 when installing Windows updates</em>, Microsoft: <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/error-0x800f0922-installing-windows-updates">https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/error-0x800f0922-installing-windows-updates</a>
+</li>
+<li><em>Get-HotFix</em>, Microsoft: <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-hotfix">https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-hotfix</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S07-L03.html">← S07-L03 — The programs that nobody counts</a><a href="S07-L05.html">S07-L05 — Automation that knows when to stop →</a></nav></main></body></html>

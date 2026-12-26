@@ -1,0 +1,7 @@
+incident_id,opened_utc,host,impact,status,notes
+INC-2027-0141,2027-02-11 06:10,GMB-SRV118,minor,open,The report job of the night finishes about 40 minutes late. The report grew when a new branch was added. IT Infrastructure will divide the job in March.
+INC-2027-0158,2027-02-16 22:15,GMB-RDS01,minor,closed,A support engineer lost his session. He had not read the notice. Signed in again at 22:25 UTC.
+INC-2027-0159,2027-02-17 04:12,GMB-SRV014,major,open,"Branches 01 to 04 cannot send signed forms to the archive. Counter staff keep the paper and cannot open accounts. 06:20 UTC service started by hand, stops again after some seconds. 06:35 UTC server restarted once more, no change."
+INC-2027-0160,2027-02-17 04:25,GMB-SRV022,major,open,"Branches 05 to 08, the same message as INC-2027-0159. 06:50 UTC the Server team uninstalled UPD-2027-02-A on this server only and restarted it. 07:05 UTC the service runs, and the forms of the morning arrive."
+INC-2027-0161,2027-02-17 04:40,GMB-PRN02,minor,closed,"Tray 2 was empty. Paper filled at 05:15 UTC, test page printed."
+INC-2027-0162,2027-02-17 04:51,GMB-SRV031,major,open,"Branches 09 to 12, the same message as INC-2027-0159. Branches 13 and 14 were asked at 07:30 UTC: their forms arrive as usual."

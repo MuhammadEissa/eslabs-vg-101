@@ -1,0 +1,18 @@
+TICKET FOR A FIX (Gulf Meridian Bank, form of the vulnerability management team)
+Copy this form once for each ticket. Fill every line. Write "none" if a line does not apply.
+
+ 1. Work to do (one sentence: action, product, how many hosts):
+ 2. Patching team, and service owner who must agree:
+ 3. Hosts (full names):
+ 4. Findings that this ticket closes (F- numbers):
+ 5. What we saw on these hosts (one or two facts from the evidence, with the date):
+ 6. Why the hosts are in this state (the cause):
+ 7. The exact target (version, build or package release; or the restart):
+ 8. Order of work, and what to be careful with:
+ 9. Window (date and time in GST), its limit, and the approval:
+10. Backup before the work, and the way back if something goes wrong:
+11. Done when (what must be read from EACH host after the work):
+12. Who checks it, and by when:
+
+Due date: Mariam Qasim adds it when she has put all findings in order.
+Questions: vulnerability management team, Security engineering.

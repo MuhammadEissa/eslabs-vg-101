@@ -1,0 +1,102 @@
+LAB 09, RELEASE 1 OF 4
+Monday 15 March 2027, 07:30 GST. Office hours start at 08:00.
+
+Everything in this file is invented: the bank, the product, its maker and the
+vulnerability. INV-2027-001 is an id of this course. It is not a CVE ID, and
+no real product has this flaw.
+
+----------------------------------------------------------------------------
+1.1  The call
+----------------------------------------------------------------------------
+The SOC shift lead calls you at 07:30:
+
+  "At 07:10 we received a notice from a software maker. I think that we have
+  this product. Nobody else has seen the notice yet. You are the analyst on
+  duty for vulnerabilities. What do we do?"
+
+----------------------------------------------------------------------------
+1.2  Notice 1 of the maker, Meridian Software. Sent on 15 March 2027, 07:05 GST
+----------------------------------------------------------------------------
+  Product:   Meridian Session Broker for Windows Server. It passes the remote
+             desktop sessions of staff to the right server.
+  Id:        INV-2027-001
+  Versions:  4.2.0 to 4.2.6
+  Effect:    An attacker can run commands on the server, with the rights of
+             the broker service. This service has administrator rights.
+  Needs:     As far as we know today, the attacker needs a valid user name
+             and password.
+  Where:     As far as we know today, the flaw is in the web gateway, the
+             sign-in page of the broker for a browser (TCP port 8443).
+  Attacks:   One customer reported an attack on Sunday. We are examining it.
+  Fix:       None. We are working on it. We cannot give a date.
+  To find it: the main file of the service is msbroker.exe. The service
+             waits for its clients on TCP port 47110. Some partners deliver
+             the broker under a name of their own, or inside another program.
+             The client on the user's side, msbclient.exe, is not affected.
+  Until then: customers who do not need the web gateway can turn it off. The
+             setting works after a restart of the service.
+  Contact:   support@session-broker.example.net
+
+----------------------------------------------------------------------------
+1.3  What the bank's product list says
+----------------------------------------------------------------------------
+  Product                    Hosts                     Service owner
+  Meridian Session Broker    GMB-RDS01 to GMB-RDS04    IT Service Desk
+
+  The product list is kept by hand. It was last checked on 4 January 2027.
+
+----------------------------------------------------------------------------
+1.4  What the IT Service Desk knows about these four servers
+----------------------------------------------------------------------------
+  - GMB-RDS01: the web gateway is on. It can be reached from the internet at
+    203.0.113.15, port 8443. About 45 people use it from outside: support
+    engineers and staff on call. About 30 of them also have an account for
+    the bank's VPN.
+  - GMB-RDS02 to GMB-RDS04: the web gateway is on. They can be reached only
+    from inside the bank. About 180 people use them in office hours.
+  - No session is open on GMB-RDS01 at this moment. Between 08:00 and 09:00,
+    about 20 people usually sign in there.
+
+----------------------------------------------------------------------------
+1.5  What could be done in the next hour
+----------------------------------------------------------------------------
+  Id  Action                                       Who               Ready in
+  A   Close port 8443 of 203.0.113.15 on the       Network security  20 min
+      internet firewalls
+  B   Turn off the web gateway on GMB-RDS01 and    Server team       15 min
+      restart the service
+  C   Switch off GMB-RDS01                         Server team        5 min
+  D   Add a rule for this flaw to the web          Network security  60 min
+      application firewall of the internet
+      banking servers
+  E   Disconnect GMB-RDS01 to GMB-RDS04 from the   Network security  30 min
+      whole network
+  F   Change nothing, and ask the maker for the    you                5 min
+      date of the fix
+
+  - After a restart of a service or a server, its memory is empty.
+  - A can be undone in 5 minutes. After C, a start takes 15 minutes.
+  - You may combine actions, change them or name a better one.
+
+============================================================================
+YOUR DECISIONS FOR RELEASE 1. Time after the first reading: 45 minutes.
+All answers together: at most 3,700 characters.
+Work with this file, s09-software.csv and s09-connections.csv.
+============================================================================
+1a  (10 marks) Where does the broker run? Name each host on which you found it
+    or suspect it. For each one: which record shows it, how sure you are, and
+    what is still open. Name also what you looked at and ruled out, and any
+    host about which your records say nothing.
+
+1b  (8 marks) Which class does the bank's priority rule give to this flaw on
+    GMB-RDS01, and which on an internal host? Which facts decide? Then apply
+    the bank's emergency test, line by line. What do you propose, who decides,
+    and at what story time do you look at the decision again?
+
+1c  (8 marks) What is done in the next hour, and by whom? Give the approval,
+    the reason, and the people that you call, in order, with the story time at
+    which you stop waiting for each one. Name one action that you do not choose,
+    and say why.
+
+Write your answers in your log NOW, with the time on your own clock.
+Do not open release 2 before.
