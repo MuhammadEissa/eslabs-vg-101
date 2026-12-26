@@ -1,0 +1,32 @@
+cve,published_by,applies_to,fixed_from,note
+CVE-2026-145705,Microsoft,Windows Server 2019,build 17763.9623,KB5134640 of 8 December 2026. Each update holds all earlier ones. It protects only after the restart
+CVE-2026-145705,Microsoft,Windows Server 2022,build 20348.6016,KB5133464 of 8 December 2026. Each update holds all earlier ones. It protects only after the restart
+CVE-2026-119958,Microsoft,Windows Server 2019,build 17763.9487,KB5131085 of 10 November 2026. Each update holds all earlier ones. It protects only after the restart
+CVE-2026-127951,Microsoft,Windows Server 2019,build 17763.9623,KB5134640 of 8 December 2026. Each update holds all earlier ones. It protects only after the restart
+CVE-2026-144364,Microsoft,Windows Server 2019,build 17763.9623,KB5134640 of 8 December 2026. Each update holds all earlier ones. It protects only after the restart
+CVE-2026-109459,Microsoft,Windows Server 2019,build 17763.9487,"The flaw is in Message Queuing, an optional feature of Windows. Each update holds all earlier ones. It protects only after the restart"
+CVE-2026-137209,Microsoft,Windows Server 2022,build 20348.6016,"The flaw is in Server for NFS, an optional role of Windows Server. Each update holds all earlier ones. It protects only after the restart"
+CVE-2026-105519,Microsoft,Windows Server 2019,build 17763.9625,KB5143582 of 10 December 2026. The flaw is in the web server IIS. Each update holds all earlier ones. It protects only after the restart
+CVE-2026-135353,Microsoft,Windows Server 2016,build 14393.9782,Fixed in the update of 8 December 2026. Each update holds all earlier ones. It protects only after the restart
+CVE-2026-123007,nginx project,nginx from the project itself,1.30.7 or 1.31.9,"Versions from 1.9.5 have the flaw, if HTTP/2 is on"
+CVE-2026-123007,Ubuntu,Ubuntu 22.04 LTS,1.18.0-6ubuntu14.23,Security notice USN-9159-1 of 19 November 2026
+CVE-2026-123007,Ubuntu,Ubuntu 24.04 LTS,1.24.0-2ubuntu7.20,Security notice USN-9159-1 of 19 November 2026
+CVE-2026-123633,nginx project,nginx from the project itself,1.30.7 or 1.31.9,"Versions from 1.19.7 have the flaw, if HTTP/2 is on for visitors and nginx passes requests to other servers"
+CVE-2026-123633,Ubuntu,Ubuntu 22.04 LTS,1.18.0-6ubuntu14.23,Security notice USN-9159-1 of 19 November 2026
+CVE-2026-52910,Ubuntu,Ubuntu 22.04 LTS,5.15.0-198.208,The host needs a restart to use a new kernel
+CVE-2026-52910,Red Hat,Red Hat Enterprise Linux 8,4.18.0-553.197.1.el8_10,Advisory RHSA-2026:113721 of 11 December 2026. The host needs a restart
+CVE-2026-46300,Red Hat,Red Hat Enterprise Linux 8,4.18.0-553.125.1.el8_10,Advisory RHSA-2026:19666 of 20 May 2026. The host needs a restart
+CVE-2026-35189,OpenSSL project,OpenSSL from the project itself,3.0.23 or 3.5.9,Older versions of 3.0 and 3.5 have the flaw
+CVE-2026-35189,Ubuntu,Ubuntu 22.04 LTS,3.0.2-0ubuntu1.30,Security notice USN-8847-1 of 29 September 2026. Programs use the new library after they start again
+CVE-2026-35189,Red Hat,Red Hat Enterprise Linux 9,3.5.9-1.el9_9,Advisory RHSA-2026:98484 of 11 November 2026. Programs use the new library after they start again
+CVE-2026-35189,Vendor of the web proxies,Firmware 9.2,none given,Notice of 28 December 2026: we are still checking if firmware 9.2 is affected
+CVE-2024-6387,OpenSSH project,OpenSSH from the project itself,9.8,Versions from 8.5 have the flaw
+CVE-2024-6387,Debian,Debian 12,1:9.2p1-2+deb12u3,Advisory DSA-5724-1 of July 2024
+CVE-2026-123158,OpenSSH project,OpenSSH from the project itself,10.6p2,"Linux systems with the musl C library, and with PAM off"
+CVE-2026-123158,Red Hat,Red Hat Enterprise Linux 9,none given,Not affected. Red Hat builds OpenSSH with the glibc C library and uses PAM by default
+CVE-2025-32463,sudo project,sudo from the project itself,1.9.17p1,Versions from 1.9.14 have the flaw
+CVE-2025-32463,Ubuntu,Ubuntu 24.04 LTS,1.9.15p5-3ubuntu5.24.04.1,Security notice USN-7604-1 of 30 June 2025
+CVE-2025-5777,Citrix,NetScaler Gateway 14.1,14.1-43.56,The active build counts
+CVE-2026-88772,Citrix,NetScaler Gateway 14.1,14.1-73.37,Affected while DTLS is on. DTLS is on by default for the VPN service
+CVE-2026-141809,Google,Chrome for Windows,158.0.8127.107,Chrome uses the new version after a relaunch
+CVE-2026-125742,7-Zip project,7-Zip for Windows,26.06,Release of 6 November 2026

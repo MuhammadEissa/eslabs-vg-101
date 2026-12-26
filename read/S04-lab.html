@@ -1,0 +1,294 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 04 — Check 40 findings and write three tickets | VG 101</title><meta name="description" content="Session 04: Checking findings"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/04-checking-findings/lab.md">View on GitHub</a></div></div><main><p class="ses">Session 04: Checking findings</p><h1>Lab 04 — Check 40 findings and write three tickets</h1><p class="note">Submit your work on <a href="https://eslabs.academy/courses/vg-101">ESLabs Academy</a>. Your instructor marks it there.</p><section class="files"><h2>Files</h2><ul><li><a href="../sessions/04-checking-findings/files/s04-findings.csv" download>Lab 04: 40 findings from the scanner (CSV)</a></li><li><a href="../sessions/04-checking-findings/files/s04-hosts.csv" download>Lab 04: hosts, owners and teams (CSV)</a></li><li><a href="../sessions/04-checking-findings/files/s04-evidence.csv" download>Lab 04: evidence read from the hosts (CSV)</a></li><li><a href="../sessions/04-checking-findings/files/s04-advisories.csv" download>Lab 04: advisories of the publishers (CSV)</a></li><li><a href="../sessions/04-checking-findings/files/s04-ticket-template.txt" download>Lab 04: form for a ticket (TXT)</a></li><li><a href="../sessions/04-checking-findings/worksheet.txt" download>Answer template (TXT)</a></li></ul></section><h2 id="objectives">Objectives</h2>
+<p>By the end of this lab you will be able to:</p>
+<ul><li><strong>VG101-S04-O1</strong> Read a finding critically: plugin output, version logic, evidence
+</li>
+<li><strong>VG101-S04-O2</strong> Confirm or reject a finding without exploiting it
+</li>
+<li><strong>VG101-S04-O3</strong> Explain backported fixes and other common false positives
+</li>
+<li><strong>VG101-S04-O4</strong> Group findings by root cause and fix
+</li>
+<li><strong>VG101-S04-O5</strong> Write a ticket an administrator can act on
+</li>
+</ul>
+<p>Time: 4 to 5 hours, in three sittings. No scanner is needed.</p>
+<div class="t"><table><tr><th>Sitting
+</th><th>Work
+</th><th>Time
+</th></tr>
+<tr><td>1
+</td><td>Tasks 1 and 2, and the first 20 findings of Task 3
+</td><td>About 90 minutes
+</td></tr>
+<tr><td>2
+</td><td>The other findings of Task 3, and Task 4
+</td><td>About 90 minutes
+</td></tr>
+<tr><td>3
+</td><td>Task 5, and the text that you submit
+</td><td>60 to 120 minutes
+</td></tr>
+</table></div>
+<p>The lab tells you where to stop.</p>
+<h2 id="scenario">Scenario</h2>
+<p>It is Tuesday 5 January 2027, in the morning, at Gulf Meridian Bank, a fictional bank in the UAE. The last scans have finished. Before findings go to the teams, somebody checks them. Today this is you, and your part is 40 findings.</p>
+<p>Mariam Qasim leads vulnerability management. She writes to you:</p>
+<blockquote><p>Last month we sent the teams a list that nobody had checked. The Linux team spent two days on flaws that were already fixed, and now they do not trust us. Please check these 40. Tell me what is true, what is not, and what we cannot know yet. Then put the true ones together by the work they need, and write three tickets that a team can use without calling us.</p>
+</blockquote>
+<p>Colleagues read the evidence from the hosts this morning. You never test a flaw by using it. Everything you need is in the files, or the files say that it is missing.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p><strong>Files.</strong> All five are attached to this lab.</p>
+<div class="t"><table><tr><th>File
+</th><th>What it holds
+</th></tr>
+<tr><td><code>s04-findings.csv</code>
+</td><td>40 rows. Each row is one report of the scanner. You work in this file
+</td></tr>
+<tr><td><code>s04-hosts.csv</code>
+</td><td>32 rows. The hosts, their addresses, their owners and their teams
+</td></tr>
+<tr><td><code>s04-evidence.csv</code>
+</td><td>159 rows. What was read from each host on 5 January 2027
+</td></tr>
+<tr><td><code>s04-advisories.csv</code>
+</td><td>31 rows. What the publishers say about each flaw and where it is fixed
+</td></tr>
+<tr><td><code>s04-ticket-template.txt</code>
+</td><td>The form for a ticket
+</td></tr>
+</table></div>
+<p>The flaws, the fixed versions and the advisories are real. They come from the course's snapshot of 25 December 2026 and from pages of the publishers read on the same day. Do not look up newer versions: your result would no longer match the lab. The hosts, the people, the scan results and the vendor of the web proxies are invented.</p>
+<h3 id="the-columns">The columns</h3>
+<div class="t"><table><tr><th>File
+</th><th>Columns
+</th></tr>
+<tr><td>Findings
+</td><td><code>finding_id</code>, <code>scan</code>, <code>scan_date</code>, <code>reported_for</code> (a host name, or an address if the scan knew no name), <code>finding</code>, <code>cve</code>, <code>how_checked</code> (what the scanner looked at), <code>scanner_output</code> (what it wrote)
+</td></tr>
+<tr><td>Hosts
+</td><td><code>host</code>, <code>address</code>, <code>outside_address</code> (how the internet sees the host; empty if the internet cannot reach it), <code>operating_system</code>, <code>purpose</code>, <code>service_owner</code>, <code>patching_team</code>
+</td></tr>
+<tr><td>Evidence
+</td><td><code>host</code>, <code>read_with</code> (the tool or page), <code>item</code>, <code>value</code>
+</td></tr>
+<tr><td>Advisories
+</td><td><code>cve</code>, <code>published_by</code>, <code>applies_to</code>, <code>fixed_from</code> (the first version with the fix), <code>note</code>
+</td></tr>
+</table></div>
+<p>SC-01, SC-02 and SC-03 are scans that log in to the host. Some of their checks still read only a banner over the network: <code>how_checked</code> tells you. SC-04, SC-05 and SC-09 look from inside the bank without a login. SC-07 looks from the internet.</p>
+<p>A few words in the evidence:</p>
+<ul><li><strong>winver</strong> and <strong>systeminfo:</strong> two small programs of Windows. <code>winver</code> shows the full build. <code>systeminfo</code> shows the last start, but only the first part of the build.
+</li>
+<li><strong>/proc/version_signature:</strong> a file in which Ubuntu shows the full release of the running kernel. <strong>uname -r</strong> shows it on Red Hat. We left out the ending <code>.x86_64</code>, which only names the type of processor.
+</li>
+<li><strong>uptime -s:</strong> a command that shows the last start of a Linux system.
+</li>
+<li><strong>Deployment console:</strong> the program with which the Endpoint team installs programs on workstations. A program needs a <strong>package</strong> there. Without one, the console never touches the program.
+</li>
+<li><strong>Scheduled task:</strong> a job that a computer starts by itself at fixed times.
+</li>
+<li><strong>Firmware:</strong> the software of a device such as a VPN gateway or a web proxy. <strong>Pair:</strong> two devices for the same service. One is active, and the other, the standby, takes over if the first one stops.
+</li>
+<li><strong>On hold:</strong> an administrator told the package tool not to touch this package.
+</li>
+<li><strong>Old files still in use:</strong> a program started before an update and still works with the old file.
+</li>
+<li><strong>HTTP/2:</strong> a newer form of the web protocol, which a web server can have on or off.
+</li>
+<li><strong>DTLS:</strong> a way to encrypt traffic that the VPN service can use.
+</li>
+<li><strong>C library:</strong> the collection of basic functions that nearly every program on Linux uses. There is more than one; <strong>glibc</strong> (the GNU C library) and <strong>musl</strong> are two of them.
+</li>
+<li><strong>PAM:</strong> the part of a Linux system that checks the sign-in of users.
+</li>
+<li><strong>KB number:</strong> the number of an update of Microsoft. <strong>CAB:</strong> a kind of packed file, like a ZIP file.
+</li>
+<li><strong>GST:</strong> the time in the UAE, four hours ahead of UTC.
+</li>
+</ul>
+<h3 id="the-four-results-that-the-bank-uses">The four results that the bank uses</h3>
+<p>These words are the bank's choice. Other companies use other words.</p>
+<div class="t"><table><tr><th>Result
+</th><th>When
+</th><th>What you write with it
+</th></tr>
+<tr><td><strong>Confirmed</strong>
+</td><td>The four questions of Lesson S04-L02 have the answer "yes": right host, flawed version, running or in use, flawed part there
+</td><td>The fact that proves it
+</td></tr>
+<tr><td><strong>False positive</strong>
+</td><td>One of the four questions has a "no" that you can prove
+</td><td>The fact that proves it
+</td></tr>
+<tr><td><strong>Cannot tell yet</strong>
+</td><td>The evidence does not decide
+</td><td>What is missing, and whom you ask
+</td></tr>
+<tr><td><strong>Repeat of F-…</strong>
+</td><td>The same flaw on the same host is already in an earlier row
+</td><td>The number of the earlier row. A repeat has no result of its own
+</td></tr>
+</table></div>
+<p>The fourth question needs work only if the advisory names an optional part or a setting. If it names none, the flaw is in a part that is always there, and the answer is "yes".</p>
+<h2 id="tasks">Tasks</h2>
+<h3 id="task-1-prepare-the-workbook">Task 1. Prepare the workbook</h3>
+<ol><li>Open <code>s04-findings.csv</code> in Excel or LibreOffice Calc. If a window asks about the separator, choose the comma. <strong>If your computer writes 0,5 and not 0.5,</strong> set the point as the decimal sign before you open any of the files. In Excel, look for "Use system separators" in the options and turn it off. In LibreOffice, choose "English (USA)" as the language in the import window. Otherwise a version such as 9.8 can turn into a date.
+</li>
+<li>Save it at once as a new workbook, for example <code>lab04.xlsx</code>. <strong>Do not save over the CSV file.</strong> Your spreadsheet may show dates in your local format, and a saved CSV would keep the changed form.
+</li>
+<li>Name the sheet <code>findings</code>.
+</li>
+<li>Add three sheets: <code>hosts</code>, <code>evidence</code> and <code>advisories</code>. Open each of the other CSV files, copy all its cells and paste them into cell A1 of its sheet.
+</li>
+<li>On the sheets <code>evidence</code> and <code>advisories</code>, switch on the filter (Data, then Filter or AutoFilter). Then you can show the rows of one host or one CVE.
+</li>
+</ol>
+<p><strong>Check that everything has arrived.</strong> Type each formula into an empty cell far to the right of the data on its own sheet, for example in column P. If your spreadsheet uses a comma as the decimal sign, write a semicolon in place of each comma inside a formula.</p>
+<div class="t"><table><tr><th>Sheet
+</th><th>Formula
+</th><th>Result
+</th></tr>
+<tr><td><code>findings</code>
+</td><td><code>=COUNTIF(B2:B41,"SC-03")</code>
+</td><td>17
+</td></tr>
+<tr><td><code>findings</code>
+</td><td><code>=COUNTIF(B2:B41,"SC-01")</code>
+</td><td>11
+</td></tr>
+<tr><td><code>hosts</code>
+</td><td><code>=COUNTA(A2:A33)</code>
+</td><td>32
+</td></tr>
+<tr><td><code>evidence</code>
+</td><td><code>=COUNTA(A2:A160)</code>
+</td><td>159
+</td></tr>
+<tr><td><code>advisories</code>
+</td><td><code>=COUNTA(A2:A32)</code>
+</td><td>31
+</td></tr>
+</table></div>
+<p>If a number differs, a copy is not complete. Copy that sheet again.</p>
+<h3 id="task-2-find-the-host-and-the-repeats">Task 2. Find the host and the repeats</h3>
+<ol><li>On the sheet <code>findings</code>, write <code>host</code> in I1, <code>same</code> in J1, <code>result</code> in K1, <code>proof</code> in L1 and <code>group</code> in M1.
+</li>
+<li>In I2, type <code>=D2</code>. Copy it down to I41.
+</li>
+<li>Some rows name an address and not a host. Look for the address on the sheet <code>hosts</code>, in the whole of the columns <code>address</code> and <code>outside_address</code>. Then type what you find over the formula in column I of the same row.
+</li>
+<li>In J2, type <code>=COUNTIFS($I$2:$I$41,I2,$F$2:$F$41,F2)</code>. Copy it down to J41. The formula counts the rows with the same host <strong>and</strong> the same CVE.
+</li>
+<li>Where J shows 2, two rows report one flaw on one host. The row with the higher number is the repeat. Write <code>repeat of</code> and the earlier number in column K.
+</li>
+</ol>
+<p><strong>Do not sort the list after this step.</strong> If you sort only some of the columns, names and findings no longer belong together. Use the filter.</p>
+<h3 id="task-3-check-each-finding">Task 3. Check each finding</h3>
+<p>For each row that is not a repeat, work in this order:</p>
+<ol><li><strong>The claim.</strong> What does the scanner say, and what did it look at?
+</li>
+<li><strong>The advisory.</strong> Filter <code>advisories</code> by the CVE. There can be several rows. Which one fits what is installed on this host?
+</li>
+<li><strong>The evidence.</strong> Filter <code>evidence</code> by the host. Compare the installed version with <code>fixed_from</code>. Then ask what is running, and if the part with the flaw is there.
+</li>
+<li><strong>The result.</strong> Write one of the results in column K, and the fact that decides in column L. For "cannot tell yet", write what is missing and whom you ask.
+</li>
+</ol>
+<p>How to compare versions: go from left to right, number by number. The first number that differs decides. So <code>5.15.0-94.104</code> is older than <code>5.15.0-101.111</code>, because 94 is less than 101. Compare a package only with the line of <strong>its own</strong> publisher and of the same system version. This is also true for the question which versions have the flaw: "versions from 1.9" in a line of the project speaks about the project's own versions, and not about the packages of a distribution.</p>
+<p>If two people could read the evidence in different ways, choose the result that you can prove, and write your doubt in column L.</p>
+<p><strong>Two places to stop.</strong> The first is after F-10720. The second is after F-10740. Save the workbook each time.</p>
+<h3 id="task-4-put-the-confirmed-findings-into-groups">Task 4. Put the confirmed findings into groups</h3>
+<p>Take only the confirmed findings, without the repeats. <strong>One group is work that one team does in the same way, for the same cause.</strong> Two rules help:</p>
+<ul><li>If one job on a host closes several findings, they belong to one group.
+</li>
+<li>If the fix is missing for another reason, or needs other work, it is another group, even if the CVE is the same.
+</li>
+</ul>
+<p>Write a short group name in column M. For each group, write down the team, the cause, the fix, the hosts and the numbers of the findings. Take the cause from the evidence. If the files show that a fix is missing but not why, write "cause not known" after what you can see. This is a full answer.</p>
+<p><strong>The third place to stop.</strong> Save the workbook.</p>
+<h3 id="task-5-write-three-tickets">Task 5. Write three tickets</h3>
+<p>Use <code>s04-ticket-template.txt</code>. Write one ticket for each of these:</p>
+<ol><li><strong>Server team:</strong> your group with the most hosts.
+</li>
+<li><strong>Linux team:</strong> your group with the most hosts.
+</li>
+<li><strong>Network security team:</strong> your group with the most hosts.
+</li>
+</ol>
+<p>Write one ticket for the whole group, also if its hosts have different owners. Name every owner in line 2. If two of your groups for a team have the same number of hosts, take the one with more findings.</p>
+<p>A ticket is good if the team can start and finish the work without asking you anything. Use the exact version from the advisory. Take the rest from these two tables. They show the bank's rules for a <strong>normal change</strong>, a change that is planned and approved before it starts.</p>
+<div class="t"><table><tr><th>Hosts
+</th><th>Next windows (GST)
+</th><th>Limit
+</th></tr>
+<tr><td>Windows servers
+</td><td>Wed 13 January, 01:05 to 04:05; Wed 20 January, same hours
+</td><td>At most 240 servers in one window
+</td></tr>
+<tr><td>Web servers, partner file exchange, internal DNS
+</td><td>Fri 15 January, 02:00 to 04:00; Fri 22 January, same hours
+</td><td>At most half of all servers of one kind at once. There are 24 web servers, so at most 12 of them
+</td></tr>
+<tr><td>Appliances (VPN gateways, web proxies)
+</td><td>Fri 22 January, 21:00 to 24:00; Fri 29 January, same hours
+</td><td>One of a pair at a time. The service of the pair may stop for 15 minutes in total in the whole window
+</td></tr>
+</table></div>
+<div class="t"><table><tr><th>Hosts
+</th><th>Before the work
+</th><th>The way back
+</th></tr>
+<tr><td>Windows servers
+</td><td>The backup of the evening before is good. A snapshot, which is a saved state of the whole server, in the first 15 minutes
+</td><td>Uninstall the update, or return to the snapshot
+</td></tr>
+<tr><td>Web servers
+</td><td>The same
+</td><td>Return the server to the snapshot
+</td></tr>
+<tr><td>Appliances
+</td><td>Save the configuration
+</td><td>Install the previous firmware and load the saved configuration
+</td></tr>
+</table></div>
+<ul><li><strong>Space for an update.</strong> A Windows server needs at least 20 GB free on drive C: before the installation. This is the bank's own figure.
+</li>
+<li><strong>New updates.</strong> Microsoft publishes the updates of January on Tuesday 12 January at about 22:00 GST. The bank puts no update on a server on the day it appears, and test servers get it first.
+</li>
+<li><strong>Approval.</strong> The change manager, Dina Khoury, and the service owner approve a normal change. They need 3 working days: 6, 7 and 8 January.
+</li>
+<li><strong>Hosts with an outside address.</strong> A stranger can reach them. If your ticket has one, add to line 9: "Mariam Qasim is asked today to request an emergency change." At the bank, the change manager and the CISO approve an emergency change, by phone. The CISO is the head of information security. It is for P1 only, the most urgent class. You learn in Session 05 which findings are P1. An emergency change can use any night, and a host that gets one leaves your ticket and gets its own.
+</li>
+<li><strong>Check after the work.</strong> The vulnerability management team checks on the first working day that begins after the window, before 17:00 GST. Working days are Monday to Friday.
+</li>
+<li><strong>Proof.</strong> A tool that says "installed" is not a proof. The proof is read from the host itself, after the work, and shows two things: the fixed version is there, and it is the one that is running.
+</li>
+</ul>
+<p>Leave the due date as it is on the form. Priorities are the subject of Session 05.</p>
+<h2 id="what-to-submit">What to submit</h2>
+<p>Submit the lab of this session before you open the next session. Later sessions show results of earlier labs.</p>
+<p>Copy the template from "Lab 04 deliverable" into your answer and fill in every line. It has five parts:</p>
+<ol><li>The 40 results: one short line for each finding, in the order of the numbers.
+</li>
+<li>The false positives: why the scanner was wrong, and what would make the finding true.
+</li>
+<li>The open findings: what is missing, whom you ask, on which day you look again, and what each answer would mean.
+</li>
+<li>The groups.
+</li>
+<li>The three tickets.
+</li>
+</ol>
+<p>One answer holds at most 20,000 characters, counting spaces and line ends, and no attachment. Keep yours under 18,000: in Part 1, use at most 20 words for each finding. Do not paste the evidence, and do not submit the workbook.</p>
+<h2 id="references">References</h2>
+<ul><li><em>Backporting Security Fixes</em>, Red Hat: <a href="https://access.redhat.com/security/updates/backporting">https://access.redhat.com/security/updates/backporting</a>
+</li>
+<li><em>Ubuntu security notices</em>, Canonical: <a href="https://ubuntu.com/security/notices">https://ubuntu.com/security/notices</a>
+</li>
+<li><em>Security Update Guide</em>, Microsoft: <a href="https://msrc.microsoft.com/update-guide/">https://msrc.microsoft.com/update-guide/</a>
+</li>
+<li><em>Debian security FAQ</em>, Debian: <a href="https://www.debian.org/security/faq">https://www.debian.org/security/faq</a>
+</li>
+</ul>
+<p>This product uses the NVD API but is not endorsed or certified by the NVD.</p>
+<nav class="pn" aria-label="Lessons"><a href="S04-L05.html">← S04-L05 — A ticket that nobody has to call about</a><a href="S05-L01.html">S05-L01 — What a CVSS score says →</a></nav></main></body></html>

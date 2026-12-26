@@ -1,0 +1,246 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S03-L02 — Permission, times and the scanner&#x27;s account | VG 101</title><meta name="description" content="Session 03: Scanning well"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/03-scanning-well/S03-L02-permission-times-and-the-scanners-account.md">View on GitHub</a></div></div><main><p class="ses">Session 03: Scanning well</p><h1>S03-L02 — Permission, times and the scanner&#x27;s account</h1><h2 id="overview">Overview</h2>
+<p>A scan is an act on somebody else's computer. Before it starts, three things must be right: a written permission, a time that disturbs nobody, and an account that would be of little use to a thief. In this lesson you prepare all three for one new group of web servers.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S03-O2</strong> Design scope, schedule and credentials safely, with written authorisation
+</li>
+</ul>
+<h2 id="1-can-you-add-eight-servers-by-saturday">1. "Can you add eight servers by Saturday?"</h2>
+<p>It is Monday 9 November 2026. The Digital Channels department has eight more web servers for internet banking, web-17 to web-24. Its manager writes to the scanning engineer: "Please scan them from this Saturday. It is only eight addresses. That is a two-minute job, isn't it?"</p>
+<p>Typing the addresses takes two minutes, that is true. But the engineer has to answer three questions first:</p>
+<ul><li>Does the written permission cover these addresses?
+</li>
+<li>Does the Saturday scan still end in time, before other work begins?
+</li>
+<li>Which account will the scanner use there, and who creates it?
+</li>
+</ul>
+<p>On Monday he can answer none of them. He writes back: "Yes to the scan, not yet to Saturday. I will tell you on Wednesday which date is safe." At the end of this lesson you will know the date.</p>
+<h2 id="2-the-written-authorisation">2. The written authorisation</h2>
+<p>A <strong>written authorisation</strong> for scanning is a signed document that says who may scan which systems, how, when, and whom to call. It exists before the first message is sent.</p>
+<p><strong>Scan only machines you own or are authorised in writing to test.</strong> Why does it have to be in writing? There are three practical reasons.</p>
+<ul><li><em>From outside, a scan and the first step of an attack look alike.</em> The person who sees it at night cannot see your intention. The paper shows it.
+</li>
+<li><em>People forget and leave.</em> "The manager said yes in the corridor" is worth nothing when the manager has a new job, or when a system stops and everybody looks for a reason.
+</li>
+<li><em>It protects you.</em> In many countries, testing somebody else's system without permission is a crime, also when nothing breaks. This course does not give legal advice. Ask the legal department what applies to you.
+</li>
+</ul>
+<p>And who may sign? A person who has the authority over the systems. This is often not the person who asks you to scan. An administrator may be friendly and wrong. For systems of a supplier, or in somebody else's data centre, the contract decides, and you need the agreement of that company too.</p>
+<h3 id="what-it-must-say">What it must say</h3>
+<p>NIST has a guide for security testing, SP 800-115, with a model for such a document. There it is called "Rules of Engagement". A short version for scanning answers seven questions:</p>
+<div class="t"><table><tr><th>Question
+</th><th>A weak answer
+</th><th>An answer that works
+</th></tr>
+<tr><td>Who may scan?
+</td><td>"Security"
+</td><td>Security engineering, from the scanner with this address
+</td></tr>
+<tr><td>What?
+</td><td>"All servers"
+</td><td>These address ranges, and nothing outside them
+</td></tr>
+<tr><td>How?
+</td><td>"Standard scan"
+</td><td>With a login, safe checks, no attempt to break in
+</td></tr>
+<tr><td>When?
+</td><td>"At night"
+</td><td>Saturdays, 01:00 to 09:00 UTC
+</td></tr>
+<tr><td>Whom to call?
+</td><td>"IT"
+</td><td>A name or role with a number that is answered at that hour
+</td></tr>
+<tr><td>When does it stop?
+</td><td>nothing
+</td><td>When a device stops answering, or when one of these people says so
+</td></tr>
+<tr><td>Until when is it valid?
+</td><td>nothing
+</td><td>One year, then it is signed again
+</td></tr>
+</table></div>
+<p>"All servers" is the most dangerous line in the weak column. It changes silently. A company buys another company, or a cloud service receives an address that belongs to somebody else, and suddenly "all servers" means systems that the signer never had in mind. Ranges can be checked.</p>
+<h3 id="the-paper-and-the-list-are-two-things">The paper and the list are two things</h3>
+<p>The authorisation says what you <strong>may</strong> scan. The <strong>target list</strong> is the list of addresses that the scanner is really told to try. Four situations are possible:</p>
+<div class="t"><table><tr><th>
+</th><th>On the target list
+</th><th>Not on the target list
+</th></tr>
+<tr><td><strong>Authorised</strong>
+</td><td>Scanned as agreed
+</td><td>A gap: allowed, but nobody does it
+</td></tr>
+<tr><td><strong>Not authorised</strong>
+</td><td>Stop at once: a scan without permission
+</td><td>Correct, until somebody signs
+</td></tr>
+</table></div>
+<p>The lower left field can be a crime. The upper right field is quieter and much more common. Networks grow, and lists do not grow by themselves. Compare the two with the inventory on a fixed date, for example on the first working day of each month. Ask in both directions: which hosts are on no list, and which addresses on the list belong to no host?</p>
+<p>An address that belongs to no host any more looks harmless. It is not quite harmless. Next year somebody may give it to another device, perhaps to one that must not be scanned.</p>
+<h2 id="3-finding-a-time">3. Finding a time</h2>
+<p>A scan needs a time when the hosts are there, when a disturbance would hurt least, and when nothing else happens on them. For most groups you cannot have all three.</p>
+<div class="t"><table><tr><th>Group
+</th><th>When are they there?
+</th><th>When would a problem hurt least?
+</th></tr>
+<tr><td>Servers
+</td><td>always
+</td><td>at night or at the weekend
+</td></tr>
+<tr><td>Office computers
+</td><td>in working hours
+</td><td>in working hours, because the user can say so
+</td></tr>
+<tr><td>Shop tills
+</td><td>in opening hours
+</td><td>before opening
+</td></tr>
+</table></div>
+<p>Then look at the other work. Two words are useful here. A <strong>maintenance window</strong> is a planned time in which changes to a system may be made. A <strong>change freeze</strong> is a period in which changes are not allowed, because the business has something more important to do, such as closing the year.</p>
+<p><strong>Do not scan a host during its maintenance window.</strong> The host restarts, and the scan of it breaks off. The scan can disturb the installation. And if something fails, nobody knows which of the two was the cause. The better order is: change first, then scan. The scan then shows the new state and proves the change at the same time.</p>
+<p><strong>A freeze needs a decision.</strong> A freeze protects a service from surprises. The usual weekly scan is no surprise, so many organisations let it go on. But a new method, an extra scan or a new account is exactly what the freeze is meant to stop. Whatever you decide, write it into the rules <em>before</em> the freeze. Nobody wants to discuss it at midnight on the last day of the year.</p>
+<h3 id="how-long-will-it-take">How long will it take?</h3>
+<p>Most plans fail at this point. Do not guess: measure one scan and calculate.</p>
+<p>The Linux servers of the bank are scanned on Saturdays from 14:00 to 17:00 UTC. That is 180 minutes. On Saturday 7 November the scan of 30 servers took 112 minutes. The scanner works on several hosts at the same time, but for a first estimate a simple rule is enough:</p>
+<pre><code>112 minutes for 30 hosts = 3.7 minutes for each host
+38 hosts x 3.7 minutes   = 141 minutes
+180 - 141                = 39 minutes left</code></pre>
+<p>So 38 servers fit, with 39 minutes left. Is this enough? The engineer wants to keep at least 20 minutes free, because a slow host or a slow network costs time. It is enough. With 50 servers it would be 185 minutes, and the scan would run into the evening.</p>
+<p>What can you do when it does not fit? Divide the group into parts and scan them on different days. Add a second scanner that stands nearer to the hosts. Run fewer tests at the same time on weak networks, and accept that it takes longer. What you should not do is leave everything unchanged. A scan that is cut off at the end of its time always loses the same hosts: the last ones.</p>
+<h2 id="4-the-scanners-account">4. The scanner's account</h2>
+<p>For a scan with a login, the scanner needs credentials. <strong>Credentials</strong> are the name of an account together with its secret, such as a password or a private key. Think about what this account is. It can sign in to hundreds of hosts. It signs in at night, from one machine, and nobody is surprised. For an attacker this would be the best account in the building.</p>
+<p>Four rules keep it safe.</p>
+<h3 id="rule-1-least-rights">Rule 1: least rights</h3>
+<p><strong>Least rights</strong> means that an account can do what its task needs, and nothing more. The scanner must read: which programs are installed, in which version, with which settings. It must never be used to change anything, and where the system allows it, it must not be able to.</p>
+<p>How much is needed depends on the system. For many checks on Linux an ordinary account is enough, and a few files need more. On Windows, a scan needs more: the makers of scanners ask for local administrator rights on the host to see everything. This is uncomfortable, and you should know it before you promise "read only". Even then you can draw limits: administrator on the hosts that it scans, and not on the servers that control all other accounts.</p>
+<p>A <strong>domain controller</strong> is a Windows server that checks the sign-ins of all staff. An account with full rights there can do anything in the company. Do not give the scanner's everyday account such rights because it is convenient. Use a separate account for this small group, and guard it more strictly, or read these few servers in another way.</p>
+<h3 id="rule-2-one-purpose-one-place">Rule 2: one purpose, one place</h3>
+<p>The account belongs to the scanner alone. No person signs in with it, and no other program uses it. It may sign in only from the address of the scanner. If somebody then tries it from another computer, the attempt fails, and it is also a clear alarm for the SOC.</p>
+<p>Use the login only on known hosts that are listed one by one. If you use it on a whole range, the scanner also offers the secret to a strange device that somebody has connected there. Greenbone gives the same advice for Linux systems: "targeted scans of the known systems". On Linux, prefer a key to a password.</p>
+<h3 id="rule-3-the-secret-lives-in-a-vault">Rule 3: the secret lives in a vault</h3>
+<p>A <strong>vault</strong> is a system that keeps secrets in encrypted form, gives them only to approved people and programs, and records each use. The scanner fetches the secret when the scan starts. The secret is not in a document, not in a chat, not in the head of a colleague, and not typed into the settings of five tools.</p>
+<p>A vault makes <strong>rotation</strong> possible: changing a secret on a fixed date and after any suspicion. Do it without a vault, and somebody will forget one place. The next scan then fails to log in to a part of the hosts, and perhaps nobody notices for weeks.</p>
+<h3 id="rule-4-watch-it-and-take-it-away">Rule 4: watch it, and take it away</h3>
+<p>Three questions for once a month: Which hosts did it sign in to? Were there sign-ins outside the scan times? Does it still have rights on hosts that are no longer scanned? The last question is often forgotten. Rights are given when somebody needs them, and later nobody remembers to take them away.</p>
+<h3 id="tell-people-before-you-start">Tell people before you start</h3>
+<p>A scan that is authorised can still frighten people. Send a short message to the owners of the hosts, to the SOC and to the service desk before a new scan runs for the first time. Five facts are enough: the day, the time in UTC and in local time, the address of the scanner, the name of the account, and the number to call if something looks wrong.</p>
+<p>The SOC needs this message for a second reason. The scanner makes hundreds of connections in a few minutes, and the SOC's tools will report it. If the SOC does not know about the scan, somebody loses an hour. If the SOC simply ignores everything that comes from the scanner's address, an attacker who takes over the scanner is invisible. So the SOC should know the times as well, and look closely at anything outside them.</p>
+<h3 id="two-things-to-refuse">Two things to refuse</h3>
+<ul><li><em>"Use my account, it works everywhere."</em> Then the logs show a person who scans at night. When this person leaves, the scans fail. And the secret of a human being is now stored in a tool.
+</li>
+<li><em>"Switch off the protection for the scan."</em> Sometimes a protection program stops the scanner. The answer is a narrow permission for the scanner's address, approved by the team that owns the protection. Switching it off for all, even for one night, opens the host for everybody else too.
+</li>
+</ul>
+<h2 id="5-the-date">5. The date</h2>
+<p>Back to the eight web servers. By Wednesday the engineer has collected this:</p>
+<div class="t"><table><tr><th>Question
+</th><th>Answer
+</th><th>Who confirmed it
+</th></tr>
+<tr><td>Are the addresses authorised?
+</td><td>Yes. They are in the range of the web servers
+</td><td>he read the document
+</td></tr>
+<tr><td>Are they on the target list?
+</td><td>No. Somebody has to add them
+</td><td>he read the list
+</td></tr>
+<tr><td>Does the time fit?
+</td><td>Yes: about 141 of 180 minutes
+</td><td>his calculation
+</td></tr>
+<tr><td>Is there other work on these hosts on Saturday at 14:00?
+</td><td>No. Their maintenance window is on Thursday nights
+</td><td>the change manager
+</td></tr>
+<tr><td>Does the account exist there?
+</td><td>Not yet. The Linux team needs until Friday, and tests it on Monday
+</td><td>the Linux team
+</td></tr>
+</table></div>
+<p>So the coming Saturday, 14 November, is too early. The addresses could be added, and the scan would run. But the login would perhaps fail, and the first report about internet banking would be a report that misses most of the facts.</p>
+<p>He writes: "First full scan on Saturday 21 November. The list changes on Monday 16 November, after the login test. If you need something before that, we can do a look from outside this Saturday. It would show open doors and no missing updates."</p>
+<p>Notice the form of this answer. It has a date and a reason. It offers something for the meantime, and says honestly what that is worth.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="finding">Finding</h3>
+<p>On Monday 16 November the target list for the Linux servers changes from 30 to 38 addresses. The first scan of all 38 is planned for Saturday 21 November.</p>
+<h3 id="evidence">Evidence</h3>
+<ul><li><strong>Permission:</strong> the signed document covers the range, the method and the time. The engineer notes its number and the page beside the change.
+</li>
+<li><strong>Time:</strong> 141 minutes calculated, 180 available.
+</li>
+<li><strong>Account:</strong> the Linux team created it on the eight servers on Friday. On Monday it signs in to web-17 as a test. It can read the list of packages. It tries to change a file in the system folder, and this is refused, as it should be.
+</li>
+<li><strong>Not confirmed:</strong> whether the account works on the other seven. The test was made on one server only.
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<p>The scan may run on Saturday. Before that, the login is tested on the other seven servers too, on Tuesday. One test proves one server. The eight servers were built from the same image, a ready-made copy of a configured system, so the engineer expects no surprise, but a test costs less than a lost week.</p>
+<h3 id="action">Action</h3>
+<ul><li>He adds the eight addresses one by one, and not the whole network. In the free part of the network, somebody may put a device next year that must not be scanned.
+</li>
+<li>He tells the SOC the day, the time, the scanner's address and the account name.
+</li>
+<li>He writes one line into the change record: who asked, who authorised, what was added, on which day.
+</li>
+</ul>
+<h3 id="check">Check</h3>
+<p>On Saturday the scan of 38 servers ends at 16:19, after 139 minutes. This is close to the estimate. More important are two other lines in the result: 38 of 38 hosts answered, and 38 of 38 logins worked. Digital Channels gets its first report on Monday 23 November.</p>
+<p>What would have stopped the plan? A calculated time of more than 160 minutes, a login that can write, or an address outside the signed range. Each one of these alone is enough.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>Your company rents three servers in the data centre of a supplier. Your own CISO has signed: "All systems that we use may be scanned." Is this enough?
+</li>
+</ol>
+<p>Answer: No. The servers belong to the supplier, and other customers may share the same network. Your CISO cannot give permission for somebody else's systems. Read the contract, and ask the supplier for a written agreement with the exact addresses, the method, the time and a contact. The words "all systems that we use" are also too wide to be checked.</p>
+<ol start="2"><li>The weekly scan of 60 servers takes 170 minutes, and the time ends after 180. In January, 15 servers will be added. What do you calculate, and what do you suggest?
+</li>
+</ol>
+<p>Answer: 170 divided by 60 is about 2.8 minutes for each host. 75 hosts need about 213 minutes, and only 180 are available. Suggest something now, before January: two parts on two days, a second scanner, or a longer time that the owners agree to.</p>
+<ol start="3"><li>Why is it useful that the scanner's account can sign in only from the scanner's address?
+</li>
+</ol>
+<p>Answer: A stolen secret is then worth little, because it does not work from another computer. And each attempt from elsewhere fails with a clear trace that the SOC can see.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Change freeze</strong> — A period in which changes to certain systems are not allowed because the business needs calm.
+</li>
+<li><strong>Credentials</strong> — The name of an account together with its secret, such as a password or a private key.
+</li>
+<li><strong>Domain controller</strong> — A Windows server that checks the sign-ins of all staff.
+</li>
+<li><strong>Least rights</strong> — The principle that an account can do what its task needs, and nothing more.
+</li>
+<li><strong>Maintenance window</strong> — A planned time in which changes to a system may be made.
+</li>
+<li><strong>Rotation</strong> — Changing a secret on a fixed date and after any suspicion.
+</li>
+<li><strong>Target list</strong> — The list of addresses that a scanner is told to try.
+</li>
+<li><strong>Vault</strong> — A system that keeps secrets in encrypted form, gives them only to approved people and programs, and records each use.
+</li>
+<li><strong>Written authorisation</strong> — A signed document that says who may scan which systems, how, when, and whom to call.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>No scan without a signed document that names the ranges, the method, the time, the contacts and the moment to stop.
+</li>
+<li>What you may scan, what you scan and what exists are three lists. Compare them on a fixed date.
+</li>
+<li>Calculate the length of a scan from a real one. Keep it away from maintenance windows, and decide about freezes in advance.
+</li>
+<li>The scanner's account is used only to read, works from one place, keeps its secret in a vault and is watched.
+</li>
+<li><strong>At work this week:</strong> ask to see the authorisation for one scan. Compare its ranges with the target list.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Technical Guide to Information Security Testing and Assessment</em>, NIST SP 800-115 (September 2008), National Institute of Standards and Technology, Appendix B for the Rules of Engagement: <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf">https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf</a>
+</li>
+<li><em>Scanning a System</em>, Greenbone OPENVAS SCAN manual, GOS 24.10, for the rights of the scanner's account: <a href="https://docs.greenbone.net/GSM-Manual/gos-24.10/en/scanning.html">https://docs.greenbone.net/GSM-Manual/gos-24.10/en/scanning.html</a>
+</li>
+<li><em>Nessus Credentialed Checks</em>, Tenable Nessus documentation: <a href="https://docs.tenable.com/nessus/Content/NessusCredentialedChecks.htm">https://docs.tenable.com/nessus/Content/NessusCredentialedChecks.htm</a>
+</li>
+</ul>
+<p>The seven questions and the four rules for the account were written for this course. They are not a published standard.</p>
+<nav class="pn" aria-label="Lessons"><a href="S03-L01.html">← S03-L01 — Four ways to look at a host</a><a href="S03-L03.html">S03-L03 — When a scan can do harm →</a></nav></main></body></html>

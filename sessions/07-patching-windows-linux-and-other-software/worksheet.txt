@@ -1,0 +1,62 @@
+Lab 07 deliverable: what 97 per cent really means, and the plan that repairs it
+
+Complete Lab 07 (see the lab lesson in this session). Then copy the template below into your answer and fill in every line. Copy the lines of a block as often as you need them.
+
+Submit the lab of this session before you open the next session. Later sessions show results of earlier labs.
+
+Write short lines. Do not paste the 469 rows, and do not submit the workbook. Use only the fictional bank. Do not include the name, the hosts or the data of a real employer. One answer holds at most 20,000 characters, counting spaces and line ends, and no attachment. Text beyond that is lost, and you may see no warning. Keep yours under 18,000.
+
+PART 1. THE REPORT
+- What the two numbers behind the 97 per cent count:
+- Each reason why this figure does not answer the question "how many of our servers run the January update?", and which servers it hides (one line for each reason):
+
+PART 2. THE TRUE POSITION
+- Servers proved / missing / unknown, and their sum:
+- Share that is proved, with the arithmetic:
+- Highest share that is possible, with the arithmetic:
+- Patched with Meridian Patch, proved / missing / unknown:
+- Patched by the vendor, proved / missing / unknown:
+- Linux team, proved / missing / unknown:
+- Without an owner, proved / missing / unknown:
+- What you decided about the 128 servers that the formula calls unknown, and why:
+- The servers that the report calls Installed, proved / missing / unknown:
+
+PART 3. THE CAUSES
+Windows servers patched with Meridian Patch (copy for each group)
+- What went wrong:
+- Number and names:
+- The facts for one server, with its values:
+- What the servers of the group have in common, or "nothing seen":
+Linux servers (copy for each problem)
+- What went wrong:
+- Number and names:
+- The facts for one server, with its values:
+Linux servers with a problem, as a number of servers:
+Three questions
+- Servers that run the update although the report does not count them or calls them failed, and what this says about the report:
+- What each hold costs the bank today, and what should happen with it:
+- The servers patched with Meridian Patch that are still unknown, why, and what you ask for:
+
+PART 4. JAVA AND TOMCAT
+- Message 3: what is true, and what it leaves out:
+- Servers with at least one old copy:
+- Kind of old copy / servers / the work / late today or not (one line for each kind):
+- Servers that are proved and have no old copy, and their share of all servers:
+
+PART 5. WHAT IS URGENT
+- Servers with the date 11 February that are not proved:
+- Which of them can be repaired and proved by that date, in which window, and what must happen before it:
+- The others, one line for each kind: next window / what you ask for / who signs / until when:
+
+PART 6. THE FIX PLAN (at most 8 blocks, in the order in which the work starts)
+- Group and number:
+- Owner:
+- Work, first and for next month:
+- Date, and why it is in time:
+- Safe stop (first batch / result that stops the work / who decides):
+- Proof:
+
+PART 7. THE CORRECTED MESSAGE
+- Text for the board paper (at most 120 words):
+- Message 5: your count, what follows from the ring rule, and the day:
+- Two rules for the monthly report:

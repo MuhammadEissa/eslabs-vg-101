@@ -1,0 +1,29 @@
+Lab 04 deliverable: 40 findings checked, grouped, and three tickets
+
+Complete Lab 04 (see the lab lesson in this session). Then copy the template below into your answer and fill in every line. The fixed versions come from the snapshot of 25 December 2026 and the advisories in the lab files. Do not use newer values.
+
+Submit the lab of this session before you open the next session. Later sessions show results of earlier labs.
+
+Write short lines. The workbook is for your own work: do not submit it, and do not paste the evidence.
+
+Use only the fictional bank. Do not include the name, the hosts or the data of a real employer. One answer holds at most 20,000 characters, counting spaces and line ends, and no attachment. Text beyond that is lost, and you may see no warning. Keep yours under 18,000.
+
+PART 1. THE 40 RESULTS (one line for each finding, at most 20 words; use the bank's four results)
+Number | result | the fact that decides (for a repeat: the earlier number)
+F-10701 |
+F-10702 |
+(continue to F-10740)
+
+PART 2. THE FALSE POSITIVES (one line for each finding that you marked false positive)
+Number | why the scanner was wrong | what would have to change on this host to make the finding true
+
+PART 3. THE OPEN FINDINGS (one line for each finding that you marked cannot tell yet)
+Number | what is missing | whom you ask today | the day you look again | which answer would confirm it, and which would reject it
+
+PART 4. THE GROUPS (one line for each group of confirmed findings)
+Group | team | cause | fix | hosts | numbers of the findings
+
+PART 5. THREE TICKETS (copy the twelve lines of s04-ticket-template.txt for each)
+TICKET 1, Server team:
+TICKET 2, Linux team:
+TICKET 3, Network security team:

@@ -1,0 +1,378 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S04-L04 — Many findings, few jobs | VG 101</title><meta name="description" content="Session 04: Checking findings"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/04-checking-findings/S04-L04-many-findings-few-jobs.md">View on GitHub</a></div></div><main><p class="ses">Session 04: Checking findings</p><h1>S04-L04 — Many findings, few jobs</h1><h2 id="overview">Overview</h2>
+<p>A team cannot work with a list of findings. It works with jobs. This lesson shows how to turn confirmed findings into groups, so that each group is one job for one team. The key is a question that scanners do not ask: why is the repair not there?</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S04-O4</strong> Group findings by root cause and fix
+</li>
+</ul>
+<h2 id="1-twelve-lines-before-lunch">1. Twelve lines before lunch</h2>
+<p>It is 11:00. These twelve confirmed findings are on your screen, and at 11:30 you talk to the team leads. All programs and flaws are invented.</p>
+<div class="t"><table><tr><th>No.
+</th><th>Host
+</th><th>Finding
+</th><th>What the evidence says
+</th></tr>
+<tr><td>1
+</td><td>GMB-SRV011
+</td><td>Report tool: flaw A
+</td><td>Version 3.1; the tool was never told to update this server
+</td></tr>
+<tr><td>2
+</td><td>GMB-SRV011
+</td><td>Report tool: flaw B
+</td><td>The same
+</td></tr>
+<tr><td>3
+</td><td>GMB-SRV012
+</td><td>Report tool: flaw A
+</td><td>Version 3.1; the same reason
+</td></tr>
+<tr><td>4
+</td><td>GMB-SRV012
+</td><td>Report tool: flaw B
+</td><td>The same
+</td></tr>
+<tr><td>5
+</td><td>GMB-SRV013
+</td><td>Report tool: flaw A
+</td><td>Version 3.4 is on the disk; the service runs since October and still works with 3.1
+</td></tr>
+<tr><td>6
+</td><td>GMB-SRV013
+</td><td>Report tool: flaw B
+</td><td>The same
+</td></tr>
+<tr><td>7
+</td><td>GMB-WKS-B03-011
+</td><td>Drawing program: flaw C
+</td><td>Old version; the user has been abroad since November
+</td></tr>
+<tr><td>8
+</td><td>GMB-WKS-B03-012
+</td><td>Drawing program: flaw C
+</td><td>The same
+</td></tr>
+<tr><td>9
+</td><td>GMB-SRV020
+</td><td>Old encryption allowed
+</td><td>A setting from 2019
+</td></tr>
+<tr><td>10
+</td><td>GMB-SRV021
+</td><td>Old encryption allowed
+</td><td>The same setting
+</td></tr>
+<tr><td>11
+</td><td>GMB-SRV022
+</td><td>Old encryption allowed
+</td><td>The same setting
+</td></tr>
+<tr><td>12
+</td><td>GMB-SRV020
+</td><td>Old encryption allowed, second service
+</td><td>The same setting, which counts for both services
+</td></tr>
+</table></div>
+<p>How many jobs are these? Think for a moment and write down a number.</p>
+<p>If you count findings, you say 12. If you count flaws, you say 4. If you count hosts, you say 8. None of these numbers helps a team lead. He wants to know what his people must do.</p>
+<p>The answer is <strong>four jobs</strong>:</p>
+<div class="t"><table><tr><th>Job
+</th><th>Findings
+</th><th>Work
+</th></tr>
+<tr><td>Report tool, no update
+</td><td>1 to 4
+</td><td>Install 3.4 on two servers
+</td></tr>
+<tr><td>Report tool, not restarted
+</td><td>5 and 6
+</td><td>Restart one service
+</td></tr>
+<tr><td>Drawing program
+</td><td>7 and 8
+</td><td>Reach two laptops that are away
+</td></tr>
+<tr><td>Old encryption
+</td><td>9 to 12
+</td><td>Change one setting on three servers
+</td></tr>
+</table></div>
+<p>Look at findings 1 and 5. They have the same title, the same flaw and the same colour in the report. Still, they are not in the same job. One needs an installation, and the other needs one restart that takes two minutes. If you put both into "update the report tool", somebody will install 3.4 on GMB-SRV013 again, where it already is. The finding will still be there the next day, because the service was not restarted.</p>
+<h2 id="2-three-words-symptom-cause-fix">2. Three words: symptom, cause, fix</h2>
+<p>When a doctor sees a rash, the rash is a sign of something. The doctor asks what is behind it. A finding is also a sign.</p>
+<ul><li>The <strong>symptom</strong> is what the scanner reports: an old version, a wrong setting.
+</li>
+<li>The <strong>root cause</strong> is the reason why this state exists here. "The service was not restarted." "The update tool does not know this server." In the lab and in tickets we often say only "cause".
+</li>
+<li>The <strong>fix</strong> is the piece of work that closes the finding.
+</li>
+</ul>
+<p><strong>Grouping</strong> means putting all the findings together that one fix closes. At the bank there is one more condition. Findings belong into one group if <strong>the same team closes them with the same work, for the same cause</strong>.</p>
+<p>Why the cause, if the work is what counts? Because the cause decides which work really helps. Take three servers with the same old version:</p>
+<div class="t"><table><tr><th>Server
+</th><th>Cause
+</th><th>The work that helps
+</th><th>The work that does not help
+</th></tr>
+<tr><td>X
+</td><td>The update was never offered
+</td><td>Add the server to the tool, and install
+</td><td>Press "install again"
+</td></tr>
+<tr><td>Y
+</td><td>The installation stopped with an error
+</td><td>Find and remove the error, then install
+</td><td>Add the server to the tool
+</td></tr>
+<tr><td>Z
+</td><td>The new version is on the disk, but the service still starts from the old folder
+</td><td>Change the start folder, and restart
+</td><td>Install
+</td></tr>
+</table></div>
+<p>The scanner prints three identical lines. If you send "please update X, Y and Z", the team does the same thing three times. One server is fixed, and two come back to you next week. And the team begins to believe that the scanner is wrong.</p>
+<h2 id="3-how-to-find-the-cause">3. How to find the cause</h2>
+<p>You ask "why" until the answer is something that a person can change. In practice you need two or three steps, and the evidence usually gives them.</p>
+<blockquote><p>GMB-SRV013 has the flaw. <strong>Why?</strong> The old version is running. <strong>Why?</strong> The service started before the update came. <strong>Why was it not restarted?</strong> The tool installs, and nobody was told to restart.</p>
+</blockquote>
+<p>You can stop here. The first "why" leads to the fix for today: restart. The last one leads to something larger: who tells somebody to restart? You need the first for the ticket. The last is for a talk with the team lead, and it can prevent the next ten findings.</p>
+<p>When the repair is not on a host, the reason is nearly always one of these:</p>
+<div class="t"><table><tr><th>Cause
+</th><th>How you recognise it
+</th><th>Who can change it
+</th></tr>
+<tr><td>No tool looks after this program or host
+</td><td>The host is missing in the tool, or no package was ever made
+</td><td>The team that runs the tool
+</td></tr>
+<tr><td>The installation failed
+</td><td>An error in the history, always on the same date
+</td><td>The patching team
+</td></tr>
+<tr><td>Installed, but not running
+</td><td>The start time is before the installation
+</td><td>The patching team, with the service owner
+</td></tr>
+<tr><td>Somebody stopped it on purpose
+</td><td>A note that updates are on hold, with a date
+</td><td>The person who did it, or the owner
+</td></tr>
+<tr><td>The tool cannot reach the host
+</td><td>The last contact is weeks ago
+</td><td>The team that looks after the host
+</td></tr>
+<tr><td>It is nobody's job
+</td><td>No owner in the inventory
+</td><td>The head of the department
+</td></tr>
+<tr><td>There is no repair
+</td><td>The maker says so, or support has ended
+</td><td>The owner, by replacing or protecting it
+</td></tr>
+</table></div>
+<p>Do not guess the cause from the title. Read the history of the host. An error message is worth more than ten opinions, because it often names the problem in plain words.</p>
+<p>If you cannot find the cause, write "cause not known". Do not invent one. Then the first line of the ticket is "find out why", and this is honest work too.</p>
+<h2 id="4-four-rules-for-good-groups">4. Four rules for good groups</h2>
+<p><strong>Rule 1: one team.</strong> If two teams must act, make two groups, even if the flaw is the same. The Endpoint team cannot restart a server.</p>
+<p><strong>Rule 2: one kind of work.</strong> Ask: could one person do all of these with the same steps, one after the other? If yes, it is one group. If some hosts need an additional step, for example an error that must be removed first, make a second group.</p>
+<p><strong>Rule 3: many flaws are no problem.</strong> A new version closes all flaws that were repaired up to that day. Fifteen different CVE IDs on one server can be one job. Look at the highest version that is needed. If flaw A is repaired from 3.2 and flaw B from 3.4, the job is "3.4 or later", and never "3.2 for A".</p>
+<p><strong>Rule 4: the number of findings says little.</strong> A group with 40 lines can be one click. A group with a single line can be the replacement of a server. Write down for each group the number of <strong>hosts</strong> and the kind of work. The number of lines may stand beside it, but it says nothing about the effort and nothing about the danger.</p>
+<h3 id="when-to-split-a-group-again">When to split a group again</h3>
+<p>Sometimes a group is right and still too large for one ticket. Split it if</p>
+<ul><li>there are many hosts and many service owners, and waiting for one of them would stop all the others;
+</li>
+<li>the hosts can only be changed in different time windows;
+</li>
+<li>one host must go earlier than the others, for example because strangers can reach it and somebody has approved a night for it alone.
+</li>
+</ul>
+<p>Do not split only because the owners differ. Four hosts with two owners and one common window fit into one ticket. Name both owners in it.</p>
+<p>Give the parts the same group name with a number: "report tool 1 of 2". Then everybody can see that they belong together, and one part does not get lost.</p>
+<h3 id="when-not-to-merge">When not to merge</h3>
+<p>People like short lists, so there is a pressure to make groups larger than they are. "All Windows things" is not a group. "Everything on GMB-SRV013" is not a group either, if one part is a restart and another part is a decision about an old program. The test is always rule 2: the same steps, by the same people. If the description of the group needs the word "or" in the middle of the work, it is probably two.</p>
+<h2 id="5-one-cause-can-be-larger-than-the-list">5. One cause can be larger than the list</h2>
+<p>A cause does not know which hosts you scanned. Suppose that three servers could not install an update because a certificate of the update tool had expired. A certificate is a digital proof of identity, and it has an end date. The list shows three servers. But the certificate is the same everywhere. How many other servers are waiting for their next update, with the same problem?</p>
+<p>So ask one more question for each group: <strong>who else has this cause, and does not have a finding yet?</strong> Then there are two pieces of work:</p>
+<ul><li>close the findings of today, on the hosts in the list;
+</li>
+<li>remove the cause, so that it does not make new findings next month.
+</li>
+</ul>
+<p>The first one goes to the team as a ticket. The second one often has another owner and needs more time. Write it down separately. If you hide it in the ticket for the three servers, the ticket will stay open for months, or somebody will close it when the three servers are done, and nobody will ever look at the certificate.</p>
+<p>There is also a small calculation that convinces managers. Suppose the certificate stops the updates on 60 servers, and each month brings 2 new findings on each of them. That is 120 new lines a month. One hour of work on the certificate prevents them all. Nobody sees this in a list that is ordered by findings. In a list that is ordered by causes, it is the first line.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>The programs and the versions are invented.</p>
+<h3 id="finding">Finding</h3>
+<p>On Friday 15 January 2027 the analyst has 9 confirmed findings for the Server team. All of them are about the program "Meridian File Sync", older than 7.2. They are on six servers: GMB-SRV041 to GMB-SRV046. Three servers show two flaws each. The other three show one flaw each.</p>
+<h3 id="evidence">Evidence</h3>
+<ul><li><strong>SRV041, 042, 043:</strong> version 6.9. The history of the update tool shows no attempt. These servers were built in December and are not in the tool's list.
+</li>
+<li><strong>SRV044, 045:</strong> version 6.9. The history shows "stopped: the program is in use" on 5 January and again on 12 January.
+</li>
+<li><strong>SRV046:</strong> version 7.2 is on the disk. The service has been running since 2 December. The installation was on 12 January.
+</li>
+<li>One flaw is repaired from 7.0 and the other from 7.2.
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<p>Three groups, although all nine findings have the same program and the same team.</p>
+<div class="t"><table><tr><th>Group
+</th><th>Servers
+</th><th>Cause
+</th><th>Fix
+</th></tr>
+<tr><td>Sync 1
+</td><td>041, 042, 043
+</td><td>Not in the list of the tool
+</td><td>Add them to the tool, install 7.2 or later
+</td></tr>
+<tr><td>Sync 2
+</td><td>044, 045
+</td><td>The program was in use at the time of the installation
+</td><td>Stop the service first, install 7.2 or later, start it
+</td></tr>
+<tr><td>Sync 3
+</td><td>046
+</td><td>Installed, not restarted
+</td><td>Restart the service
+</td></tr>
+</table></div>
+<p>The target is 7.2 for all, because it closes both flaws. 7.0 would leave one open.</p>
+<h3 id="action">Action</h3>
+<p>She sends three short tickets to the same team lead. For Sync 1 she writes a second note to the person who builds new servers: "New servers do not come into the list of the update tool. Which others were built since December?"</p>
+<h3 id="check">Check</h3>
+<p>The answer comes on Monday: five servers were built, and not three. The other two have no finding yet, because the program is not on them. They would have missed the next Windows update. The cause was larger than the list, and the list would not have shown it.</p>
+<h2 id="case">Case</h2>
+<p>Al Noor Health is a fictional hospital group in Abu Dhabi. On Monday 25 January 2027 Maha Idris, the IT operations manager, asks you to bring order into eight confirmed findings. The programs and the flaws are invented.</p>
+<div class="t"><table><tr><th>No.
+</th><th>Host
+</th><th>Finding
+</th><th>Evidence
+</th></tr>
+<tr><td>1
+</td><td>anh-clin-02
+</td><td>Image viewer older than 5.4
+</td><td>Version 5.1. Tool: "failed, no permission to write into the program folder"
+</td></tr>
+<tr><td>2
+</td><td>anh-clin-03
+</td><td>Image viewer older than 5.4
+</td><td>Version 5.1. Tool: "failed, no permission to write into the program folder"
+</td></tr>
+<tr><td>3
+</td><td>anh-clin-10
+</td><td>Image viewer older than 5.4
+</td><td>Version 5.4 on the disk since 14 January. Running since 20 December: 5.1
+</td></tr>
+<tr><td>4
+</td><td>anh-pha-02
+</td><td>Image viewer older than 5.4
+</td><td>Version 5.1. The server belongs to a vendor, and the hospital may not change it
+</td></tr>
+<tr><td>5
+</td><td>anh-wks-adm-007
+</td><td>Image viewer older than 5.4
+</td><td>Version 5.1. Tool: last contact 30 November
+</td></tr>
+<tr><td>6
+</td><td>anh-wks-adm-009
+</td><td>PDF tool older than 11
+</td><td>Version 10.2. Tool: last contact 2 December
+</td></tr>
+<tr><td>7
+</td><td>anh-clin-02
+</td><td>Image viewer older than 5.2, another flaw
+</td><td>Version 5.1
+</td></tr>
+<tr><td>8
+</td><td>anh-clin-10
+</td><td>Image viewer older than 5.2, another flaw
+</td><td>Running: 5.1
+</td></tr>
+</table></div>
+<p>The Server team looks after the servers whose names start with <code>anh-clin-</code>. The Endpoint team looks after the workstations, whose names start with <code>anh-wks-</code>.</p>
+<ol><li>Make the groups. For each one, name the team, the cause, the fix and the findings.
+</li>
+<li>A colleague suggests one ticket: "Update the image viewer everywhere." Name two hosts where this ticket goes wrong, and say what would happen there.
+</li>
+<li>Which group has a cause that is probably larger than these eight lines? What do you ask, and whom?
+</li>
+</ol>
+<p><strong>This Case is practice. You do not submit it.</strong> Write your own answers before you read on.</p>
+<h3 id="model-answers">Model answers</h3>
+<p><strong>1. The groups.</strong> There are four.</p>
+<div class="t"><table><tr><th>Group
+</th><th>Team
+</th><th>Cause
+</th><th>Fix
+</th><th>Findings
+</th></tr>
+<tr><td>A
+</td><td>Server
+</td><td>The tool may not write into the program folder
+</td><td>Correct the permission, install 5.4 or later
+</td><td>1, 2, 7
+</td></tr>
+<tr><td>B
+</td><td>Server
+</td><td>Installed on 14 January, not restarted
+</td><td>Restart the viewer service
+</td><td>3, 8
+</td></tr>
+<tr><td>C
+</td><td>The vendor, through the pharmacy manager
+</td><td>The hospital may not change this server
+</td><td>Ask the vendor for the update and for a date
+</td><td>4
+</td></tr>
+<tr><td>D
+</td><td>Endpoint
+</td><td>The two workstations have had no contact with the tool for weeks
+</td><td>Bring back the contact, then both programs are updated
+</td><td>5, 6
+</td></tr>
+</table></div>
+<p>Group D may surprise you: two different programs in one group. The work is the same for both. Somebody finds the two computers and repairs the connection to the tool, and then the tool does the rest. If you made two groups here, because you expected two different installations, your answer is not wrong. But ask yourself which work comes first.</p>
+<p><strong>2. One ticket for everything.</strong> On anh-clin-10, the team would install 5.4 again, and it is already there. The finding stays until somebody restarts the service. On anh-pha-02, the team may not work at all. It either stops, or it changes a pharmacy server against the contract. On anh-clin-02 and 03, the same error would come again, because the ticket does not mention the permission.</p>
+<p><strong>3. The larger cause.</strong> Group A and group D are both good answers. For A, ask the lead of the Server team: "On how many other servers has the tool no permission to write into the program folder?" For D, ask the Endpoint team for a list of all workstations with a last contact more than two weeks ago. For D, the list will probably be long, because computers of the hospital travel, stay in cupboards or are repaired.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>Ten servers have the same old version. On seven, the installation failed with the same error. On three, it was never started, because they are missing in the tool. How many groups are there?
+</li>
+</ol>
+<p>Answer: Two. The program and the team are the same, but the work is different: remove the error and install, or add the servers to the tool and install.</p>
+<ol start="2"><li>One server has 15 findings with 15 different CVE IDs. All are repaired by one new version of the same program. The highest one is repaired from 9.6. What do you write as the target?
+</li>
+</ol>
+<p>Answer: One group, and the target "9.6 or later". One installation closes all 15.</p>
+<ol start="3"><li>A manager says: "Group K has 80 findings and group M has one, so K comes first." What do you answer?
+</li>
+</ol>
+<p>Answer: The number of lines says nothing about the effort or the danger. K can be one automatic update, and M can be an old system that must be replaced. First look at the hosts, the work and how serious the findings are.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Fix</strong> — In this course, one piece of work that closes one or more findings, such as one update, one change of a setting or one replacement.
+</li>
+<li><strong>Grouping</strong> — Putting all the findings together that one fix closes.
+</li>
+<li><strong>Root cause</strong> — The reason why a flaw is still on a host, such as an installation that failed or a restart that did not happen.
+</li>
+<li><strong>Symptom</strong> — What the scanner reports, such as an old version or a wrong setting.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>A team works with jobs. One group is the same work, by the same team, for the same cause.
+</li>
+<li>The same finding on two hosts can need two different jobs. Different findings can need only one.
+</li>
+<li>Ask "why is the repair not there?" and read the answer in the history of the host.
+</li>
+<li>Ask who else has the same cause. Write this work down separately.
+</li>
+<li><strong>At work this week:</strong> take one product with many findings. Count the causes, and compare this number with the number of lines.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Technical Guide to Information Security Testing and Assessment</em> (section 7.3, on finding the causes), NIST SP 800-115 (September 2008), National Institute of Standards and Technology: <a href="https://csrc.nist.gov/pubs/sp/800/115/final">https://csrc.nist.gov/pubs/sp/800/115/final</a>
+</li>
+<li><em>Guide to Enterprise Patch Management Planning: Preventive Maintenance for Technology</em>, NIST SP 800-40 Rev. 4 (April 2022), National Institute of Standards and Technology: <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">https://csrc.nist.gov/pubs/sp/800/40/r4/final</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S04-L03.html">← S04-L03 — Repaired, but the number looks old</a><a href="S04-L05.html">S04-L05 — A ticket that nobody has to call about →</a></nav></main></body></html>

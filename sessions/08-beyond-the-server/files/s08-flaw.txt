@@ -1,0 +1,43 @@
+SESSION 08 LAB: THE FLAW, IN SHORT
+
+CVE: CVE-2026-59374
+Product: Spring Framework, a library that many Java programs use
+Flaw: Spring Framework can miss its own list of fields that a web form may not set
+CVSS 3.1: 7.5 (High), given by VMware
+Vector: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N
+EPSS: 0.00326
+On the KEV list on the day of the snapshot: no
+Maker's page: https://spring.io/security/cve-2026-59374
+
+AFFECTED AND FIXED RELEASES (from the maker's page, read on 2026-12-25)
+7.0.0 to 7.0.10    fixed in 7.0.11, free for everybody. The maker also has a small fix for 7.0.10,
+                   only for customers with a paid support contract
+6.2.0 to 6.2.20    fixed in 6.2.21, only for customers with a paid support contract
+Older lines are affected too. Their fixes also need a contract. The bank has no such contract.
+
+WHEN IS A PROGRAM AT RISK? (from the same page, in the words of this course)
+To bind means: the library copies the fields of a web form or request into an object, which is a set of values that the program
+keeps together, for example one customer. Nobody writes the copying by hand. This is also called data binding.
+A program is at risk only if all three are true:
+1. It binds fields that a user sends to an object.
+2. It protects certain fields with an exact list: of fields that may not be set, or of the few fields that may be set.
+   The protected fields are nested: a field inside another object, an entry with a name, or a numbered place in a list.
+3. The list of forbidden fields holds no wildcard (a sign such as * that stands for many names), or there is no
+   stricter list of allowed fields.
+If one of the three is not true, the program holds the library but cannot be attacked through this flaw.
+
+FROM 6.2 TO 7.0 (a note of the bank's developers)
+From 6.2 to 7.0 is a step to a new main version. A program does not simply go on working with it: its developers
+must change the code and test it before the image is built again. A step inside one line, such as 7.0.8 to 7.0.11,
+needs no change in the code.
+
+WHERE IS THE FLAWED CODE?
+In the package spring-context. The packages of one release carry the same version number.
+
+Every image, service, supplier and message of this lab is invented.
+
+Data captured on 2026-12-25.
+NVD: This product uses the NVD API but is not endorsed or certified by the NVD. The titles, families and product names are the words of this course, not of the NVD.
+CVSS: CVSS is owned by FIRST and used by permission. Each score is given with its vector. https://www.first.org/cvss/
+EPSS: Exploit Prediction Scoring System, by the EPSS Special Interest Group at FIRST; model v2026.06.15, scores of 2026-12-24. https://www.first.org/epss/
+KEV: Known Exploited Vulnerabilities catalogue of CISA, version 2026.12.23. CISA does not endorse this course.

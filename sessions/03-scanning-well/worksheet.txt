@@ -1,0 +1,47 @@
+Lab 03 deliverable: what we really scanned, and the plan for January
+
+Complete Lab 03 (see the lab lesson in this session). Then copy the template below into your answer and fill in every line. Use only the files of the lab. Do not scan anything for it.
+
+Submit the lab of this session before you open the next session. Later sessions show results of earlier labs.
+
+Write short lines. For a group of hosts, write a range such as "GMB-FS07 to FS12", or the number and your filter if the names are scattered. The workbook is for your own work: do not submit it.
+
+Use only the fictional bank. Do not include the name, the hosts or the data of a real employer. One answer holds at most 20,000 characters, counting spaces and line ends, and no attachment. Text beyond that is lost, and you may see no warning. Keep yours under 18,000.
+
+PART 1. STATES AND FIGURES
+- Hosts with login / without login / not scanned:
+- The same three numbers for SC-01:
+- for SC-02:
+- for SC-03:
+- for SC-04:
+- for SC-05:
+- for SC-09:
+- Coverage (both numbers and the percentage):
+- Login success (both numbers and the percentage):
+- What "completed" and "100" tell you, and what they do not:
+- The colleague who counts finished hosts only: his figure, and which hosts disappear:
+- The colleague who uses every result of December: higher or lower, and what is wrong with it:
+
+PART 2. THE GROUPS AND THEIR CAUSES (copy these lines for each group)
+- Hosts, number and state:
+- What the results show:
+- Cause, or "not confirmed" with your best explanation and whom you would ask:
+- Found in (file and day):
+
+PART 3. THE PERMISSION
+- Jobs that broke a rule (for each: job number, rule or part, evidence, what it led to):
+- What needs a new signature before it can be done, and why:
+- Outside addresses: what you compared, the result, and why it matters:
+
+PART 4. DEVICES THAT NEED MORE CARE
+- The devices, and the evidence with times:
+- What should have happened at that moment:
+- From now on: the method, the person who must be ready, and the point at which the work stops:
+
+PART 5. THE SCAN PLAN FOR JANUARY (one line for each gap)
+Gap | method | do first, and who | signature | day and time (UTC) | check
+1 |
+2 |
+(continue for every gap)
+
+PART 6. MESSAGE TO THE CISO (at most 120 words)

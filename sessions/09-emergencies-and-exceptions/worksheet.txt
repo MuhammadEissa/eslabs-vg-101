@@ -1,0 +1,44 @@
+Submit your log as text. Copy this template, and fill it in while you work, one release after the other. Write each answer with its reason. Each release says at its end what an answer must contain.
+
+Submit the lab of this session before you open the next session. Later sessions show results of earlier labs.
+
+Open each release only when the answers to the one before it are written. Never change an earlier answer. Add a correction in the release in which you notice it.
+
+Everything here belongs to a fictional bank. Do not paste data of a real organisation, and do not write phone numbers.
+
+LAB 09, EMERGENCY LOG
+
+RELEASE 1 (at most 3,700 characters)
+- 1a:
+- 1b:
+- 1c:
+- What I assume, because nobody has shown it yet:
+- Finished, on my own clock (date and time):
+
+RELEASE 2 (at most 3,900 characters)
+- 2a:
+- 2b:
+- 2c:
+- What I assume, because nobody has shown it yet:
+- Correction to an earlier release, if any (which answer, what is right, how I know):
+- Finished, on my own clock (date and time):
+
+RELEASE 3 (at most 3,900 characters)
+- 3a:
+- 3b:
+- What I assume, because nobody has shown it yet:
+- Correction to an earlier release, if any (which answer, what is right, how I know):
+- Finished, on my own clock (date and time):
+
+RELEASE 4 (at most 5,500 characters)
+- 4a:
+- 4b:
+- 4c:
+- What I assume, because nobody has shown it yet:
+- Correction to an earlier release, if any (which answer, what is right, how I know):
+- Finished, on my own clock (date and time):
+
+LOOK BACK (at most 150 words, 1,000 characters)
+- An assumption of mine that turned out to be wrong, and how I found out:
+- Was my decision reasonable when I made it? The facts that I had:
+- What I would do differently, and why:

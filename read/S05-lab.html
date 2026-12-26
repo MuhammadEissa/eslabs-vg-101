@@ -1,0 +1,466 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 05 — A ranked plan that fits the hours of the teams | VG 101</title><meta name="description" content="Session 05: Deciding what to fix first"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/05-deciding-what-to-fix-first/lab.md">View on GitHub</a></div></div><main><p class="ses">Session 05: Deciding what to fix first</p><h1>Lab 05 — A ranked plan that fits the hours of the teams</h1><p class="note">Submit your work on <a href="https://eslabs.academy/courses/vg-101">ESLabs Academy</a>. Your instructor marks it there.</p><section class="files"><h2>Files</h2><ul><li><a href="../sessions/05-deciding-what-to-fix-first/files/s05-findings.csv" download>Lab 05: list of 600 findings (CSV)</a></li><li><a href="../sessions/05-deciding-what-to-fix-first/files/s05-fixes.csv" download>Lab 05: the 30 fixes (CSV)</a></li><li><a href="../sessions/05-deciding-what-to-fix-first/files/s05-cve-snapshot.csv" download>Lab 05: extract of the CVE snapshot (CSV)</a></li><li><a href="../sessions/05-deciding-what-to-fix-first/files/s05-credits.txt" download>Lab 05: credits for the scores (TXT)</a></li><li><a href="../sessions/05-deciding-what-to-fix-first/worksheet.txt" download>Answer template (TXT)</a></li></ul></section><h2 id="objectives">Objectives</h2>
+<p>By the end of this lab you will be able to:</p>
+<ul><li><strong>VG101-S05-O1</strong> Use CVSS v4.0 and v3.1 correctly, including what the base score leaves out
+</li>
+<li><strong>VG101-S05-O2</strong> Use EPSS and known-exploited lists, and say what each cannot tell you
+</li>
+<li><strong>VG101-S05-O3</strong> Add asset criticality, exposure and existing controls
+</li>
+<li><strong>VG101-S05-O4</strong> Build a decision rule or tree and test it on real workload
+</li>
+<li><strong>VG101-S05-O5</strong> Defend a priority order, including what is deferred
+</li>
+</ul>
+<p>Time: about 3 to 4 hours, in two sittings. No scanner is needed.</p>
+<p>The first sitting is Tasks 1 to 4, and the second is Tasks 5 to 7. Task 4 ends with a good place to stop.</p>
+<h2 id="scenario">Scenario</h2>
+<p>It is Tuesday 5 January 2027 at Gulf Meridian Bank, a fictional bank in the UAE. The bank's scans of the last weeks are in one list with 600 rows. Eight teams will fix things from Wednesday 6 January to Tuesday 19 January, and their hours are limited.</p>
+<p>Mariam Qasim leads vulnerability management. She writes to you:</p>
+<blockquote><p>I need one plan for the next two weeks. Use our rule, not your feeling. Tell each team what it does and in which order. Tell me what will not be done, who answers for it and by which date. The CISO will ask why, so give me the reasons.</p>
+</blockquote>
+<p>The CISO is the chief information security officer, the most senior person responsible for security in the bank.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p><strong>Files.</strong> All four are attached to this lab.</p>
+<div class="t"><table><tr><th>File
+</th><th>What it holds
+</th></tr>
+<tr><td><code>s05-findings.csv</code>
+</td><td>600 rows. Each row is one report that one host has one flaw. You work in this file
+</td></tr>
+<tr><td><code>s05-fixes.csv</code>
+</td><td>30 rows. Each row is one piece of work that closes one or more findings
+</td></tr>
+<tr><td><code>s05-cve-snapshot.csv</code>
+</td><td>For reading only: every published score of each flaw in the list, with its vector, who gave it, and where it comes from
+</td></tr>
+<tr><td><code>s05-credits.txt</code>
+</td><td>Who publishes the scores, and the terms
+</td></tr>
+</table></div>
+<p>The scores, the EPSS values and the known-exploited dates come from a snapshot of 25 December 2026. Do not look up newer values: your result would no longer match the lab. The hosts, the teams and the scan results are invented.</p>
+<p>The list is an extract. It holds only what is still open after the December updates, and a real scan would show more rows for one missing update.</p>
+<h3 id="the-columns-of-the-list-of-findings">The columns of the list of findings</h3>
+<div class="t"><table><tr><th>Column
+</th><th>Letter
+</th><th>Meaning
+</th></tr>
+<tr><td><code>finding_id</code>
+</td><td>A
+</td><td>Number of the row, such as F-10001
+</td></tr>
+<tr><td><code>scan</code>
+</td><td>B
+</td><td>The scan that reported it. SC-01 to SC-03 log in to the host. SC-04, SC-05 and SC-09 look from inside the bank without a login. SC-07 looks from the internet
+</td></tr>
+<tr><td><code>first_seen</code>
+</td><td>C
+</td><td>Day of the first scan that showed it
+</td></tr>
+<tr><td><code>host</code>
+</td><td>D
+</td><td>The computer or device
+</td></tr>
+<tr><td><code>finding</code>
+</td><td>E
+</td><td>The flaw, in the words of this course
+</td></tr>
+<tr><td><code>cve</code>
+</td><td>F
+</td><td>The CVE ID. Empty when the problem has none
+</td></tr>
+<tr><td><code>cvss4_score</code>, <code>cvss4_type</code>
+</td><td>G, H
+</td><td>The CVSS v4.0 score and its label
+</td></tr>
+<tr><td><code>cvss3_score</code>
+</td><td>I
+</td><td>The CVSS v3.1 score. If two organisations gave one, the list shows the higher
+</td></tr>
+<tr><td><code>scored_by</code>
+</td><td>J
+</td><td>Who gave the scores in this row
+</td></tr>
+<tr><td><code>epss</code>
+</td><td>K
+</td><td>The EPSS probability, from 0 to 1
+</td></tr>
+<tr><td><code>kev_added</code>
+</td><td>L
+</td><td>Day on which CISA put the flaw on its list of known exploited vulnerabilities (KEV). Empty means: not on that list on the day of the snapshot
+</td></tr>
+<tr><td><code>criticality</code>
+</td><td>M
+</td><td>How important the <strong>host</strong> is to the bank
+</td></tr>
+<tr><td><code>exposure</code>
+</td><td>N
+</td><td><code>internet</code> if a stranger on the internet can reach the host, otherwise <code>internal</code>
+</td></tr>
+<tr><td><code>reached_through</code>
+</td><td>O
+</td><td>The path that an attacker must use to reach the flaw
+</td></tr>
+<tr><td><code>patching_team</code>
+</td><td>P
+</td><td>The team that makes the change
+</td></tr>
+<tr><td><code>repair_needed</code>
+</td><td>Q
+</td><td><code>yes</code> if the last installation on this host failed, so that a person must find the cause
+</td></tr>
+<tr><td><code>fix_id</code>
+</td><td>R
+</td><td>The fix that closes the finding
+</td></tr>
+<tr><td><code>evidence</code>
+</td><td>S
+</td><td>What the scanner read
+</td></tr>
+<tr><td><code>cvss4_vector</code>, <code>cvss3_vector</code>
+</td><td>T, U
+</td><td>The vectors behind the scores in G and I
+</td></tr>
+</table></div>
+<p><code>s05-fixes.csv</code> has the columns <code>fix_id</code>, <code>fix</code>, <code>patching_team</code> and <code>work</code> (the kind of work). <code>s05-cve-snapshot.csv</code> has <code>cve</code>, <code>product</code>, <code>flaw</code>, <code>cvss_version</code>, <code>cvss_type</code>, <code>score</code>, <code>vector</code>, <code>scored_by</code>, <code>epss</code>, <code>epss_percentile</code>, <code>epss_model</code>, <code>kev_added</code>, <code>source</code> and <code>captured_on</code>.</p>
+<h3 id="the-banks-priority-rule">The bank's priority rule</h3>
+<p>One flaw on one host is one finding. If two scans report it, it is still one finding.</p>
+<ol><li><strong>Start.</strong>
+<ul><li>On the KEV list (<code>kev_added</code> has a date): <strong>P1</strong> on an internet-facing host, <strong>P2</strong> on an internal host.
+</li>
+<li>Otherwise, a score of 7.0 or more (rated High or Critical), <strong>or</strong> a missing CVSS score, <strong>or</strong> a missing EPSS value: <strong>P2</strong> on an internet-facing host, <strong>P3</strong> on an internal host.
+</li>
+<li>Anything else: <strong>P4</strong>.
+</li>
+</ul>
+</li>
+<li><strong>Raise by one class, once,</strong> if the EPSS value is 0.10 or more, or if the host's criticality is <code>Critical</code> or <code>not rated</code>. A raise never makes a P1. So P4 becomes P3, P3 becomes P2, and P2 stays P2.
+</li>
+<li><strong>A control cancels the raise</strong> if it stands on the path that the attacker must use. Only two controls count:
+<ul><li>the web application firewall, for a <code>web request</code> to a host whose name starts with <code>web-</code>;
+</li>
+<li>the jump servers, for <code>remote administration</code> of a host whose name starts with <code>GMB-PAY</code>, <code>cbs-</code> or <code>card-</code>.
+</li>
+</ul>
+</li>
+</ol>
+<p>A control never lowers the class of step 1, and it never closes a finding.</p>
+<ol start="4"><li><strong>Which score.</strong> Use the v4.0 score if the row has one, otherwise the v3.1 score. Use it only to see whether it is 7.0 or more. Never rank a v3.1 number against a v4.0 number. Never multiply EPSS by CVSS.
+</li>
+<li><strong>Order inside one class.</strong> On the KEV list first. Then internet-facing before internal. Then by EPSS: values of 0.10 or more first, from high to low; then missing values; then values below 0.10, from high to low. Then the fix that needs fewer hours. Then the lower fix number.
+</li>
+</ol>
+<p>The rule is short on purpose, and it simplifies two things. Step 1 looks at the exposure of the host, and not at whether a stranger can reach this one flaw. Step 3 looks at the path, and does not ask whether the control really stops this attack.</p>
+<p>A web application firewall checks requests to a website before the site sees them. A jump server is the only computer from which administrators may open a remote session to certain servers.</p>
+<p><strong>The rule for a missing score.</strong></p>
+<blockquote><p>A missing score is not a low score. Leave the cell empty and show "none" under "scored by". Never enter 0, never call it Low and never drop the row. Place the finding by the other evidence: known exploitation, exposure, likelihood and the vendor's advisory. Until someone has assessed it, it takes the bank's default for an unscored finding.</p>
+</blockquote>
+<p>The bank's default is in step 1: P2 on an internet-facing host, P3 on an internal host, before any raise.</p>
+<h3 id="days-approvals-and-hours">Days, approvals and hours</h3>
+<p>For this plan, the clock of every finding starts on 5 January 2027. Days are calendar days. Normally the clock starts on the day on which the finding was first seen, as in the lessons. The bank makes one exception, for this list only: its rule and its days are new since 1 January, and many findings are older than that. The column <code>first_seen</code> still shows the true age.</p>
+<div class="t"><table><tr><th>Class
+</th><th>Fix within
+</th><th>Due date
+</th><th>An exception is approved by
+</th><th>Longest exception
+</th></tr>
+<tr><td>P1
+</td><td>3 days
+</td><td>8 January
+</td><td>CISO
+</td><td>14 days
+</td></tr>
+<tr><td>P2
+</td><td>14 days
+</td><td>19 January
+</td><td>CISO
+</td><td>30 days
+</td></tr>
+<tr><td>P3
+</td><td>30 days
+</td><td>4 February
+</td><td>Service owner and vulnerability management lead
+</td><td>90 days
+</td></tr>
+<tr><td>P4
+</td><td>90 days
+</td><td>5 April
+</td><td>Service owner and vulnerability management lead
+</td><td>180 days
+</td></tr>
+</table></div>
+<p>An exception is a written permission to miss the due date in one named case. It runs from the due date.</p>
+<div class="t"><table><tr><th>Team
+</th><th>Hours for this plan
+</th></tr>
+<tr><td>Security engineering
+</td><td>115
+</td></tr>
+<tr><td>Server
+</td><td>148
+</td></tr>
+<tr><td>Endpoint
+</td><td>82
+</td></tr>
+<tr><td>Linux
+</td><td>68
+</td></tr>
+<tr><td>Network security
+</td><td>48
+</td></tr>
+<tr><td>Directory services
+</td><td>32
+</td></tr>
+<tr><td>Identity
+</td><td>24
+</td></tr>
+<tr><td>Cloud
+</td><td>48
+</td></tr>
+<tr><td><strong>Total</strong>
+</td><td><strong>565</strong>
+</td></tr>
+</table></div>
+<p>Routine work is already taken out. Hours cannot move from one team to another, because the teams have different skills and access.</p>
+<p>What a fix costs depends on the column <code>work</code> in <code>s05-fixes.csv</code>:</p>
+<div class="t"><table><tr><th><code>work</code>
+</th><th>Hours
+</th></tr>
+<tr><td><code>tool</code>
+</td><td>4 for the fix, whatever the number of hosts, plus 1 for each host with <code>repair_needed</code> = yes
+</td></tr>
+<tr><td><code>by hand</code>
+</td><td>4 for the fix, plus 1 for each started group of 25 hosts (1 to 25 hosts: 1 hour; 26 to 50 hosts: 2 hours)
+</td></tr>
+<tr><td><code>firmware</code>
+</td><td>4 for each device
+</td></tr>
+<tr><td><code>replacement</code>
+</td><td>16 for each host
+</td></tr>
+<tr><td><code>vendor</code>
+</td><td>0 hours of the bank. The vendor does the work in its next window, on 13 February 2027
+</td></tr>
+</table></div>
+<p>Security engineering also spends 1 hour to check each fix in the plan, and 2 hours to write each exception. One exception can cover all the hosts of one fix.</p>
+<h3 id="other-facts-that-you-may-need">Other facts that you may need</h3>
+<ul><li><code>GMB-SRV001</code> to <code>GMB-SRV005</code> and <code>GMB-SRV097</code> to <code>GMB-SRV101</code> are test servers. No customer or colleague depends on them.
+</li>
+<li>The hosts <code>GMB-LEG01</code> to <code>03</code> and <code>lnx-old-01</code> and <code>02</code> stood in no inventory. Nobody has rated them. IT Infrastructure is their temporary owner and has asked for their replacement.
+</li>
+<li>The branch routers (<code>br-rtr-01</code> to <code>14</code>) get no more updates from their maker. The Network Team owns them.
+</li>
+<li>Digital Channels owns the internet banking web servers. IT Infrastructure owns the application servers and the vendor-managed servers.
+</li>
+<li>The next planning period is 20 January to 2 February, and the others follow every two weeks. Each team has the same hours again in each period. For planning, assume that it can use all of them for the deferred work.
+</li>
+<li><strong>Who answers for a deferred fix?</strong> The lead of the team that does the work. If a vendor does the work: the owner of the hosts. An owner never approves a delay alone: the vulnerability management lead must sign too.
+</li>
+<li>Leads who are named: Mariam Qasim (vulnerability management), Faisal Darwish (Server team), Khalid Aziz (Linux team). For another team write "Network security team lead", for example.
+</li>
+</ul>
+<h2 id="tasks">Tasks</h2>
+<h3 id="task-1-prepare-the-workbook">Task 1. Prepare the workbook</h3>
+<ol><li>Open <code>s05-findings.csv</code> in Excel or LibreOffice Calc. If a window asks about the separator, choose the comma. <strong>If your computer writes 0,5 and not 0.5,</strong> set the point as the decimal sign before you open the file. In Excel, look for "Use system separators" in the options and turn it off. In LibreOffice, choose "English (USA)" as the language in the import window.
+</li>
+<li>Save it at once as a new workbook, for example <code>lab05.xlsx</code>. <strong>Do not save over the CSV file.</strong> Your spreadsheet may show dates in your local format, and a saved CSV would keep the changed form.
+</li>
+<li>Name the sheet <code>findings</code>.
+</li>
+<li>Add a second sheet with the name <code>fixes</code>. Open <code>s05-fixes.csv</code>, copy all its cells and paste them into cell A1 of this sheet.
+</li>
+</ol>
+<p>You should now have 600 rows under the headings on the first sheet, and 30 on the second.</p>
+<p><strong>Check that the numbers are numbers.</strong> Type these formulas into three empty cells far to the right, for example AE1 to AE3:</p>
+<div class="t"><table><tr><th>Formula
+</th><th>Result
+</th></tr>
+<tr><td><code>=COUNT(K2:K601)</code>
+</td><td>511
+</td></tr>
+<tr><td><code>=COUNT(G2:G601)</code>
+</td><td>72
+</td></tr>
+<tr><td><code>=COUNT(I2:I601)</code>
+</td><td>507
+</td></tr>
+</table></div>
+<p>If you get 0 or another number, your spreadsheet has read some numbers as text or as dates. It will show no error later, but many classes will be wrong. Close the file, change the decimal sign as in step 1, and open the CSV again.</p>
+<h3 id="task-2-give-every-finding-a-class">Task 2. Give every finding a class</h3>
+<p>Add eight columns to the sheet <code>findings</code>. Type the heading in row 1 and the formula in row 2. Then copy the formulas down to row 601. If your spreadsheet uses semicolons between the parts of a formula, replace each comma with a semicolon.</p>
+<div class="t"><table><tr><th>Column
+</th><th>Heading
+</th><th>Formula in row 2
+</th><th>What it does
+</th></tr>
+<tr><td>V
+</td><td><code>listed</code>
+</td><td><code>=COUNTIFS(D$2:D2,D2,E$2:E2,E2)</code>
+</td><td>1 the first time a host and flaw appear, 2 when they appear again
+</td></tr>
+<tr><td>W
+</td><td><code>score</code>
+</td><td><code>=IF(G2&lt;&gt;"",G2,IF(I2&lt;&gt;"",I2,""))</code>
+</td><td>v4.0 if there is one, otherwise v3.1, otherwise empty and never 0
+</td></tr>
+<tr><td>X
+</td><td><code>start</code>
+</td><td><code>=IF(L2&lt;&gt;"",IF(N2="internet",1,2),IF(OR(W2="",K2=""),IF(N2="internet",2,3),IF(W2&gt;=7,IF(N2="internet",2,3),4)))</code>
+</td><td>Step 1 of the rule
+</td></tr>
+<tr><td>Y
+</td><td><code>raise</code>
+</td><td><code>=IF(OR(K2&gt;=0.1,M2="Critical",M2="not rated"),1,0)</code>
+</td><td>Step 2: is there a reason to raise?
+</td></tr>
+<tr><td>Z
+</td><td><code>control</code>
+</td><td><code>=IF(OR(AND(O2="web request",LEFT(D2,4)="web-"),AND(O2="remote administration",OR(LEFT(D2,7)="GMB-PAY",LEFT(D2,4)="cbs-",LEFT(D2,5)="card-"))),1,0)</code>
+</td><td>Step 3: does a control stand on the path?
+</td></tr>
+<tr><td>AA
+</td><td><code>class</code>
+</td><td><code>=IF(AND(X2&gt;2,Y2=1,Z2=0),X2-1,X2)</code>
+</td><td>The class: 1 for P1 to 4 for P4
+</td></tr>
+<tr><td>AB
+</td><td><code>place</code>
+</td><td><code>=AA2*1000+IF(L2="",100,0)+IF(N2="internet",0,10)+IF(K2="",2,IF(K2&gt;=0.1,1-K2,4-K2))</code>
+</td><td>Step 5 as one number. The smallest number comes first
+</td></tr>
+<tr><td>AC
+</td><td><code>first_row</code>
+</td><td><code>=IF(COUNTIFS(D$2:D2,D2,R$2:R2,R2)=1,1,0)</code>
+</td><td>1 in one row for each host and fix, so that a host is counted once
+</td></tr>
+</table></div>
+<p>Do not sort this sheet. The formulas in V and AC count from the top, and a sort would change them. To look at some rows, use a filter. A filter on <code>listed</code> = 1 leaves each finding once.</p>
+<p>Check that no cell shows an error. To count, type a formula into an empty cell to the right of the table, for example AE5. This one, for example, counts the different findings in P1: <code>=COUNTIFS(V:V,1,AA:AA,1)</code>. A filter works too: the spreadsheet shows how many rows it found.</p>
+<p><strong>Checkpoint.</strong> <code>=COUNTIFS(V:V,1)</code> must give <strong>572 different findings</strong>, and your four classes together must also give 572. If not, look first at column V: did you copy the formulas down to row 601, and is the sheet unsorted?</p>
+<p>Three mistakes are easy to make here:</p>
+<ul><li>You count a class without <code>listed</code> = 1. Then the repeats are counted too.
+</li>
+<li>You sort this sheet.
+</li>
+<li>You copy a formula from this page and your spreadsheet changes the quotation marks into curly ones. Type them again.
+</li>
+</ul>
+<p>Then write down:</p>
+<ul><li>how many rows are repeats, on which kind of host, and the two scans that saw each of them;
+</li>
+<li>how many <strong>different</strong> findings are P1, P2, P3 and P4;
+</li>
+<li>how many different findings had a reason to be raised that a control cancelled. Count the rows with <code>listed</code> = 1, <code>start</code> greater than 2, <code>raise</code> = 1 and <code>control</code> = 1: <code>=COUNTIFS(V:V,1,X:X,"&gt;2",Y:Y,1,Z:Z,1)</code>.
+</li>
+</ul>
+<h3 id="task-3-read-before-you-trust-the-formula">Task 3. Read before you trust the formula</h3>
+<p>Look at these six rows and explain each class in one or two sentences, from the facts in the row:</p>
+<p><code>F-10034</code>, <code>F-10472</code>, <code>F-10006</code>, <code>F-10591</code>, <code>F-10036</code>, <code>F-10521</code></p>
+<p>For each one, give the class of step 1, the final class, and the fact that decided.</p>
+<p>Then answer two questions about scores:</p>
+<ol><li>For <code>F-10032</code> the list shows a v4.0 score and a v3.1 score. Which one does the rule use? What does the label in <code>cvss4_type</code> tell you, and what does this number leave out about the bank?
+</li>
+<li>Compare <code>F-10109</code> and <code>F-10485</code>. What class does each one get, and which fact makes the difference? What do their EPSS values and their empty <code>kev_added</code> cells tell you, and what do they <strong>not</strong> tell you?
+</li>
+</ol>
+<h3 id="task-4-handle-the-rows-without-a-score">Task 4. Handle the rows without a score</h3>
+<p>Filter the sheet <code>findings</code> for <code>scored_by</code> = none and <code>listed</code> = 1.</p>
+<ol><li>How many different findings have no score? How many of them are P2, and how many are P3?
+</li>
+<li>Why can a row have no score? Find two different reasons in the list. Give one example of each, with the fact that places it.
+</li>
+<li>For one of your two examples, name the next piece of evidence that you would ask for, and the person or team that you would ask.
+</li>
+</ol>
+<p><strong>This is a good place to stop.</strong> Save the workbook, and write Parts 1 to 3 of your answer while the rows are fresh in your mind.</p>
+<h3 id="task-5-from-findings-to-fixes">Task 5. From findings to fixes</h3>
+<p>One update can close many findings. So you rank fixes, not rows. A fix takes the class and the place of its highest finding.</p>
+<p>Add these columns to the sheet <code>fixes</code>, and copy the formulas down to row 31:</p>
+<div class="t"><table><tr><th>Column
+</th><th>Heading
+</th><th>Formula in row 2
+</th></tr>
+<tr><td>E
+</td><td><code>findings</code>
+</td><td><code>=COUNTIFS(findings!R:R,A2,findings!V:V,1)</code>
+</td></tr>
+<tr><td>F
+</td><td><code>hosts</code>
+</td><td><code>=COUNTIFS(findings!R:R,A2,findings!AC:AC,1)</code>
+</td></tr>
+<tr><td>G
+</td><td><code>repairs</code>
+</td><td><code>=COUNTIFS(findings!R:R,A2,findings!AC:AC,1,findings!Q:Q,"yes")</code>
+</td></tr>
+<tr><td>H
+</td><td><code>hours</code>
+</td><td><code>=IF(D2="tool",4+G2,IF(D2="by hand",4+ROUNDUP(F2/25,0),IF(D2="firmware",4*F2,IF(D2="replacement",16*F2,0))))</code>
+</td></tr>
+<tr><td>I
+</td><td><code>place</code>
+</td><td><code>=MINIFS(findings!AB:AB,findings!R:R,A2)</code>
+</td></tr>
+<tr><td>J
+</td><td><code>class</code>
+</td><td><code>=INT(I2/1000)</code>
+</td></tr>
+</table></div>
+<p><code>MINIFS</code> needs Excel 2019 or later, Microsoft 365, or LibreOffice. Without it, make a pivot table from the sheet <code>findings</code>: <code>fix_id</code> as rows and the <strong>minimum</strong> of <code>place</code> as the value. Copy the result into column I. The pivot table also checks your formula if you have both.</p>
+<p>Now copy the whole table and paste it as <strong>values</strong> into a third sheet with the name <code>plan</code> ("Paste special", then "Values"). If you paste formulas, the numbers change when you sort. Sort that sheet by <code>place</code>, then by <code>hours</code>, then by <code>fix_id</code>, each from small to large. Use all three, because some fixes have the same <code>place</code>. This is the ranked list of fixes.</p>
+<h3 id="task-6-fill-the-hours">Task 6. Fill the hours</h3>
+<p>Work down the sheet <code>plan</code> from the first row. Keep a small table with the hours that each team has left.</p>
+<ol><li>If the team has enough hours for the fix, plan it and subtract the hours.
+</li>
+<li>If it does not, defer the fix and go to the next row. A smaller fix lower in the list may still fit.
+</li>
+<li>Only a <code>replacement</code> may be split: plan as many hosts as fit, and defer the others.
+</li>
+<li>A <code>vendor</code> fix is not in your plan. It is deferred to the vendor's window.
+</li>
+<li>For each fix in the plan, add 1 hour of Security engineering for the check. For each exception, add 2 hours.
+</li>
+</ol>
+<p>Two things to remember while you work:</p>
+<ul><li>A fix can hold findings of different classes. Its P1 hosts must be finished by 8 January, and the others follow. For each P1 fix, list the hosts that have a P1 finding: in the sheet <code>findings</code>, filter for <code>class</code> = 1.
+</li>
+<li>A deferred fix needs an <strong>exception</strong> only if it cannot be finished by its due date. If the next planning period is early enough, it needs an owner and a date, and no exception.
+</li>
+</ul>
+<h3 id="task-7-defend-the-plan">Task 7. Defend the plan</h3>
+<ol><li>For each deferred fix, or part of a fix, write: how many hosts and hours, the due date, who answers for it, the date on which it will be done, and whether it needs an exception, from whom and until when. Show how you found the date.
+</li>
+<li>A colleague proposes to do every finding with a score of 9.0 or more first. Among the different findings, how many have such a score, and which classes does the bank's rule give them? What would this order put off? Name one finding.
+</li>
+<li>A manager adds up the hours of <strong>all</strong> 30 fixes, with their checks and exceptions, and compares the sum with 565. What does the manager conclude, and what is wrong with it?
+</li>
+<li>Name one weakness of the bank's rule that you noticed, and what you would check before you change the rule.
+</li>
+</ol>
+<h2 id="what-to-submit">What to submit</h2>
+<p>Submit the lab of this session before you open the next session. Later sessions show results of earlier labs.</p>
+<p>Copy the template from "Lab 05 deliverable" into your answer and fill in every line. It has seven parts:</p>
+<ol><li>The rule as applied: the counts from Task 2.
+</li>
+<li>The six rows and the two questions from Task 3.
+</li>
+<li>The rows without a score, from Task 4.
+</li>
+<li>The ranked plan from Tasks 5 and 6: one line for each fix, in order.
+</li>
+<li>The hours used and left for each team.
+</li>
+<li>What is deferred, from Task 7.
+</li>
+<li>The defence, in at most 300 words.
+</li>
+</ol>
+<p>One answer holds at most 20,000 characters, counting spaces and line ends, and no attachment. Keep yours under 18,000. Do not paste the 600 rows, and do not submit the workbook.</p>
+<h2 id="references">References</h2>
+<ul><li><em>Common Vulnerability Scoring System</em> (v4.0 and v3.1), FIRST: <a href="https://www.first.org/cvss/">https://www.first.org/cvss/</a>
+</li>
+<li><em>Exploit Prediction Scoring System</em>, FIRST: <a href="https://www.first.org/epss/">https://www.first.org/epss/</a>
+</li>
+<li><em>Known Exploited Vulnerabilities Catalog</em>, Cybersecurity and Infrastructure Security Agency: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a>
+</li>
+</ul>
+<p>Credits for the data: CVSS is owned by FIRST and used by permission. EPSS is published by the EPSS Special Interest Group at FIRST. This product uses the NVD API but is not endorsed or certified by the NVD. CISA does not endorse this course.</p>
+<nav class="pn" aria-label="Lessons"><a href="S05-L05.html">← S05-L05 — The plan, and what you leave undone</a><a href="S06-L01.html">S06-L01 — Where patches come from, and when they stop →</a></nav></main></body></html>

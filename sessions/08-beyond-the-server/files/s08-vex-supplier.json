@@ -1,0 +1,30 @@
+{
+ "@context": "https://openvex.dev/ns/v0.2.0",
+ "@id": "https://docs.example.com/vex/meridian-form-engine-3-3-2",
+ "author": "Meridian Software, maker of Form Engine",
+ "timestamp": "2026-12-02T09:00:00Z",
+ "version": 1,
+ "statements": [
+  {
+   "vulnerability": {
+    "name": "CVE-2026-59374"
+   },
+   "timestamp": "2026-12-02T09:00:00Z",
+   "products": [
+    {
+     "@id": "pkg:generic/meridian-form-engine@3.3.2",
+     "subcomponents": [
+      {
+       "identifiers": {
+        "cpe23": "cpe:2.3:a:vmware:spring_framework:6.2.15:*:*:*:*:*:*:*"
+       }
+      }
+     ]
+    }
+   ],
+   "status": "not_affected",
+   "justification": "vulnerable_code_not_in_execute_path",
+   "impact_statement": "Form Engine 3.3.2 reads forms with its own code and does not call the data binding of Spring Framework."
+  }
+ ]
+}

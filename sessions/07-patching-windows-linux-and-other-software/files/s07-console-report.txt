@@ -1,0 +1,17 @@
+Meridian Patch: monthly compliance report
+Cycle: January 2027 (updates released on 12 January 2027)
+Printed: 9 February 2027, 09:00 GST
+Data up to: 8 February 2027, 24:00 GST
+
+  Servers with status Installed        268
+  Servers with status Failed             8
+  Servers counted                      276
+
+  COMPLIANCE                            97 %
+
+How this report counts
+  - It counts the servers that contacted the console on or after 26 January 2027
+    (the last 14 days).
+  - Installed: the installation program ended with code 0 or 3010.
+  - Failed: it ended with any other code.
+  - A server that is not on the console cannot be counted.

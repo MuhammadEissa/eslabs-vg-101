@@ -1,0 +1,285 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S07-L05 — Automation that knows when to stop | VG 101</title><meta name="description" content="Session 07: Patching Windows, Linux and other software"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/07-patching-windows-linux-and-other-software/S07-L05-automation-that-knows-when-to-stop.md">View on GitHub</a></div></div><main><p class="ses">Session 07: Patching Windows, Linux and other software</p><h1>S07-L05 — Automation that knows when to stop</h1><h2 id="overview">Overview</h2>
+<p>A script can patch 300 servers in one night. It can also break 300 servers in one night. The difference is a few lines that say when to stop. In this lesson you plan such lines, you test them with small numbers, and you meet a stop rule that looks right and never stops.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S07-O5</strong> Automate patching with safe stops
+</li>
+</ul>
+<h2 id="1-the-rule-that-did-not-stop">1. The rule that did not stop</h2>
+<p>A fictional online shop, Palm Market, has 40 web servers. A script updates them in groups of 10, one group after the other. Its author has built in a protection: <em>"Stop if more than 20 per cent of a group fail."</em></p>
+<p>One night the new package has a problem. On every fifth server, the shop page does not come back. The table shows the servers that failed.</p>
+<div class="t"><table><tr><th>Group
+</th><th>Servers
+</th><th>Failed
+</th></tr>
+<tr><td>1
+</td><td>10
+</td><td>2
+</td></tr>
+<tr><td>2
+</td><td>10
+</td><td>2
+</td></tr>
+<tr><td>3
+</td><td>10
+</td><td>2
+</td></tr>
+<tr><td>4
+</td><td>10
+</td><td>2
+</td></tr>
+</table></div>
+<p>Does the script stop? How many servers are broken in the morning? And how many would be broken with the rule "stop if <em>one</em> server fails"?</p>
+<p>Two of ten is exactly 20 per cent. The rule says <em>more than</em> 20. So the script does not stop, not after group 1 and not later. In the morning, 8 of 40 servers are broken, and the script reports: "Finished. No group went over the limit." Each line of this report is true.</p>
+<p>With the rule "stop if one fails", the script ends after group 1. Two servers are broken, 8 are new, and 30 are untouched. A person looks at two servers in the morning, and the shop runs.</p>
+<p>This is not an invented detail. Ansible, a widely used automation tool, has a setting with exactly this behaviour. Its documentation says that the percentage "must be exceeded, not equaled".</p>
+<p>Two lessons before we begin. A stop rule must be tried with small numbers. And a limit is a decision about damage: <em>how many broken servers can we carry until somebody wakes up?</em></p>
+<h2 id="2-what-automation-does-and-what-it-does-not">2. What automation does, and what it does not</h2>
+<p><strong>Automation</strong> here means that a tool runs the steps that a person would type: check, install, restart, look. It is faster, and it does not forget step 6 at 03:30. For 300 servers it is the only way.</p>
+<p>But automation does not know what "working" means. A person who sees strange colours on the screen stops and thinks. A script goes on. It repeats good work and bad work with the same speed. So everything that a careful person would notice must be written down as a test before the night.</p>
+<p>There are three kinds of steps, and they need different care:</p>
+<div class="t"><table><tr><th>Step
+</th><th>If it fails
+</th><th>Can the script go on?
+</th></tr>
+<tr><td>Reading: version, free space, last start
+</td><td>Nothing is broken
+</td><td>It leaves this server out and says so
+</td></tr>
+<tr><td>Changing: install, restart
+</td><td>One server may be broken
+</td><td>Only within the limit
+</td></tr>
+<tr><td>Judging: does the service work?
+</td><td>Perhaps all the next ones will be broken too
+</td><td>No. Stop at the first one, in every batch, and call a person
+</td></tr>
+</table></div>
+<p>The third kind is missing in most first scripts. They check whether the <em>installation</em> ended well. They do not check whether the <em>shop</em> works.</p>
+<h2 id="3-safe-stops">3. Safe stops</h2>
+<p>A <strong>safe stop</strong> is a point at which the automation ends by itself, leaves everything in a known state and tells a person. It has five parts. If one is missing, it is only a hope.</p>
+<ol><li><strong>A test before the change.</strong> Is there enough free space? Is the backup from tonight? Is a restart still open from last time? Is the service healthy <em>now</em>? If a server is already sick, you do not want to be blamed for it, and you do not want to hide it.
+</li>
+<li><strong>A small first batch.</strong> A <strong>batch</strong> is the group of servers that is changed at the same time. Begin with one server. Then a few, then more. The first batch should cost little and show much.
+</li>
+<li><strong>A test after the change.</strong> The server is back within a fixed time, it runs the new version, and the service answers a real request.
+</li>
+<li><strong>A limit.</strong> How many may fail before everything stops. Write it as a number of servers, not only as a percentage.
+</li>
+<li><strong>A name.</strong> Who gets the message, who may start the run again, and who may decide to go back.
+</li>
+</ol>
+<h3 id="how-large-is-the-first-batch">How large is the first batch?</h3>
+<p>Think of the worst case: every server in the batch breaks. Can the service live without them? For four servers that share the work, where three can carry it, the batch is one. Not two.</p>
+<p>A pattern that many teams use is 1, then 10 per cent, then larger steps. For 40 servers this could be 1, 4, 10, 25. If the first one fails, 39 are untouched. If a fault appears only in one of ten servers, the first batch may not show it. The second may. So early batches should not contain only simple servers. You learned about good test groups in Session 06.</p>
+<h3 id="how-long-do-you-wait">How long do you wait?</h3>
+<p>Some problems appear at once: the service does not start. Others need an hour: the memory fills slowly. Others need a morning, when 200 people sign in. A script with batches every ten minutes sees only the first kind. So put a longer pause after the first large step, at best one working day. The rings of Session 06 are nothing else than batches with a long pause and a person in between.</p>
+<p>Rings and safe stops do not replace each other. The ring decides which servers go <em>this week</em>. The batches and stops work <em>inside</em> one night.</p>
+<h3 id="what-counts-as-a-failure">What counts as a failure?</h3>
+<p>This question decides if your limit works. Count as failed:</p>
+<ul><li>the installation ended with an error;
+</li>
+<li>the server did not come back within the fixed time;
+</li>
+<li>it came back with the old version;
+</li>
+<li>the service test failed;
+</li>
+<li><strong>the script could not reach the server or read the result.</strong>
+</li>
+</ul>
+<p>The last one is the most important. An unreachable server is easily dropped from the list, and then it is missing above and below the line, as in Lesson S07-L04. In Ansible, for example, an unreachable server is taken out of the list of active servers for the rest of the run, and the limit does not count it. So compare the number of results with the number of servers, after <strong>every batch</strong> and not only at the end. If you started with 40 and have results for 37, the run is not finished.</p>
+<h3 id="after-the-stop">After the stop</h3>
+<p>A stopped run is not a failure of the automation. It has done its job. Now somebody must know the state: which servers are new, which are old, which are broken. The script should print these three lists when it stops, because at 03:00 nobody wants to work them out.</p>
+<p>Then three rules help:</p>
+<ul><li><strong>Nobody raises the limit in the night.</strong> "Let us try 30 per cent" at 03:15 is not a decision. It is tiredness.
+</li>
+<li><strong>Find the cause on one server</strong> before the run starts again.
+</li>
+<li><strong>Start again at the batch that failed,</strong> not at the beginning and not with all the rest.
+</li>
+</ul>
+<p>A half-finished night is uncomfortable. Two versions run side by side. Ask before the project begins if the application can live with this for some days. If it cannot, you need another plan: two complete groups, and a switch between them.</p>
+<h2 id="4-read-a-small-example">4. Read a small example</h2>
+<p>You do not have to write scripts in this course. But you should be able to read one and find its stops. This is a shortened example for Ansible. A text like this is called a <strong>playbook</strong>: a list of steps and the servers that they are for. <strong>Do not run it on real servers.</strong> It is made for reading.</p>
+<pre><code>- hosts: webservers
+  become: true
+  serial: [1, 4, 10]
+  max_fail_percentage: 0
+  tasks:
+    - name: Update the web server package
+      ansible.builtin.apt:
+        name: nginx
+        state: latest
+        only_upgrade: true
+        update_cache: true
+    - name: Restart the server
+      ansible.builtin.reboot:
+        reboot_timeout: 900
+    - name: Ask for the start page
+      ansible.builtin.uri:
+        url: "<a href="http://{{">http://{{</a> inventory_hostname }}/"
+        status_code: 200
+    - name: Is every server still in the run?
+      ansible.builtin.assert:
+        that: ansible_play_hosts | length == ansible_play_hosts_all | length</code></pre>
+<p>Read it from the top:</p>
+<ul><li><code>become: true</code> means that the steps run with administrator rights. Without them, a normal account cannot install or restart.
+</li>
+<li><code>serial</code> gives the batches: first 1 server, then 4, then groups of 10 until all are done.
+</li>
+<li><code>max_fail_percentage: 0</code> means that the run ends if more than 0 per cent of a batch have a failed task. One failed task is enough. A server that Ansible cannot reach is not counted by this limit, and the run goes on.
+</li>
+<li>The first task updates one package. <code>only_upgrade</code> means that it is not installed on servers that do not have it.
+</li>
+<li>The second restarts the server and waits up to 900 seconds, which is 15 minutes. If the server is not back by then, this is a failed task, and the limit counts it.
+</li>
+<li>The third asks for the start page and expects the answer 200, the web's code for "OK".
+</li>
+<li>The last one closes the hole in the limit. At the end of each batch it compares two numbers: the servers that are still in the run, and all the servers at the start. If one has disappeared, the numbers differ, the step fails, and the run stops. Then the message names the <em>healthy</em> servers of the batch as failed. So you still have to make the three lists.
+</li>
+</ul>
+<p>Now look for what is missing. Compare it with the five parts of a safe stop.</p>
+<p>There is <strong>no test before the change</strong>: a server with a full disk fails in the middle, and not at the beginning. The test after the change is weak: a start page may appear although nobody can pay. And each web server asks <em>itself</em> for the page. This does not show that a customer outside can reach it. Nothing checks <strong>which version is running</strong>. And there is <strong>no name</strong>: if it stops at 02:20, who hears about it?</p>
+<p>And one more. If the package is on hold, as in Lesson S07-L02, what happens? You must find out on a test server. Do not guess. A tool may stop with an error, or it may leave the package as it is and call the server "ok".</p>
+<p>A script does not have to be perfect. But you must know its holes, and somebody must look at these places by hand.</p>
+<p><strong>What we tested, and what we did not.</strong> We checked the spelling of this example with Ansible's own syntax check. We tried the stops with 40 invented servers on one computer, with harmless steps in place of the update, the restart and the start page. With one failed task in the second batch, the run stopped after 5 servers. With one unreachable server in the second batch and without the last step, it went on and changed the other 39. With the last step, it stopped after 5. We did not run the example on real web servers.</p>
+<h3 id="try-the-run-without-changes">Try the run without changes</h3>
+<p>Most tools have a mode that shows what would happen and changes nothing. In Ansible it is the option <code>--check</code>, in <code>apt-get</code> it is <code>--simulate</code>, and in <code>unattended-upgrade</code> it is <code>--dry-run</code>. This is a good first step. It does not prove that the restart works, because nothing is restarted. A <strong>dry run</strong> checks your list and your spelling. Only a real change on a test server checks the change.</p>
+<h2 id="5-automation-that-you-already-have">5. Automation that you already have</h2>
+<p>Many products bring their own automation. You do not write the steps, but you still choose the stops.</p>
+<div class="t"><table><tr><th>Product
+</th><th>What you can set
+</th><th>What you must add
+</th></tr>
+<tr><td><code>unattended-upgrades</code> on Ubuntu
+</td><td>Which sources, a list of packages to leave alone, automatic restart and its hour
+</td><td>A look at the log; a rule for the open restarts
+</td></tr>
+<tr><td><code>dnf-automatic</code> on Red Hat
+</td><td>Only report, only download, or install; all updates or security only; restart never, when something changed, or when needed
+</td><td>The same
+</td></tr>
+<tr><td>Windows Autopatch
+</td><td>Rings, days between them, pause
+</td><td>A person who watches the first ring, and a plan for computers that already have a bad update
+</td></tr>
+<tr><td>Azure Update Manager
+</td><td>A schedule and a maintenance window
+</td><td>A test of the service after the window
+</td></tr>
+<tr><td>A patch console
+</td><td>Groups, hours, often a limit
+</td><td>All five parts: read what the product really stops for
+</td></tr>
+</table></div>
+<p>Look at the last column. The products are good at installing. None of them knows your shop page, your payroll or your ward.</p>
+<p>Also ask one question that sounds impolite: <strong>what happens if the automation itself is wrong or in the wrong hands?</strong> It can change every server. That makes it as powerful as the best administrator. Three simple rules follow. Few people may change its steps, and a second person reads each change. Its account has only the rights that it needs. And there is a known way to stop it at once, which somebody has tried.</p>
+<h3 id="when-not-to-automate">When not to automate</h3>
+<ul><li><strong>Three special servers.</strong> The script costs two days, and the work by hand costs one hour a month.
+</li>
+<li><strong>A step that needs a judgement,</strong> such as "the doctor on duty says that it is quiet".
+</li>
+<li><strong>A process that does not work by hand.</strong> Automation makes a good process fast. It also makes a bad process fast. If nobody can say what "finished" means, begin there.
+</li>
+</ul>
+<h2 id="6-a-plan-on-one-page">6. A plan on one page</h2>
+<p>For each automatic run, you should be able to fill in this table. Here it is for the 40 servers of Palm Market, after the bad night.</p>
+<div class="t"><table><tr><th>Question
+</th><th>Answer
+</th></tr>
+<tr><td>Before the change
+</td><td>Free space at least 10 GB; the start page and a test order work; backup is from today. If not: leave the server out and report it
+</td></tr>
+<tr><td>Batches
+</td><td>1, then 4, then 10, then the rest. After the first 5 servers: wait until noon
+</td></tr>
+<tr><td>After the change
+</td><td>Back within 15 minutes; new version is running; start page and test order work
+</td></tr>
+<tr><td>Stop
+</td><td>At the first failure in batches 1 and 2. Later: at 2 servers in one batch that do not install the update or do not come back. A failed test of the page or the order stops the run at once, in every batch. An unreachable server counts as not back
+</td></tr>
+<tr><td>Who
+</td><td>Message to the engineer on call. Only the head of operations starts the run again
+</td></tr>
+<tr><td>At the end
+</td><td>New + old + broken = 40, with names
+</td></tr>
+</table></div>
+<p>"At 2 servers" and "more than 2 servers" are different rules. You saw it in the first section. Write "at", try it with a small example, and ask a colleague what he would do with exactly two.</p>
+<p>Will this plan find every problem? No. But count the damage in the bad night again. The fault hits every fifth server. If the first one is good by luck, the second batch of 4 probably has a bad one. Then the run stops with 5 changed servers in place of 40.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="finding">Finding</h3>
+<p>A public library uses 80 identical computers for its visitors, in 10 branches with 8 computers each. A fictional administrator updates them every month with a script. In December, a bad update of the catalogue program left all 80 without a catalogue for a morning. The script had no stop. On 11 January 2027 he asks for a better plan.</p>
+<h3 id="evidence">Evidence</h3>
+<ul><li>The script changes all 80 computers at the same time, at 06:00. The library opens at 09:00.
+</li>
+<li>It checks one thing: the installation program ended with code 0. In December, all 80 had code 0.
+</li>
+<li>The catalogue program did not open, because a setting was lost. Every visitor saw this at once. No script did.
+</li>
+<li>A branch can work with 6 of its 8 computers.
+</li>
+<li><strong>Not confirmed:</strong> how long it takes to go back. <strong>Next evidence:</strong> try it once on one computer, with a clock.
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<p>The limit was not the first problem, because there was no failure in the script's eyes. The test after the change was missing. So the first new line is a real test: open the catalogue and search for one known book. The second is the batch. If the update can break everything, then at most 2 computers of a branch may change at the same time.</p>
+<h3 id="action">Action</h3>
+<p>On Tuesday, the script updates 1 computer in the main branch. On Wednesday, it updates 1 in every other branch. On Thursday and Friday it does the rest, 2 for each branch at once. After each batch it searches for the known book. At the first failure, it stops and sends a message to the administrator. Only he can start it again.</p>
+<h3 id="check">Check</h3>
+<p>He tests the stop before he trusts it. On one computer he changes the setting on purpose, so that the search fails. The script must stop, print the three lists and send the message. If it does not, the plan is only a text.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A service has six servers and needs five of them. A colleague plans three batches of two, with the rule "stop at the first failure". Which part of the plan is good, and which part do you change?
+</li>
+</ol>
+<p>Answer: The stop rule is good. The batch is too large: while two servers change, only four carry the work. Change one server at a time.</p>
+<ol start="2"><li>At 03:10 a run stops in its second batch, because one server failed. A colleague says: "Allow one more failure, only 25 servers are left." What do you do?
+</li>
+</ol>
+<p>Answer: Nobody changes the limit in the night. Write down which servers are new, old and broken. Find the cause on the broken one. Then the person named in the plan decides when the run starts again.</p>
+<ol start="3"><li>Your colleague did a dry run without errors and wants to change all servers tonight. What did the dry run not show?
+</li>
+</ol>
+<p>Answer: That the server comes back after a restart, that the new version runs and that the service works. A dry run changes nothing, so it cannot show the effect of the change. Use a real change on a test server and then a small first batch.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Automation</strong> — In this lesson: a tool runs the steps of patching that a person would otherwise type.
+</li>
+<li><strong>Batch</strong> — A group of servers that the automation changes at the same time.
+</li>
+<li><strong>Dry run</strong> — A run that shows what would happen and changes nothing.
+</li>
+<li><strong>Playbook</strong> — In Ansible: a text with a list of steps and the servers that they are for.
+</li>
+<li><strong>Safe stop</strong> — A point at which the automation ends by itself, leaves everything in a known state and tells a person.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Automation repeats good and bad work at the same speed. Write down what a careful person would notice.
+</li>
+<li>A safe stop has five parts: a test before, a small first batch, a test after, a limit and a name.
+</li>
+<li>"More than 20 per cent" does not stop at 20 per cent. Try each limit with small numbers.
+</li>
+<li>A server without a result counts as failed. New, old and broken must add up to the number at the start.
+</li>
+<li>Test the stop itself, on purpose, before you need it.
+</li>
+<li><strong>At work this week:</strong> find one automatic job in your company and ask: what makes it stop, and who hears about it?
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Error handling in playbooks</em>, Ansible documentation: <a href="https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_error_handling.html">https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_error_handling.html</a>
+</li>
+<li><em>Special variables</em>, Ansible documentation: <a href="https://docs.ansible.com/ansible/latest/reference_appendices/special_variables.html">https://docs.ansible.com/ansible/latest/reference_appendices/special_variables.html</a>
+</li>
+<li><em>Controlling playbook execution: strategies and more</em>, Ansible documentation: <a href="https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_strategies.html">https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_strategies.html</a>
+</li>
+<li><em>Automatic updates</em>, Ubuntu Server documentation: <a href="https://ubuntu.com/server/docs/how-to/software/automatic-updates/">https://ubuntu.com/server/docs/how-to/software/automatic-updates/</a>
+</li>
+<li><em>DNF Automatic</em>, DNF documentation: <a href="https://dnf.readthedocs.io/en/latest/automatic.html">https://dnf.readthedocs.io/en/latest/automatic.html</a>
+</li>
+<li><em>What is Azure Update Manager?</em>, Microsoft: <a href="https://learn.microsoft.com/en-us/azure/update-manager/overview">https://learn.microsoft.com/en-us/azure/update-manager/overview</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S07-L04.html">← S07-L04 — When &quot;Installed&quot; is not true</a><a href="S07-lab.html">Lab 07 — What a good patch report hides →</a></nav></main></body></html>

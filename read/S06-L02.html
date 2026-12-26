@@ -1,0 +1,320 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S06-L02 — How much testing is enough? | VG 101</title><meta name="description" content="Session 06: Patch management"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/06-patch-management/S06-L02-how-much-testing-is-enough.md">View on GitHub</a></div></div><main><p class="ses">Session 06: Patch management</p><h1>S06-L02 — How much testing is enough?</h1><h2 id="overview">Overview</h2>
+<p>A patch can break the system that it protects. A long test keeps the flaw open. Both are real risks, and hours are few. In this lesson you give each system the test that fits it, and you write a test that another person can repeat.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S06-O2</strong> Test patches in proportion to risk
+</li>
+</ul>
+<h2 id="1-twelve-hours-for-five-applications">1. Twelve hours for five applications</h2>
+<p>It is Wednesday 13 January 2027. The monthly update came out last night. Faisal Darwish, who leads the Server team at Gulf Meridian Bank, has two new colleagues. Before they test real servers, he gives them an exercise about an invented finance company, much smaller than the bank. Five applications of this company need the update, and its people have <strong>12 hours</strong> for the tests. A full test of one application takes 6 hours. Five full tests need 30.</p>
+<div class="t"><table><tr><th>Application
+</th><th>Host rated
+</th><th>Reached from
+</th><th>If it stops
+</th></tr>
+<tr><td>Lunch menu of the staff restaurant
+</td><td>Low
+</td><td>inside
+</td><td>People ask at the counter
+</td></tr>
+<tr><td>Loan offers
+</td><td>High
+</td><td>inside
+</td><td>Loan staff cannot make an offer
+</td></tr>
+<tr><td>Queue numbers in the branches
+</td><td>Medium
+</td><td>inside
+</td><td>Customers stand in a line without numbers
+</td></tr>
+<tr><td>Booking page for appointments
+</td><td>Medium
+</td><td>internet
+</td><td>Customers telephone
+</td></tr>
+<tr><td>Staff telephone list
+</td><td>Low
+</td><td>inside
+</td><td>People use yesterday's printed list
+</td></tr>
+</table></div>
+<p>The colleagues hear three proposals. "Test everything fully" needs 30 hours. "Test nothing, Microsoft has already tested it" needs none. "Give each one the same: 2 hours and 24 minutes" sounds fair, and it is too much for the lunch menu and too little for the loan offer program.</p>
+<p>They need a way to divide the hours that they can explain. Which applications would you test more? Make a short note now. One of the five will surprise you.</p>
+<h2 id="2-what-a-test-can-do-and-what-it-cannot">2. What a test can do, and what it cannot</h2>
+<p>NIST describes the balance in two sentences. Faster patching reduces the time in which attackers can use the flaw, but it "increases the risk of operational disruption because of the lack of testing". Testing first reduces this risk, but it "increases the window of opportunity for attackers". So the question is never "test or patch". It is: <strong>how much are we willing to wait, in order to learn how much?</strong></p>
+<p>The maker has tested the patch. But the maker tested it on its own computers. It does not have your old printer driver, your own programs or your settings. A test at the bank looks for exactly these things: what is special here.</p>
+<p>A test also has limits that you should say aloud:</p>
+<ul><li>It finds only what somebody looks at. If nobody prints during the test, nobody learns that printing is broken.
+</li>
+<li>It finds problems that appear quickly. A fault that needs three weeks to grow will not show on the first day.
+</li>
+<li>It speaks only about systems that are like the test system.
+</li>
+</ul>
+<h3 id="what-usually-breaks">What usually breaks</h3>
+<p>If you know what usually breaks, you know where to look. These five problems are common after a patch, on any system:</p>
+<div class="t"><table><tr><th>What breaks
+</th><th>Example
+</th><th>Who notices it first
+</th></tr>
+<tr><td>The service does not start
+</td><td>A program expects a setting that the update removed
+</td><td>The Server team, within minutes
+</td></tr>
+<tr><td>A connection to another system fails
+</td><td>The update allows only newer, safer connections, and the partner system is old
+</td><td>The users of the other system, often hours later
+</td></tr>
+<tr><td>A device does not work
+</td><td>Printer, card reader, scanner for documents
+</td><td>The people at the counter
+</td></tr>
+<tr><td>Something is slow
+</td><td>A report needs 50 minutes in place of 10
+</td><td>The person who waits for the report
+</td></tr>
+<tr><td>A result is wrong
+</td><td>A rounding rule changed, and a total is different
+</td><td>Perhaps nobody, for weeks
+</td></tr>
+</table></div>
+<p>Read the last column. The Server team notices only the first line by itself. All other lines need somebody who uses the system. And the last line is the most dangerous one, because nothing looks broken. For every system that calculates something, one step of the test must compare a number with a number that is known to be right.</p>
+<h3 id="two-kinds-of-proof">Two kinds of proof</h3>
+<p>This is why the bank uses two kinds of proof. The first is a <strong>planned test</strong>: a person tries named functions and writes down the result. The second is a <strong>small first group</strong> in real use. NIST calls the hosts of such a group <em>canaries</em>: they get the patch first, and they show problems before the large group gets it. The next lesson is about these groups. This lesson is about the planned test.</p>
+<h2 id="3-a-rule-for-the-depth-of-a-test">3. A rule for the depth of a test</h2>
+<p>The bank chose three levels, and the exercise uses them too. Read the table from the top, and stop at the first line that fits.</p>
+<div class="t"><table><tr><th>Level
+</th><th>Use it when…
+</th><th>What is tested before the group's first window
+</th></tr>
+<tr><td>Deep
+</td><td>the hosts are rated Critical, <strong>or</strong> the way back takes longer than the tolerable interruption
+</td><td>Everything in Normal. The way back is also practised once, with a clock
+</td></tr>
+<tr><td>Normal
+</td><td>the hosts are rated High, <strong>or</strong> they can be reached from the internet
+</td><td>Everything in Light. The service owner also tries the three most important functions
+</td></tr>
+<tr><td>Light
+</td><td>anything else
+</td><td>Install, restart, sign in, and see that the main service runs
+</td></tr>
+</table></div>
+<p>Two expressions need an explanation. The <strong>way back</strong> is what you do when the patch must be removed: uninstall it, or return the server to an earlier state. Lesson S06-L04 compares the methods. The <strong>tolerable interruption</strong> is the longest time that the service may be away during a planned change. The service owner says how long this is.</p>
+<p>Why does the first line compare the two? Imagine a service that may stop for 30 minutes, and a way back that needs 40. If the patch fails, you will break your promise, even if everybody works perfectly. So the bank must be more certain <em>before</em> it starts. The importance of the host alone would not show this.</p>
+<h3 id="apply-it-to-the-five-applications">Apply it to the five applications</h3>
+<p>The exercise adds two columns. The service owners of the company gave the first one. Its technicians measured the second.</p>
+<div class="t"><table><tr><th>Application
+</th><th>Rated, reached from
+</th><th>Tolerable interruption
+</th><th>Way back
+</th><th>Level
+</th></tr>
+<tr><td>Lunch menu
+</td><td>Low, inside
+</td><td>240 min
+</td><td>40 min
+</td><td>Light
+</td></tr>
+<tr><td>Loan offers
+</td><td>High, inside
+</td><td>120 min
+</td><td>40 min
+</td><td>Normal
+</td></tr>
+<tr><td>Queue numbers
+</td><td>Medium, inside
+</td><td><strong>30 min</strong>
+</td><td>40 min
+</td><td><strong>Deep</strong>
+</td></tr>
+<tr><td>Booking page
+</td><td>Medium, internet
+</td><td>120 min
+</td><td>40 min
+</td><td>Normal
+</td></tr>
+<tr><td>Telephone list
+</td><td>Low, inside
+</td><td>240 min
+</td><td>40 min
+</td><td>Light
+</td></tr>
+</table></div>
+<p>The surprise is the queue numbers: a Medium host inside the company with the deepest test. The branches have promised that the numbers are never away for more than half an hour.</p>
+<p>Now the hours. A light test takes 1 hour, a normal test 3 and a deep test 6.</p>
+<ul><li>Light: 2 × 1 = 2 hours
+</li>
+<li>Normal: 2 × 3 = 6 hours
+</li>
+<li>Deep: 1 × 6 = 6 hours
+</li>
+<li>Together: <strong>14 hours.</strong> The company has 12.
+</li>
+</ul>
+<h3 id="when-the-hours-are-not-enough">When the hours are not enough</h3>
+<p>The wrong answer is to write "Normal" next to the queue numbers and to say nothing. Then the rule means nothing. There are three honest answers:</p>
+<ol><li><strong>Get more hours.</strong> Two hours of another team, asked for by name.
+</li>
+<li><strong>Move the date.</strong> The queue numbers go one week later, if the due date allows it.
+</li>
+<li><strong>Make the way back shorter.</strong> This is often the best one. The team can save the state of the server just before the change and return to it in 20 minutes. Twenty is less than 30, so the first line of the rule no longer fits. The host is Medium and inside. The level becomes Light, and the total is 2 + 6 + 1 = 9 hours.
+</li>
+</ol>
+<p>Look at what happened in the third answer. Nobody made the rule weaker. The team removed the <em>reason</em> for the deep test. <strong>A good way back is worth more than a long test,</strong> because it also helps against the faults that no test finds.</p>
+<h3 id="what-the-rule-leaves-out">What the rule leaves out</h3>
+<p>The rule is short on purpose, and it simplifies. It looks at the group of hosts and not at the content of the patch. An update that changes the way people sign in deserves more care than an update for a printer function, even on the same server. The rule does not see this. So one person reads the maker's notes for each update, and may raise a level by hand, with a written reason. Nobody may lower a level by hand.</p>
+<h3 id="where-the-test-takes-place">Where the test takes place</h3>
+<p>A test needs a place where a mistake does no harm. The bank has ten test servers. They have the same version of Windows and the same settings as the real ones, and copies of the most used programs with invented customer data. Real customer data does not belong on a test server: more people can sign in there, and fewer people watch it.</p>
+<p>Not every program has a copy. For some, the bank tests on <strong>one real server of a group</strong>, in the window, while the others still work without the update. This is allowed only if three things are true: the others can carry the work, the way back is ready, and somebody tries the functions before the users arrive. If one of the three is missing, the group needs a test copy first.</p>
+<h2 id="4-is-the-test-group-like-the-real-group">4. Is the test group like the real group?</h2>
+<p>A test on the wrong computers gives a good feeling and no knowledge. Microsoft says the same about its own updates: computers of the IT department "usually don't have the applications or device drivers that are truly a representative sample of your network". <strong>Representative</strong> means: like the whole group in the things that matter.</p>
+<p>The bank's first workstation group is 40 computers of the IT staff. All of them stand in the main offices. Compare them with the 610 workstations in the branches:</p>
+<div class="t"><table><tr><th>
+</th><th>IT pilot, 40
+</th><th>Branches, 610
+</th></tr>
+<tr><td>Version of Windows 11
+</td><td>26H2
+</td><td>24H2
+</td></tr>
+<tr><td>Card reader for customers' cards
+</td><td>none
+</td><td>almost all
+</td></tr>
+<tr><td>Receipt printer
+</td><td>none
+</td><td>almost all
+</td></tr>
+<tr><td>User has administrator rights
+</td><td>many
+</td><td>none
+</td></tr>
+<tr><td>Connection to the data centre
+</td><td>fast
+</td><td>through a branch router
+</td></tr>
+</table></div>
+<p>If the 40 have no problem, what do we know about the branches? We know that the update installs and that Windows starts. We know nothing about card readers.</p>
+<p>The answer is not to make the first group larger. Four hundred IT computers would still have no card reader. Add <strong>a few computers of the missing kind</strong>. This is why the bank's second group has five volunteers in each branch. They use the real devices every day.</p>
+<p>Use three questions for every test group:</p>
+<ol><li>What do the hosts in the next group <em>do</em> that no host in this group does?
+</li>
+<li>Which of these things would hurt most if it stopped?
+</li>
+<li>Who can check it, before the next group starts?
+</li>
+</ol>
+<p>Take the time to ask the people of the next group, and do not answer the three questions alone at your desk. A counter clerk knows in one minute which device the whole branch depends on. You will never cover everything. The questions help you to choose the one or two extra checks that are worth their hours.</p>
+<h2 id="5-a-test-that-another-person-can-repeat">5. A test that another person can repeat</h2>
+<p>"I tested it, it looks good" is not evidence. Nobody knows what was tested. A test needs five things: a <strong>step</strong>, an <strong>expected result</strong>, the <strong>real result</strong>, a <strong>name</strong> and a <strong>time</strong>. This is the normal test of the bank's own loan offer program:</p>
+<div class="t"><table><tr><th>Step
+</th><th>Expected result
+</th><th>Real result
+</th><th>Who, when
+</th></tr>
+<tr><td>Install the update and restart
+</td><td>Server answers again within 10 minutes
+</td><td>7 minutes
+</td><td>Server team, 14 January 10:05
+</td></tr>
+<tr><td>Sign in with a test user
+</td><td>Start page opens
+</td><td>Yes
+</td><td>Server team, 10:15
+</td></tr>
+<tr><td>Calculate a car loan with the example values
+</td><td>1,933.28 a month, as on the example sheet
+</td><td>1,933.28
+</td><td>Loan staff, 10:30
+</td></tr>
+<tr><td>Print the offer in Arabic
+</td><td>All text readable, from right to left
+</td><td>Yes
+</td><td>Loan staff, 10:40
+</td></tr>
+<tr><td>Send the offer to the archive
+</td><td>It appears there within 5 minutes
+</td><td>3 minutes
+</td><td>Loan staff, 10:50
+</td></tr>
+</table></div>
+<p>The three functions in the lower rows come from the service owner. This is important. The Server team knows that a service <em>runs</em>. Only the people who use it know if the result is <em>right</em>.</p>
+<h3 id="look-before-you-change">Look before you change</h3>
+<p>Do the same steps <strong>before</strong> the update as well. This takes a few minutes and saves hours of discussion. Suppose that the archive needs 25 minutes after the update. Is the update guilty? If you measured 25 minutes yesterday too, it is not. This earlier measurement is called a <strong>baseline</strong>. Without it, every old problem of a server will be blamed on the newest patch.</p>
+<h3 id="decide-the-end-before-the-start">Decide the end before the start</h3>
+<p>Write down three things before the test begins:</p>
+<ul><li><strong>What counts as passed.</strong> For example: all five steps give the expected result.
+</li>
+<li><strong>What stops the update.</strong> For example: a wrong amount. A slow print is written down and does not stop it.
+</li>
+<li><strong>When the test ends.</strong> The test of a P3 update may take until the evening before the first window. If the test is not finished by then, the group does not start. "No result" is not "passed".
+</li>
+</ul>
+<p>Write the three points into the same file as the steps. Then the person who tests on Thursday evening does not have to telephone anybody to ask whether a slow print matters.</p>
+<p>The third point protects you from both sides. A test without an end keeps the flaw open for ever. A test that may be skipped when time is short is not a test.</p>
+<p>For a fast run, the depth stays the same and the calendar gets shorter. The bank keeps the steps of each application ready in a file, so that nobody has to invent them on a Friday afternoon. In a real emergency, the bank takes a smaller first group for a few hours and watches it closely. Session 09 shows this.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="finding">Finding</h3>
+<p>The January update must go to the 12 core application servers. One of them, GMB-APP04, runs the loan offer program. The service owner asks why his test needs three hours when the telephone list needs one.</p>
+<h3 id="evidence">Evidence</h3>
+<ul><li>The host is rated High and is reached only from inside. The tolerable interruption is 120 minutes and the way back takes 40.
+</li>
+<li>The baseline of 13 January shows all five steps with the expected result.
+</li>
+<li>The test of 14 January shows the same five results, with names and times.
+</li>
+<li><strong>Not confirmed:</strong> whether offers with more than one borrower are printed correctly. No step covers them. <strong>Next evidence:</strong> the loan staff print one offer for two borrowers.
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<p>The level is Normal, because the host is rated High. The first line does not fit: the host is not rated Critical, and 40 minutes is shorter than 120. The missing check takes five minutes, so it is done before the window and added to the file.</p>
+<h3 id="action">Action</h3>
+<p>The loan staff print the extra offer on 14 January at 14:00 and write down the result. Faisal's team stores the six steps for next month.</p>
+<h3 id="check">Check</h3>
+<p>The record shows six steps with an expected and a real result, a name and a time. The service owner signs it before the servers of his group get the update.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A server is rated Low. Its service may stop for 15 minutes. Its way back takes 20 minutes. Which level does the bank's rule give, and what could the team do about the hours?
+</li>
+</ol>
+<p>Answer: Deep, because the way back takes longer than the tolerable interruption. The team can look for a faster way back, or ask the service owner whether 15 minutes is really the limit. If one of the two changes, the level changes to Light.</p>
+<ol start="2"><li>After an update, a report has a wrong total. The team says: "The update broke it." What do you ask first?
+</li>
+</ol>
+<p>Answer: Ask for the baseline: was the total right before the update, with the same data? If nobody looked, run the report on a server that does not have the update yet and compare.</p>
+<ol start="3"><li>A test group of 200 computers had no problem, and the next group has many. How is this possible?
+</li>
+</ol>
+<p>Answer: The 200 were not representative. They missed something that the next group has, such as a device, a program or a kind of user. The size of a group does not repair this.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Baseline</strong> — A measurement made before a change, so that you can see what the change really did.
+</li>
+<li><strong>Planned test</strong> — A test in which a person tries named functions and writes down the expected and the real result.
+</li>
+<li><strong>Representative</strong> — Of a test group: like the whole group in the things that matter, such as devices, programs and use.
+</li>
+<li><strong>Test depth</strong> — How much is tried before an update goes to a group; the bank uses the levels Light, Normal and Deep.
+</li>
+<li><strong>Tolerable interruption</strong> — The longest time that a service may be away during a planned change, as agreed with its service owner.
+</li>
+<li><strong>Way back</strong> — The method that removes a change and brings the old state back, and the time that it needs.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Testing and waiting both have a price. Give each group the depth that fits it, and say why.
+</li>
+<li>The bank looks at the importance of the host, at its exposure, and at the way back compared with the tolerable interruption.
+</li>
+<li>When the hours are not enough, get hours, move the date or shorten the way back. Do not lower the level in silence.
+</li>
+<li>A test group must be like the real group. Ask what the next group does that this one does not.
+</li>
+<li><strong>At work this week:</strong> take one server and measure how long its way back really takes. Then ask its owner how long the service may be away.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Guide to Enterprise Patch Management Planning</em>, NIST SP 800-40 Rev. 4, sections 2.3 and 3.5: <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">https://csrc.nist.gov/pubs/sp/800/40/r4/final</a>
+</li>
+<li><em>Create a deployment plan</em>, Microsoft Learn: <a href="https://learn.microsoft.com/en-us/windows/deployment/update/create-deployment-plan">https://learn.microsoft.com/en-us/windows/deployment/update/create-deployment-plan</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S06-L01.html">← S06-L01 — Where patches come from, and when they stop</a><a href="S06-L03.html">S06-L03 — Rings, windows and permission →</a></nav></main></body></html>

@@ -1,0 +1,11 @@
+exception_id,systems,about,protection,signed_by,signed_on,ends,remark
+EX-ANH-2025-004,12 research workstations,Windows without updates,none written,Lead of the Endpoint team,2025-11-03,2026-06-30,none
+EX-ANH-2026-002,4 pharmacy servers,"Dispensing program, AX-14",none written,Pharmacy manager,2026-04-08,none,until the vendor comes
+EX-ANH-2026-003,64 patient monitors,Not scanned,"own network, tested 2026-09-02",Lead of Clinical engineering,2026-04-20,none,a scan can disturb them
+EX-ANH-2026-005,anh-mon-01,Old sign-in method for one device,"one device can reach it, tested 2026-12-02",Lead of the Infrastructure team,2026-08-31,2027-02-26,none
+EX-ANH-2026-006,anh-clin-08,Old database version,none written,Lead of the Clinical applications team,2026-08-12,2027-06-30,none
+EX-ANH-2026-008,12 laboratory servers,"Sending service, AX-07",none written,Engineer of the vendor,2026-09-24,none,at the next visit
+EX-ANH-2026-009,9 imaging servers,"Archive service, AX-08","own network, tested 2026-11-10",Lead of the Server team,2026-10-19,2027-03-31,vendor visit 20 March 2027
+EX-ANH-2026-010,48 office workstations in Al Ain,Windows without updates,"no access to patient data, tested 2026-10-20",Lead of the Endpoint team,2026-10-14,2026-12-31,none
+EX-ANH-2026-011,anh-file-05,Old sign-in method for three copiers,"three copiers can reach it, tested 2026-12-08",Lead of the Infrastructure team,2026-11-02,2027-04-30,copiers are replaced in April
+EX-ANH-2026-012,anh-dc-06,Old sign-in method,none written,Lead of the Server team,2026-11-23,2027-03-31,none

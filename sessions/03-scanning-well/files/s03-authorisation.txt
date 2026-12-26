@@ -1,0 +1,49 @@
+GMB-AUT-2026-01
+Written authorisation for vulnerability scanning, Gulf Meridian Bank
+
+Signed by:     CISO, on 1 July 2026
+Valid to:      30 June 2027
+Given to:      Security engineering, vulnerability management
+Scanner:       GMB-SCAN01 (10.10.0.95). For SC-07 only: the scanning provider
+
+1. RANGES
+   Data centre servers      10.10.0.0 to 10.10.6.255
+   Dubai main office        10.20.1.0 to 10.20.3.255
+   Abu Dhabi head office    10.30.1.0 to 10.30.4.255, and 10.30.10.0 to 10.30.10.255
+   Branch workstations      10.60.1.0 to 10.60.9.255, and 10.60.11.0 to 10.60.14.255
+   Branch routers           the 14 router addresses, 10.60.1.1 to 10.60.14.1
+   DMZ                      172.16.20.0 to 172.16.21.255
+   Outside addresses        203.0.113.12 to 203.0.113.17, and 203.0.113.46 to 203.0.113.59
+   An address outside these ranges is not scanned, whoever owns it.
+
+2. ACCOUNT
+   svc-vscan only. It is used to read, and never to change anything. Its secrets are kept in the bank's vault.
+
+3. SCANS, METHODS AND TIMES (UTC)
+   A scan "with login" also makes the checks from the network.
+   SC-01  servers                with login       Saturday 01:00 to 09:00
+   SC-02  workstations           with login       Wednesday 05:00 to 12:00
+   SC-03  Linux servers          with login       Saturday 14:00 to 17:00
+   SC-04  appliances, routers    no login         first Sunday of the month 18:00 to 21:00, safe checks only
+   SC-05  vendor-managed         no login         first Sunday of the month 21:00 to 24:00
+   SC-06  discovery sweep        no login         first Friday of the month 18:00 to 20:00
+   SC-07  outside addresses      no login         first Monday of the month 18:00 to 22:00
+   SC-08  check after a change   as the group's own scan, listed findings only
+                                                  first working day after the window or change, until 13:00
+   SC-09  unknown hosts          no login         first Sunday of the month 15:00 to 17:00, safe checks only
+
+4. RULES
+   a. A job outside these times needs a written addition, signed by the CISO. The owners of the hosts and the SOC
+      get two working days of notice.
+   b. No scan of a host overlaps a maintenance window of that host.
+   c. In a change freeze, the hosts in its scope get their standing scans only: no extra job, no new method and
+      no change to accounts.
+   d. If a device stops answering during a scan, the scan of that kind of device stops, and the people in part 5
+      are called at once.
+
+5. PEOPLE TO CALL
+   SOC shift lead first, then Mariam Qasim (vulnerability management), then the owner of the host.
+   Dina Khoury (change manager) for any clash with a window.
+
+6. ADDITIONS SIGNED SINCE 1 JULY 2026
+   None (list printed on 31 December 2026).

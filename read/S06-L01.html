@@ -1,0 +1,311 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S06-L01 — Where patches come from, and when they stop | VG 101</title><meta name="description" content="Session 06: Patch management"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/06-patch-management/S06-L01-where-patches-come-from-and-when-they-stop.md">View on GitHub</a></div></div><main><p class="ses">Session 06: Patch management</p><h1>S06-L01 — Where patches come from, and when they stop</h1><h2 id="overview">Overview</h2>
+<p>A patching team does not choose the day on which a patch appears. The maker does. In this lesson you learn who publishes patches, on which days, and what to do when a maker stops. At the end you can put a year of patches on one page.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S06-O1</strong> Identify patch sources, release cycles and end of support
+</li>
+</ul>
+<h2 id="1-four-messages-on-one-morning">1. Four messages on one morning</h2>
+<p>It is Monday 1 February 2027, 08:30, at Gulf Meridian Bank. Mariam Qasim, who leads vulnerability management, has a planning meeting at 09:30. Four messages arrived since Friday. All four notices are invented. They are an exercise for this lesson only. The labs of Sessions 06 and 07 do not use them.</p>
+<div class="t"><table><tr><th>Message
+</th><th>From
+</th><th>What it says
+</th><th>Computers
+</th></tr>
+<tr><td>1
+</td><td>Microsoft
+</td><td>A new update for Windows Server, published on Friday 29 January, outside the usual day. It closes one flaw rated High
+</td><td>426 servers
+</td></tr>
+<tr><td>2
+</td><td>Microsoft
+</td><td>A preview of next month's Windows 11 update. No security content
+</td><td>1,790 workstations
+</td></tr>
+<tr><td>3
+</td><td>Ubuntu
+</td><td>A security notice for one package. Rated Medium
+</td><td>24 web servers
+</td></tr>
+<tr><td>4
+</td><td>The maker of a label-printing program
+</td><td>"Support for version 6 ends on 30 April 2027"
+</td><td>4 workstations
+</td></tr>
+</table></div>
+<p>One of the four needs a decision today. One can be used for a test and may otherwise wait. One goes into the normal plan. And one looks like nothing, although it needs the longest preparation of all.</p>
+<p>Which is which? The number of computers does not tell you. You need to know three things about each message: <strong>who is speaking, what kind of release it is, and what happens if you do nothing.</strong> Decide for yourself now. You will find the answers at the end of section 4.</p>
+<h2 id="2-who-publishes-patches">2. Who publishes patches</h2>
+<p>A <strong>patch source</strong> is the organisation that makes and publishes the patches for a product, together with the place where it announces them. A bank with a few thousand hosts has many. It helps to sort them into four kinds.</p>
+<div class="t"><table><tr><th>Kind of source
+</th><th>Examples at the bank
+</th><th>Where the news appears
+</th><th>Who installs
+</th></tr>
+<tr><td>Maker of an operating system
+</td><td>Microsoft
+</td><td>Monthly release notes and update guide
+</td><td>The bank's teams
+</td></tr>
+<tr><td>Linux distribution
+</td><td>Ubuntu, Debian, Red Hat
+</td><td>A security notice for each package
+</td><td>The bank's Linux team
+</td></tr>
+<tr><td>Maker of one program or one device
+</td><td>Browser, Java, VPN gateway, router
+</td><td>The maker's own security page or mailing list
+</td><td>Different teams, often by hand
+</td></tr>
+<tr><td>A supplier who runs the system for you
+</td><td>The 120 vendor-managed servers
+</td><td>A letter or a report from the supplier
+</td><td>The supplier
+</td></tr>
+</table></div>
+<p>A Linux <strong>distribution</strong> is a complete Linux system from one publisher, with its own packages. This has a practical effect. If the web server program on an Ubuntu host has a flaw, the patch normally comes from Ubuntu, and not from the people who write the web server program. Ubuntu explains it in one line: its developers "issue an Ubuntu Security Notice when a security issue is fixed in an official Ubuntu package". A program that somebody installed in another way is not covered. Then you must follow its maker yourself.</p>
+<p>A <strong>security advisory</strong> is the maker's public text about one or more flaws: which versions are affected, and which version has the repair. Makers use different names for it: notice, bulletin, alert. Red Hat, for example, publishes three kinds of texts about its updates: one kind for security, one for ordinary errors, and one for improvements. A team that reads only the word "update" will mix them.</p>
+<h3 id="two-rules-for-every-source">Two rules for every source</h3>
+<p><strong>Get the patch from the maker's own channel.</strong> A friendly website that offers the "same" file is not a source. The US guide for patch management, NIST SP 800-40, says that a patch's "authenticity and integrity should be confirmed" before it is tested or installed. In plain words: it comes from the maker, and nobody has changed it. Good patching tools check the maker's digital signature for you. When somebody copies a file by hand, somebody must do this check by hand too.</p>
+<p><strong>Have a named reader for every source.</strong> The bank's large sources reach its tools automatically. The small ones do not. For each program without a tool, write down one person who reads the maker's page, and how often. A source that nobody reads is the same as no source. Name a deputy too, because makers also publish during your holidays.</p>
+<h2 id="3-the-day-of-the-release">3. The day of the release</h2>
+<p>A <strong>release cycle</strong> is the rhythm in which a maker publishes. Some makers have fixed days, and some publish whenever a repair is ready.</p>
+<div class="t"><table><tr><th>Source
+</th><th>Rhythm
+</th></tr>
+<tr><td>Microsoft, Windows
+</td><td>Monthly security update: second Tuesday of the month. Optional preview: fourth week. Extra releases when needed
+</td></tr>
+<tr><td>Ubuntu, Debian, Red Hat
+</td><td>On any day, one notice at a time
+</td></tr>
+<tr><td>Oracle (databases, Java)
+</td><td>Large update four times a year: the third Tuesday of January, April, July and October. Since May 2026 also a smaller security update in the other months
+</td></tr>
+<tr><td>Google Chrome, stable channel
+</td><td>A new main version every two weeks, with a refresh every week
+</td></tr>
+<tr><td>VPN gateways, firewalls, routers
+</td><td>Different for each maker. Often no fixed day
+</td></tr>
+</table></div>
+<p>You met the second Tuesday in Session 01, as Patch Tuesday. Be careful when you work out the date. The second Tuesday is not always "the Tuesday of the second week". In June 2027 the first day of the month is a Tuesday, so Patch Tuesday is already on 8 June. In January it was the 12th.</p>
+<p>Look at the hour as well. Microsoft typically publishes at 10:00 in the morning, Pacific Time. In the Gulf this is 22:00 in winter and 21:00 in summer, on the same Tuesday. So nobody in Abu Dhabi can install a new update in the office hours of Patch Tuesday. The first possible working day is Wednesday. The bank calls the Tuesday <strong>day 0</strong>: the day from which it counts the time for a fix.</p>
+<h3 id="three-microsoft-releases-that-people-mix-up">Three Microsoft releases that people mix up</h3>
+<ul><li>The <strong>monthly security update</strong> is cumulative: it contains the earlier repairs as well. If a server missed two months, you install only the newest one.
+</li>
+<li>The <strong>preview update</strong> comes in the fourth week. It is optional and has no security content. Microsoft offers it so that companies can try next month's other changes early.
+</li>
+<li>An <strong>out-of-band update</strong> comes outside the calendar, because a problem cannot wait. It is also cumulative. It may close a flaw, but it may also repair something that the last monthly update broke. Read which of the two it is, because this changes the hurry.
+</li>
+</ul>
+<p>Out-of-band updates are not as rare as their name suggests. For Windows Server 2025, Microsoft published them in September, October, November and December 2026. A yearly plan without free space for them is only a wish.</p>
+<h3 id="read-three-things-in-the-notes-of-an-update">Read three things in the notes of an update</h3>
+<p>The notes of an update are often long. For planning, you need only three places in them.</p>
+<ol><li><strong>What it closes.</strong> The list of flaws, each with its rating. This gives you the class.
+</li>
+<li><strong>What is known to go wrong.</strong> Makers publish a list of known problems, and they add to it in the days after the release. Look again on the day before your first large group.
+</li>
+<li><strong>What must be there before.</strong> Some updates need an earlier one, more free space on the disk, or a certain version. If you find this out at 02:00, the night is lost.
+</li>
+</ol>
+<p>Write the three answers in the plan, one line for each. The people who install the update will thank you.</p>
+<h3 id="what-the-rhythm-does-to-your-work">What the rhythm does to your work</h3>
+<p>A fixed day lets you prepare: people, test systems, dates. This is a real advantage. A source without a fixed day needs another habit. The bank's Linux team looks at new notices every working day, and starts from the priority class of Session 05.</p>
+<p>The class then chooses one of three <strong>runs</strong>. A run is the way in which one update travels through the bank.</p>
+<div class="t"><table><tr><th>Class of the update
+</th><th>Fix verified within
+</th><th>Run at the bank
+</th></tr>
+<tr><td>P1
+</td><td>3 days
+</td><td>Emergency run: nights and weekends, by phone
+</td></tr>
+<tr><td>P2
+</td><td>14 days
+</td><td>Fast run: two nights a week
+</td></tr>
+<tr><td>P3 and P4
+</td><td>30 and 90 days
+</td><td>Standard run: one planned window a week for each group
+</td></tr>
+</table></div>
+<p>One update can have different classes on different hosts. The bank does not divide an update. It takes the highest class that the update has on any host, and the whole update travels with this class. This is the bank's choice. It moves some hosts faster than necessary, and it keeps the plan simple.</p>
+<p>So the release cycle tells you <em>when a patch appears</em>, and the class tells you <em>how fast it travels</em>. A High flaw in an out-of-band update is not automatically an emergency. A Medium flaw in a monthly update is not automatically slow.</p>
+<h2 id="4-the-day-on-which-patches-stop">4. The day on which patches stop</h2>
+<p>Every product has an <strong>end of support</strong>: the date after which the maker no longer publishes security updates for a version. The host works on the next morning exactly as before. Nothing on the screen changes. But new flaws are still found, and nobody repairs them.</p>
+<h3 id="read-the-date-for-your-version-and-your-edition">Read the date for your version and your edition</h3>
+<p>Here are some dates from the makers' own pages, for systems that the bank has.</p>
+<div class="t"><table><tr><th>Product
+</th><th>Security updates end
+</th><th>Remark
+</th></tr>
+<tr><td>Windows Server 2016
+</td><td>12 January 2027
+</td><td>Already past. Three more years can be bought
+</td></tr>
+<tr><td>Ubuntu 22.04 LTS
+</td><td>May 2027
+</td><td>Standard support. Longer coverage can be bought
+</td></tr>
+<tr><td>Windows 11 24H2, Enterprise
+</td><td>12 October 2027
+</td><td>The Pro edition of the same version ended on 13 October 2026
+</td></tr>
+<tr><td>Debian 12
+</td><td>30 June 2028
+</td><td>Now in long-term support, by a separate team
+</td></tr>
+<tr><td>Windows Server 2019
+</td><td>9 January 2029
+</td><td>In its last phase: security updates only
+</td></tr>
+<tr><td>Red Hat Enterprise Linux 8
+</td><td>31 May 2029
+</td><td>Red Hat says that its future dates may change
+</td></tr>
+</table></div>
+<p>Three things in this table surprise people:</p>
+<ol><li><strong>The edition counts.</strong> Two laptops show "Windows 11 24H2". One is Enterprise and still gets updates. The other is Pro and does not. The inventory needs a column for the edition.
+</li>
+<li><strong>"Extended" is not "ended".</strong> Many Microsoft products have a first phase, called mainstream support, and then a phase of extended support. In the extended phase, security updates still come. Windows Server 2019 is in this phase.
+</li>
+<li><strong>Paid support has an end too.</strong> Microsoft sells <strong>Extended Security Updates</strong> for some old products: security updates after the end of support, for a price and for at most three years. This buys time. It does not solve the problem.
+</li>
+</ol>
+<h3 id="count-backwards">Count backwards</h3>
+<p>An end date is useful only if you turn it into a start date. Take the bank's 16 web servers with Ubuntu 22.04. Standard updates end in May 2027. Suppose that the Linux team wants to finish by 30 April. It needs:</p>
+<ul><li>4 weeks to test the internet banking application on the new version;
+</li>
+<li>4 weeks to change the servers, 4 each week;
+</li>
+<li>3 weeks of reserve, because something always goes wrong.
+</li>
+</ul>
+<p>That is 11 weeks. Eleven weeks before Friday 30 April is <strong>Friday 12 February</strong>. The end date sounds far away in January. The start date is almost here. If the team cannot start, it must ask now for the money for longer coverage, and not in May.</p>
+<p>The bank uses this simple rule: <em>twelve months before an end date, the service owner gets a letter, and the letter asks for a decision and a date.</em> The number twelve is the bank's choice.</p>
+<h3 id="back-to-the-four-messages">Back to the four messages</h3>
+<ul><li><strong>Message 1 needs a decision today.</strong> It is an out-of-band update with a High flaw, and day 0 was Friday. Mariam must find the class on the most important hosts. On a host that is rated Critical, it is P2. So the update goes in a fast run.
+</li>
+<li><strong>Message 2 may be used for a test.</strong> It is a preview without security content. The 40 people of the IT pilot can try it. The other workstations wait for the monthly update.
+</li>
+<li><strong>Message 3 goes into the normal plan.</strong> A Medium flaw on web servers that are rated Critical is P3, because no control stands on the path to it. The next standard run is fast enough.
+</li>
+<li><strong>Message 4 needs the longest preparation.</strong> Nothing is broken, and the notice has no severity. But after 30 April nobody repairs this program. A replacement must be chosen, bought, tested and installed.
+</li>
+</ul>
+<h2 id="5-one-page-for-the-whole-year">5. One page for the whole year</h2>
+<p>You do not need a special tool for this. The bank has one table, with one line for each source.</p>
+<div class="t"><table><tr><th>Column
+</th><th>Example: monthly Windows update
+</th><th>Example: VPN gateway
+</th></tr>
+<tr><td>Source and channel
+</td><td>Microsoft; the patching console
+</td><td>The maker; security page and mailing list
+</td></tr>
+<tr><td>Named reader
+</td><td>Server team lead
+</td><td>Network security, one named person and a deputy
+</td></tr>
+<tr><td>Rhythm
+</td><td>Second Tuesday; extra releases possible
+</td><td>No fixed day
+</td></tr>
+<tr><td>Who installs, and with what
+</td><td>Server team, patching console
+</td><td>Network security, by hand
+</td></tr>
+<tr><td>End of support
+</td><td>One date for each version
+</td><td>One date for each model
+</td></tr>
+<tr><td>Last looked at
+</td><td>Date
+</td><td>Date
+</td></tr>
+</table></div>
+<p>The last column is the most honest one. If nobody has looked at a source for four months, the table shows it.</p>
+<p>What does <strong>not</strong> belong on this page? How the tools download and install the updates. This is the subject of Session 07, for Windows, for Linux and for other programs. Here you decide what must be moved, when and by whom.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="finding">Finding</h3>
+<p>Message 4: support for version 6 of a label-printing program ends on 30 April 2027. The program is on four workstations in the mail room of the Abu Dhabi office. No scanner reports a flaw in it today.</p>
+<h3 id="evidence">Evidence</h3>
+<ul><li>The maker's letter gives the date and says that version 7 needs a new licence.
+</li>
+<li>The software list shows four installations. The mail room prints about 300 labels a day.
+</li>
+<li>No update tool at the bank covers the program. The maker's last security update came in September 2026.
+</li>
+<li><strong>Not confirmed:</strong> whether version 7 works with the mail room's label printers. The letter does not say it. <strong>Next evidence:</strong> a test of version 7 with one printer, and the maker's list of printers.
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<p>This is not a finding with a priority class, because there is no flaw yet. It is a planned replacement with a fixed end. The owner of the mail room must choose before the date: version 7, another program, or no program.</p>
+<h3 id="action">Action</h3>
+<p>Mariam writes to the service owner on 1 February. She names the date, the four computers and the three choices, and asks for a decision by Friday 26 February. The Endpoint team gets a request for one test.</p>
+<h3 id="check">Check</h3>
+<p>On 26 February, Mariam looks for a decision with a name and a date. On 3 May, the first working day after the end date, the software list must show no installation of version 6. If one remains, it needs an approved exception and protection.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A colleague says: "We patched every Windows server in January, so the update of Friday 29 January can wait until Patch Tuesday in February. It will be included there anyway." What is right in this sentence, and what is missing?
+</li>
+</ol>
+<p>Answer: It is right that updates are cumulative, so the February update will include the repair. What is missing is the reason for the extra release. If it closes a flaw that is P2 on some hosts, the 14 days started on 29 January and end on 12 February. The update of 9 February would leave only three days for all rings.</p>
+<ol start="2"><li>Two servers run the same web server program. On one it came with Ubuntu; on the other a developer installed it from the program's own website. Why does the bank need two lines in its source table?
+</li>
+</ol>
+<p>Answer: Because two different publishers repair them. Ubuntu's notices and updates cover only the package from Ubuntu. For the other server, somebody must follow the program's own website and install the new version, or replace it with Ubuntu's package.</p>
+<ol start="3"><li>A manager reads "extended support until 2031" and asks if the system must be replaced this year. What do you say?
+</li>
+</ol>
+<p>Answer: Not for this reason. Security updates still come in extended support. Write the end date into the table and count backwards from it, so that the replacement starts in time.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Cumulative update</strong> — An update that holds all earlier updates of the same product, so that only the newest one is needed.
+</li>
+<li><strong>Day 0</strong> — The day from which the bank counts the time for a fix; for a monthly Microsoft update it is Patch Tuesday.
+</li>
+<li><strong>Distribution</strong> — A complete Linux system from one publisher, such as Ubuntu, Debian or Red Hat Enterprise Linux, with its own packages.
+</li>
+<li><strong>End of support</strong> — The date after which the maker no longer publishes security updates for a version.
+</li>
+<li><strong>Extended Security Updates</strong> — Security updates that Microsoft sells for some products after the end of support, for a limited time.
+</li>
+<li><strong>Out-of-band update</strong> — An extra update that a maker publishes outside its normal calendar because a problem cannot wait.
+</li>
+<li><strong>Patch source</strong> — The organisation that makes and publishes the patches for a product, together with the place where it announces them.
+</li>
+<li><strong>Preview update</strong> — An optional update without security content that lets companies try next month's other changes early.
+</li>
+<li><strong>Release cycle</strong> — The rhythm in which a maker publishes its updates.
+</li>
+<li><strong>Run</strong> — The way in which one update travels through the bank: standard, fast or emergency.
+</li>
+<li><strong>Security advisory</strong> — A maker's public text about one or more flaws, with the affected versions and the version that has the repair.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Sort your sources into four kinds, and give each source a named reader.
+</li>
+<li>Learn the rhythm of each source, and keep free space for extra releases.
+</li>
+<li>The release cycle says when a patch appears. The priority class says how fast it travels.
+</li>
+<li>Turn every end of support into a start date by counting backwards.
+</li>
+<li><strong>At work this week:</strong> choose one program that no tool updates. Find its maker's security page, its last security update and its end of support.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Update release cycle for Windows clients</em>, Microsoft Learn: <a href="https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle">https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle</a>
+</li>
+<li><em>Windows Server release information</em>, Microsoft Learn: <a href="https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info">https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info</a>
+</li>
+<li><em>Ubuntu Security Notices</em>, Canonical: <a href="https://ubuntu.com/security/notices">https://ubuntu.com/security/notices</a>
+</li>
+<li><em>Ubuntu release cycle</em>, Canonical: <a href="https://ubuntu.com/about/release-cycle">https://ubuntu.com/about/release-cycle</a>
+</li>
+<li><em>Critical Patch Updates, Critical Security Patch Updates, Security Alerts and Bulletins</em>, Oracle: <a href="https://www.oracle.com/security-alerts/">https://www.oracle.com/security-alerts/</a>
+</li>
+<li><em>Guide to Enterprise Patch Management Planning</em>, NIST SP 800-40 Rev. 4: <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">https://csrc.nist.gov/pubs/sp/800/40/r4/final</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S05-lab.html">← Lab 05 — A ranked plan that fits the hours of the teams</a><a href="S06-L02.html">S06-L02 — How much testing is enough? →</a></nav></main></body></html>

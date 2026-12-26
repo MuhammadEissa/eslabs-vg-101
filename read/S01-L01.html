@@ -1,0 +1,280 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S01-L01 — The words that decide what you fix | VG 101</title><meta name="description" content="Session 01: The programme"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/01-the-programme/S01-L01-the-words-that-decide-what-you-fix.md">View on GitHub</a></div></div><main><p class="ses">Session 01: The programme</p><h1>S01-L01 — The words that decide what you fix</h1><h2 id="overview">Overview</h2>
+<p>It is Friday afternoon at Gulf Meridian Bank. Four remote desktop servers, which let staff work on them from a distance, have the same serious fault, and the Server team can restart only one of them tonight. This lesson gives you the words to choose that server and defend the choice: vulnerability, weakness, exposure, patch and remediation. It also shows where two jobs, vulnerability management and patch management, meet.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S01-O1</strong> Explain vulnerability, weakness, exposure, patch and remediation, and how the two disciplines meet
+</li>
+</ul>
+<h2 id="1-one-restart-four-servers">1. One restart, four servers</h2>
+<p>Gulf Meridian Bank is a fictional bank in the UAE. You will work with it in most sessions of this course. The people are invented, and so is every event, including this one.</p>
+<p>Mariam Qasim leads vulnerability management. This is the bank's <strong>programme</strong>, which here means organised work that never ends, for finding and fixing flaws. A <strong>flaw</strong> is a fault that an attacker could use.</p>
+<p>Mariam has a report from a <strong>vulnerability scanner</strong>, a tool that checks computers and devices for signs of known flaws. One such check is a <strong>scan</strong>. The report says that four servers, GMB-RDS01 to GMB-RDS04, all run the same software with the same flaw. It gives the flaw a <strong>severity</strong>, which is a rating of how serious a flaw is by itself: here Low, Medium, High or Critical. All four servers are rated High. The maker of the software has released a fix. The fix needs a restart.</p>
+<p>Faisal Darwish leads the Server team. He can restart one server tonight. The other three must wait for the next planned night. Staff are working on all four, so every restart has a cost.</p>
+<p>The report shows four identical rows. If the report were the whole truth, it would not matter which server Faisal chose. Mariam asks for one more fact: who can reach each server?</p>
+<div class="t"><table><tr><th>Server
+</th><th>Flaw
+</th><th>Rating in the report
+</th><th>Who can reach it
+</th></tr>
+<tr><td>GMB-RDS01
+</td><td>the same
+</td><td>High
+</td><td>Anyone on the internet
+</td></tr>
+<tr><td>GMB-RDS02
+</td><td>the same
+</td><td>High
+</td><td>Only the bank's own network
+</td></tr>
+<tr><td>GMB-RDS03
+</td><td>the same
+</td><td>High
+</td><td>Only the bank's own network
+</td></tr>
+<tr><td>GMB-RDS04
+</td><td>the same
+</td><td>High
+</td><td>Only the bank's own network
+</td></tr>
+</table></div>
+<p>Now the choice is easy. GMB-RDS01 goes first. The flaw is the same, but the opportunity to attack it is not. An attacker anywhere in the world can try GMB-RDS01 tonight. To try the other three, the attacker must first get inside the bank.</p>
+<p>Notice what Mariam did. She did not find a new flaw or a higher score. She separated two ideas that the report had mixed together: <strong>what is wrong</strong> and <strong>who can reach it</strong>. Many bad decisions in this field start when people use one word for both.</p>
+<p>She also did not say that the other three are safe. They wait. They have a date. Somebody owns that date. "Not first" and "not needed" are different answers, and a good programme never confuses them.</p>
+<h2 id="2-what-is-wrong-weakness-and-vulnerability">2. What is wrong: weakness and vulnerability</h2>
+<p>A <strong>weakness</strong> is a kind of mistake in how something is designed, built or set up. It describes a type of problem, not one place where the problem exists. Three examples:</p>
+<ul><li>A program does not check the length of the text it receives.
+</li>
+<li>A device leaves the factory with the same password as every other device of its kind.
+</li>
+<li>A service sends passwords across the network without encrypting them.
+</li>
+</ul>
+<p>A <strong>vulnerability</strong> is a weakness in one real product, system or setting that an attacker could use to cause harm. The weakness is the type. The vulnerability is the case.</p>
+<p>Compare it with a building. "Doors fitted without a lock" is a weakness. "The back door of the Dubai office has no lock" is a vulnerability. You can teach builders to avoid the first. You can only go and fix the second.</p>
+<p><strong>Why the difference matters at work.</strong> Suppose that you find a factory password on one branch router. You can change it and close one vulnerability. But the weakness, "we install devices without changing the password", will give you another vulnerability with the next device. Fixing the vulnerability removes today's problem. Fixing the weakness stops next month's. Session 10 comes back to this: a programme that only counts and closes will count and close for ever.</p>
+<p>Many publicly known vulnerabilities in products have an identifier called a <strong>CVE ID</strong>. It is a public reference number for one known vulnerability, so that a scanner, a vendor and an administrator can be sure that they mean the same flaw. The CVE Program that runs this system is sponsored by CISA, the US cybersecurity agency, and operated by a non-profit organisation called MITRE.</p>
+<p>Not every vulnerability has a CVE ID. A weak password on your own server is a vulnerability, but it is yours alone. Nobody will publish a number for it. The same is true of a firewall rule that is too open, or of an administrator account that belongs to somebody who left. A programme that looks only for CVE IDs misses the mistakes that the organisation made by itself.</p>
+<p>One more word belongs here. An <strong>exploit</strong> is a method or a piece of code that uses a vulnerability to make a system do something its owner did not intend. This course never shows one. You do not need an exploit to do this job, and you will confirm findings from evidence instead: versions, settings and vendor notices.</p>
+<h2 id="3-who-can-reach-it-exposure">3. Who can reach it: exposure</h2>
+<p><strong>Exposure</strong> is how far a vulnerable thing can be reached by someone who could attack it. In the opening story, exposure was the whole decision.</p>
+<p>At the bank, exposure has two values, and each has a test that anyone can repeat:</p>
+<ul><li><strong>Internet:</strong> any service on the host answers an outside address, directly or through a shared address.
+</li>
+<li><strong>Internal:</strong> everything else.
+</li>
+</ul>
+<p>A <strong>host</strong> is any computer or device with its own place on the network: a server, a laptop, a router. Look again at the first test. It says "or through a shared address". The bank's 24 internet banking web servers share one public address. Somebody who checks each server's own address sees 24 internal addresses and may write "internal" 24 times. That person would be wrong 24 times. The question is not "what address does it have?" The question is "can an outsider make it answer?"</p>
+<p>Exposure is not a property of the flaw. It is a property of the place where the flaw sits. That gives two useful results:</p>
+<ol><li><strong>The same vulnerability can deserve different answers in different places.</strong> You saw this with the four servers.
+</li>
+<li><strong>You can change exposure without touching the flaw.</strong> If you block the path from the internet to a server, the flaw is still there, but fewer people can reach it. That can give you time. It does not give you a fix.
+</li>
+</ol>
+<p>Be careful with the word "internal". It does not mean "safe". Attackers do get inside networks, for example with a stolen password. After that, an internal vulnerability is within reach. Internal means that the attacker needs one more step. It lowers the urgency. It does not remove the problem.</p>
+<p><strong>Putting the pieces together: risk.</strong> <strong>Risk</strong> is the chance that something harmful happens, combined with how bad it would be. For one vulnerability on one host you can ask three plain questions:</p>
+<div class="t"><table><tr><th>Question
+</th><th>What it tells you
+</th><th>Example: GMB-RDS01
+</th></tr>
+<tr><td>What is wrong?
+</td><td>The vulnerability, and how serious it is by itself
+</td><td>A flaw rated High
+</td></tr>
+<tr><td>Who can reach it?
+</td><td>The exposure
+</td><td>Anyone on the internet
+</td></tr>
+<tr><td>What would it cost us?
+</td><td>The harm to the business
+</td><td>An attacker would have a way into a server inside the data centre, the rooms where the bank keeps its main computers
+</td></tr>
+</table></div>
+<p>A severity rating answers only the first question. The person who scored the flaw has never seen your network. Only you can answer the second and third. Session 05 turns these questions into a rule for hundreds of findings. For now, keep one sentence: <strong>severity describes the flaw; risk describes the flaw in your place.</strong></p>
+<h2 id="4-what-we-do-about-it-patch-remediation-and-mitigation">4. What we do about it: patch, remediation and mitigation</h2>
+<p>A <strong>patch</strong> is a change to software that its maker releases to correct a problem or to improve it. Makers also use the words update, upgrade, hotfix and firmware. The differences matter in Session 06. Here, one word is enough.</p>
+<p><strong>Remediation</strong> is any action that removes the vulnerability. Installing a patch is one remediation. It is not the only one:</p>
+<ul><li>Remove the software, if nobody needs it. Software that is not there cannot be attacked.
+</li>
+<li>Change a setting, if the setting is the problem. No patch exists for a weak password.
+</li>
+<li>Replace the system, if its maker no longer supplies fixes.
+</li>
+</ul>
+<p><strong>Mitigation</strong> is an action that makes the harm less likely or smaller while the vulnerability is still there. Examples are blocking a port, turning off one feature, or allowing only a few addresses to connect. A mitigation gives you time. It does not end the work: sooner or later you still need a remediation.</p>
+<p>The test is one question: <strong>after our action, is the vulnerability still present?</strong> If yes, you mitigated. If no, you remediated. Teams that skip this question close their tickets too early. (A <strong>ticket</strong> is the record of one piece of work: what to do, who does it and what happened.) Six months later someone removes the firewall rule, because nobody remembers why it was there, and the old flaw is open again.</p>
+<p>The US standards institute NIST, in its guide to patch management (Special Publication 800-40, Revision 4), says it in one sentence: "Patching is one of several ways to respond to risks from software vulnerabilities." A programme can respond in four ways. The bank examples were written for this course:</p>
+<div class="t"><table><tr><th>Response
+</th><th>Meaning
+</th><th>Example
+</th></tr>
+<tr><td>Accept
+</td><td>Keep the risk as it is, knowingly
+</td><td>A small flaw on a print server stays until the next routine update
+</td></tr>
+<tr><td>Reduce
+</td><td>Make the harm less likely or smaller, by a remediation or by a mitigation
+</td><td>Install the patch, or block the path to the service
+</td></tr>
+<tr><td>Transfer
+</td><td>Share some of the consequences with another party
+</td><td>A provider runs the service under contract
+</td></tr>
+<tr><td>Avoid
+</td><td>Remove the thing that creates the risk
+</td><td>Uninstall the software
+</td></tr>
+</table></div>
+<p>Two of these answers are often misused. In this course, "accept" is a decision with a name and a reason. If nobody decided, the organisation still carries the risk, but nobody has accepted it. The risk was only ignored. And "transfer" moves some of the cost, not the customers' anger. If a provider is attacked, the bank's customers still call the bank.</p>
+<h3 id="which-word-is-right">Which word is right?</h3>
+<p>Try the words on five short events. Cover the right-hand column first.</p>
+<div class="t"><table><tr><th>Event
+</th><th>The right word, and why
+</th></tr>
+<tr><td>The Endpoint team uninstalls an old video player from every workstation
+</td><td>Remediation. The vulnerable software is gone. No patch was used
+</td></tr>
+<tr><td>The Network team blocks the internet from reaching a management page
+</td><td>Mitigation. The flaw is still in the page. The exposure is lower
+</td></tr>
+<tr><td>A vendor announces that its installer never checks who is running it
+</td><td>Weakness and vulnerability. The type of mistake is the weakness. This installer, which an attacker could misuse, is the vulnerability
+</td></tr>
+<tr><td>The Server team installs an update that adds a new report and fixes nothing else
+</td><td>A patch, but no remediation. There was no vulnerability
+</td></tr>
+<tr><td>A team decides to leave a flaw for two months and writes nothing down
+</td><td>None of these words. It is not acceptance until someone with authority decides and records it
+</td></tr>
+</table></div>
+<p><em>Note for readers of the NIST guide: its four responses are accept, mitigate, transfer and avoid. Its "mitigate" is our "reduce", and it includes patching. In this course, mitigation always means that the vulnerability is still there.</em></p>
+<h2 id="5-two-disciplines-one-result">5. Two disciplines, one result</h2>
+<p>In many organisations two groups do this work, and they seldom talk. One runs a scanner and sends lists. The other installs updates and receives lists. Each group thinks that it does the work and the other group makes noise. The words above show why both are half right.</p>
+<p><strong>Vulnerability management</strong> is the continuous work of finding vulnerabilities, checking them, deciding what to do about each one, and proving that it was done. Its main question is: <em>what is wrong here, and what matters most?</em></p>
+<p><strong>Patch management</strong> is the work of getting software changes onto systems safely. NIST describes it as "identifying, prioritizing, acquiring, installing, and verifying the installation of patches, updates, and upgrades throughout an organization". Its main question is: <em>how do we change many systems without breaking the business?</em></p>
+<div class="t"><table><tr><th>
+</th><th>Vulnerability management
+</th><th>Patch management
+</th></tr>
+<tr><td>Starts from
+</td><td>A finding, a vendor's notice or a warning
+</td><td>A release from a software maker
+</td></tr>
+<tr><td>Main skill
+</td><td>Judgement: is it real, and how much does it matter here?
+</td><td>Safe change: test, plan, install, roll back
+</td></tr>
+<tr><td>Also handles
+</td><td>Wrong settings, weak passwords, systems with no fix
+</td><td>Updates that correct faults or add features, with no security reason
+</td></tr>
+<tr><td>Typical mistake
+</td><td>A long list that nobody can act on
+</td><td>A report that says "installed" when the fix is not working yet
+</td></tr>
+<tr><td>Needs from the other
+</td><td>Proof that the change really happened
+</td><td>A clear order: what first, on which hosts, by when
+</td></tr>
+</table></div>
+<p>A <strong>finding</strong> is one report that one host may have one vulnerability. The word "may" is important. A finding is a claim until somebody checks it. Session 04 is about that check.</p>
+<p><strong>Where they meet.</strong> The two disciplines share three moments. If these moments work, the programme works.</p>
+<ol><li><strong>The request.</strong> Vulnerability management hands over a checked finding with a host, a fix, a priority and a date. "Please patch the servers" is not a request. "Install this update on GMB-RDS01 tonight, because it can be reached from the internet" is one.
+</li>
+<li><strong>The change.</strong> Patch management installs the fix in a planned window, with a way back if it fails.
+</li>
+<li><strong>The proof.</strong> Both sides look at the same evidence that the vulnerability is gone. Only then is the work finished.
+</li>
+</ol>
+<p><strong>Where they do not overlap.</strong> Picture two circles that cross. In the middle is every vulnerability that a patch can fix. On the left are vulnerabilities with no patch: a shared password, a rule that is too open, a product whose maker has closed. On the right are patches with no vulnerability: a new feature, or a correction to a printing fault. A bank that has only patch management never sees the left side. A bank that has only vulnerability management has a list of problems and no safe way to fix them.</p>
+<p>Now return to Friday evening. The restart of GMB-RDS01 needs both disciplines. Mariam knows that it should be first. Faisal knows that the server must be backed up, that somebody must warn the users, and that he needs a way back if the server does not start. If Mariam gives no reason, Faisal cannot defend the interruption. If Faisal reports only "done", Mariam cannot prove that the flaw is gone.</p>
+<p>What would they check after the restart? Not the message "installation successful". They would check that the server runs the fixed version and that it restarted after the installation. An update can be on the disk while the old version is still running. You will see that problem in the next lesson, and Session 07 spends a whole lab on it.</p>
+<h2 id="6-how-this-course-works">6. How this course works</h2>
+<p>VG 101 is a practitioner course. It is for people who already work in IT, security or a security operations centre (<strong>SOC</strong>, the team that watches for attacks and responds to them). You need basic Windows and Linux administration, basic networking and a spreadsheet. If these are new to you, take CS 101 first.</p>
+<ul><li><strong>Ten sessions follow the work itself,</strong> from the list of what you own to an emergency, a report and one large final task, the <strong>capstone project</strong>.
+</li>
+<li><strong>Everything runs from the files we give you.</strong> You need a spreadsheet or a text editor. You never need a paid tool or a scanner for a mark.
+</li>
+<li><strong>You study alone, at your own speed.</strong> Each session has five lessons, one practical task and a short quiz.
+</li>
+<li><strong>The course does not prepare you for a vendor or certification exam.</strong> It teaches the work.
+</li>
+</ul>
+<p><strong>One rule stands above all others.</strong> A scanner sends traffic to the computers that it checks. That traffic can disturb a fragile device or look like an attack. Scan only machines you own or are authorised in writing to test. A manager who says "go ahead" in the corridor has not authorised you in writing. This rule also applies to your employer's network, to a friend's website and to any address that you find on the internet.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A team finds that a web page on an old device shows private data. The team allows only two administrator addresses to connect to the device. Is this remediation or mitigation? Why?
+</li>
+</ol>
+<p>Answer: Mitigation. The page still has the vulnerability. Fewer people can reach it, so the exposure is lower. Remediation would remove the problem, for example with a fixed version, by turning the page off, or by replacing the device.</p>
+<ol start="2"><li>A colleague says: "Our patching is at 100 per cent, so we have no vulnerabilities." What is wrong with this statement?
+</li>
+</ol>
+<p>Answer: Patching reaches only the vulnerabilities that a patch can fix, on the systems that the patching tool knows. Weak passwords, wrong settings and products with no fix are not in that number. Systems outside the tool are not in it either.</p>
+<ol start="3"><li>Two laptops have the same vulnerability with the same severity rating. One belongs to a traveller who uses hotel networks, and one never leaves a locked training room with no network. What differs: the vulnerability, the severity or the exposure?
+</li>
+</ol>
+<p>Answer: The exposure. The flaw and its severity rating are the same on both. The traveller's laptop can be reached by many more people, so the risk is higher there.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Capstone project</strong> — One large final task that uses the whole course.
+</li>
+<li><strong>CVE ID</strong> — A public reference number for one known vulnerability, so that different tools and people can be sure they mean the same flaw.
+</li>
+<li><strong>Exploit</strong> — A method or a piece of code that uses a vulnerability to make a system do something its owner did not intend.
+</li>
+<li><strong>Exposure</strong> — How far a vulnerable thing can be reached by someone who could attack it.
+</li>
+<li><strong>Finding</strong> — One report that one host may have one vulnerability; a claim until somebody checks it.
+</li>
+<li><strong>Flaw</strong> — A fault that an attacker could use.
+</li>
+<li><strong>Host</strong> — Any computer or device with its own place on the network, such as a server, a laptop or a router.
+</li>
+<li><strong>Mitigation</strong> — An action that makes the harm less likely or smaller while the vulnerability is still there.
+</li>
+<li><strong>Patch</strong> — A change to software that its maker releases to correct a problem or to improve it.
+</li>
+<li><strong>Patch management</strong> — The work of getting software changes onto systems safely: identifying, prioritising, acquiring, installing and verifying them.
+</li>
+<li><strong>Programme</strong> — In this course, organised work that never ends, for finding and fixing flaws.
+</li>
+<li><strong>Remediation</strong> — Any action that removes the vulnerability, such as installing a patch, changing a setting, or removing or replacing the software.
+</li>
+<li><strong>Risk</strong> — The chance that something harmful happens, combined with how bad it would be.
+</li>
+<li><strong>Scan</strong> — One check of computers or devices by a vulnerability scanner.
+</li>
+<li><strong>Severity</strong> — A rating of how serious a flaw is by itself, without looking at the place where it sits.
+</li>
+<li><strong>SOC</strong> — Security operations centre: the team that watches for attacks and responds to them.
+</li>
+<li><strong>Ticket</strong> — The record of one piece of work: what to do, who does it and what happened.
+</li>
+<li><strong>Vulnerability</strong> — A weakness in one real product, system or setting that an attacker could use to cause harm.
+</li>
+<li><strong>Vulnerability management</strong> — The continuous work of finding vulnerabilities, checking them, deciding what to do about each one, and proving that it was done.
+</li>
+<li><strong>Vulnerability scanner</strong> — A tool that checks computers and devices for signs of known flaws.
+</li>
+<li><strong>Weakness</strong> — A kind of mistake in how something is designed, built or set up; a type of problem, not one place where it exists.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>A weakness is a type of mistake. A vulnerability is that mistake in one real place. Exposure says who can reach it.
+</li>
+<li>Severity describes the flaw. Risk describes the flaw in your place.
+</li>
+<li>Remediation removes the vulnerability. Mitigation leaves it there and reduces the harm.
+</li>
+<li>Vulnerability management decides what matters. Patch management changes systems safely. They meet at the request, the change and the proof.
+</li>
+<li><strong>At work this week:</strong> take one open finding and ask two questions. Who can reach this host? After our planned action, will the vulnerability still be there?
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Guide to Enterprise Patch Management Planning: Preventive Maintenance for Technology</em>, NIST SP 800-40 Rev. 4 (April 2022), National Institute of Standards and Technology: <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">https://csrc.nist.gov/pubs/sp/800/40/r4/final</a>
+</li>
+<li><em>Reducing the Significant Risk of Known Exploited Vulnerabilities</em> (page read December 2026), Cybersecurity and Infrastructure Security Agency, for the sponsor and operator of the CVE Program: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog/reducing-significant-risk-known-exploited-vulnerabilities">https://www.cisa.gov/known-exploited-vulnerabilities-catalog/reducing-significant-risk-known-exploited-vulnerabilities</a>
+</li>
+<li><em>NICE Framework Current Versions</em> (Components v2.2.0, 2026), National Institute of Standards and Technology: <a href="https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center/nice-framework-current-versions">https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center/nice-framework-current-versions</a>
+</li>
+</ul>
+<p>The closest work role in that framework is Vulnerability Analysis (PD-WRL-007). The link between the role and this course is our own judgement.</p>
+<nav class="pn" aria-label="Lessons"><a href="start-here.html">← How this course works</a><a href="S01-L02.html">S01-L02 — The lifecycle and its handovers →</a></nav></main></body></html>

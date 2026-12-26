@@ -1,0 +1,54 @@
+AL NOOR HEALTH - NOTES FROM THE TALKS OF 25 TO 27 JANUARY 2027
+Written down by the IT operations office. These are the words of the people and not checked facts.
+
+1. THE AUTHOR OF THE QUARTERLY REPORT, IT operations office
+"For figure 1, I look at the dates in the ticket system. Until September, everything of the quarter was in it.
+Then our people said that this was not fair, because they cannot do the work of a vendor. So I changed it a little.
+The limit of 30 days is my own idea. We only have the rule of 2024: 'important patches are installed promptly'.
+Many tickets are closed by the system and not by a person. That saves us work."
+
+2. THE LEAD OF THE ENDPOINT TEAM
+"We send updates to the ward computers at night. They install, and then they wait for a restart. In May
+a computer restarted during the handover of a shift. Since then we do not touch restarts on the wards,
+and nobody has agreed a time with them. When a computer is broken, we set it up again from our template.
+The template is from March 2026. In October we did this with the 14 computers of the neonatal unit."
+
+3. THE LEAD OF THE SERVER TEAM
+"The servers of the wards restart only when the ward managers agree. We ask by e-mail, and often we get
+no reply. On 26 October we changed passwords on servers in Al Ain. The backup servers
+are ours alone: there we need nobody's agreement for a Sunday night."
+
+4. A WARD MANAGER, for all wards
+"We can work on paper for 40 minutes at night, if we know it by the Thursday before. But never both
+hospitals in the same night: if one is on paper, the other must be able to help. The night of Sunday
+14 February is not possible, because the patient records application itself is being updated, and its servers are
+changed in that night. No other server work should come on top. A ward computer can
+restart at any time when a nurse says yes, two at a time in one ward."
+
+5. THE LEAD OF THE INFRASTRUCTURE TEAM
+"The scanner says 'finished' every week, so the scans are fine. Each hospital
+has one firewall to the internet. When I restart it, the hospital has no internet for about 20 minutes:
+no remote access for the doctors at home, and no messages to the ambulance service. They can use the
+telephone if they know it two days before. Today every computer in the hospital can reach the pharmacy servers. I can
+prepare a rule that lets only named systems through. But nobody has a list of the systems that need them."
+
+6. BILAL ANWAR, lead of Clinical engineering
+"The vendors decide when they come. Our contracts have no sentence about security updates, and nobody at the
+hospital follows the dates. The contracts end like this: medical imaging 31 March 2027, pharmacy
+30 June 2027, laboratory 30 September 2027, patient monitors 31 December 2027. The next visits are 9 March for
+the pharmacy and 20 March for imaging. The laboratory has no date. The pharmacy vendor comes earlier if
+the pharmacy manager asks in writing, four weeks before. I have asked for the versions of the monitors. The monitors were
+never in the scan, because a scan can disturb them, and that is right. But then somebody must look in another way."
+
+7. THE PHARMACY MANAGER
+"Without the dispensing servers we prepare medicines by hand, from paper. We can do that for two hours at
+night. In the day it is dangerous. The orders come to these servers from the wards, by computer. If you want to test
+something, call me two days before, and we prepare the paper. I signed a paper about these servers last year. I do not know the date."
+
+8. THE RESEARCH OFFICE
+"Our 12 computers run an old program for a study. The study ends in August 2027. The maker has a newer
+version for Windows 11. Nobody ever ordered it."
+
+9. THE HOSPITAL DIRECTOR
+"I have read '94 per cent' and 'no decision is needed'. Is that so? I want one page. Tell me where a patient
+could be hurt, and what you need from me. I decide on the budget on 15 March."

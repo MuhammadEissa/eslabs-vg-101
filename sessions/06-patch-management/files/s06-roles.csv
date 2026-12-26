@@ -1,0 +1,16 @@
+role,what_stops_without_it,ring_r0,ring_r1,ring_r2,ring_r3
+domain controllers,Nobody can sign in,0,0,2,4
+file servers,Departments cannot open their documents,0,0,40,6
+payments servers,Customers cannot pay,0,0,0,4
+backup servers,"No new backup, and no way back for other changes",0,0,0,3
+jump servers,Administrators cannot reach payments and core banking,0,0,0,4
+core application servers,Several departments stop within a day,0,0,0,12
+database servers,The applications that use them stop,0,0,0,7
+print servers,No central printing. Departments have small printers,0,2,0,0
+remote desktop servers,Support from outside the office stops,0,1,0,3
+patching and scanning servers,The next ring and its check are late,0,2,0,0
+certificate and identity servers,New accounts and certificates stop,0,0,0,2
+mail relay,Messages from applications wait in a queue,0,1,0,0
+internal web applications,One team works more slowly,5,26,47,29
+report jobs,Reports of the night come later,5,24,40,20
+document connector,"Signed customer forms do not reach the archive, and no account can be opened",0,4,11,2

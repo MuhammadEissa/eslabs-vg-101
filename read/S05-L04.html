@@ -1,0 +1,399 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S05-L04 — A rule that anyone can apply | VG 101</title><meta name="description" content="Session 05: Deciding what to fix first"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/05-deciding-what-to-fix-first/S05-L04-a-rule-that-anyone-can-apply.md">View on GitHub</a></div></div><main><p class="ses">Session 05: Deciding what to fix first</p><h1>S05-L04 — A rule that anyone can apply</h1><h2 id="overview">Overview</h2>
+<p>Two careful people order the same findings and get two orders. A written rule ends the discussion, but only if it is short, covers the unknown cases and gives an amount of work that the teams can finish. In this lesson you build the bank's rule, and then you try to break it.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S05-O4</strong> Build a decision rule or tree and test it on real workload
+</li>
+</ul>
+<h2 id="1-two-people-two-orders">1. Two people, two orders</h2>
+<p>It is Tuesday at 11:00. At 14:00 Mariam Qasim must show the leads of the patching teams how the bank orders its findings. She gave the same five findings to two experienced colleagues and asked for an order. The findings are invented.</p>
+<div class="t"><table><tr><th>Finding
+</th><th>Score, v3.1
+</th><th>EPSS
+</th><th>On the KEV list
+</th><th>Host
+</th></tr>
+<tr><td>A
+</td><td>9.8
+</td><td>0.03
+</td><td>no
+</td><td>Internal, Medium
+</td></tr>
+<tr><td>B
+</td><td>6.1
+</td><td>0.02
+</td><td><strong>yes</strong>
+</td><td>Internet-facing, High
+</td></tr>
+<tr><td>C
+</td><td>7.5
+</td><td>0.01
+</td><td>no
+</td><td>Internet-facing, High
+</td></tr>
+<tr><td>D
+</td><td>8.1
+</td><td>0.35
+</td><td>no
+</td><td>Internal, Medium
+</td></tr>
+<tr><td>E
+</td><td>9.1
+</td><td>0.06
+</td><td>no
+</td><td>Internal, Critical
+</td></tr>
+</table></div>
+<ul><li>The first colleague wrote: A, E, D, C, B.
+</li>
+<li>The second wrote: B, C, E, D, A.
+</li>
+</ul>
+<p>Finding A is first in one list and last in the other. Both colleagues can defend what they did. The first followed the score. The second thought about attackers and hosts. If the bank asks a third person, it gets a third list.</p>
+<p>With five findings, Mariam can discuss each one. With 600 she cannot. And when a team asks "why is my work first?", the answer "because Mariam thinks so" is not good enough. She needs a <strong>decision rule</strong>: a short written text that turns the facts of a finding into a class, so that two people with the same facts get the same class.</p>
+<h2 id="2-four-ways-to-write-a-rule">2. Four ways to write a rule</h2>
+<h3 id="one-number">One number</h3>
+<p>"Sort by CVSS score." This is easy, and you know the problem. It answers one question and hides four. In the table above it puts finding B last, although attackers use the flaw and anybody on the internet can reach the host.</p>
+<h3 id="points">Points</h3>
+<p>"On the KEV list gives 3 points, internet-facing 3, High or Critical score 2, Critical host 2. Add them." This looks fair, because everything counts. Try it:</p>
+<ul><li>A flaw on the KEV list, with a score below 7.0, on an internal, Medium host: 3 points.
+</li>
+<li>A flaw with a high score that nobody is known to use, on an internal, Critical host: 2 + 2 = 4 points.
+</li>
+</ul>
+<p>The second one wins. Is that what you want? Perhaps, and perhaps not. The points made the decision, and nobody noticed it. Nobody can explain in a meeting why "internet" is worth 3 and not 4. Points hide decisions inside additions.</p>
+<h3 id="a-decision-table">A decision table</h3>
+<p>A <strong>decision table</strong> lists the possible answers and gives a result for each combination. The US agency CISA does this in its directive BOD 26-04, which you met in Session 01. It asks four questions about each flaw on each system, and each has two answers:</p>
+<ol><li>Is the system exposed to the public?
+</li>
+<li>Is the flaw on the KEV list?
+</li>
+<li>Can an attacker automate the whole attack?
+</li>
+<li>Would the attacker get partial or total control?
+</li>
+</ol>
+<p>Two times two times two times two gives 16 rows. The first row, "yes" to the first three with total control, says 3 days and a check for signs of a break-in. The last row, "no" to the first three with partial control, says that the fix can come with the next system upgrade. Between them stand 3, 14 and 60 days. Every combination has an answer, and nobody adds anything.</p>
+<p>The directive binds US federal civilian agencies only. For the bank it is an example of a clear method.</p>
+<h3 id="a-decision-tree">A decision tree</h3>
+<p>A <strong>decision tree</strong> asks the same kind of questions, but one after the other. Each answer sends you to the next question or to a result. The best-known example is <strong>SSVC</strong>, Stakeholder-Specific Vulnerability Categorization, made at Carnegie Mellon University together with CISA. "Stakeholder-specific" means that a maker of software and a user of software need different trees.</p>
+<p>CISA's own tree looks at five things: whether the flaw is being exploited, the technical impact, whether an attack can be automated, how much the system matters for the organisation's mission, and the effect on public well-being. It has four results: <strong>Track</strong>, <strong>Track*</strong>, <strong>Attend</strong> and <strong>Act</strong>. They are not numbers. They are words that say how much attention the flaw needs, from the least to the most. CISA also publishes its answers to three of the questions for many CVEs, so you do not have to find them yourself.</p>
+<p>A table and a tree can hold the same rule. A table is easy to check, because you see that no row is missing. A tree is easy to use, because you stop as soon as you have a result.</p>
+<h2 id="3-the-banks-rule">3. The bank's rule</h2>
+<p>Mariam's rule must work in a spreadsheet, fit on one page and be explained in five minutes. It uses the facts from the first three lessons. Here it is.</p>
+<p><strong>Step 1: start.</strong> Read this small table from the top, and stop at the first line that fits.</p>
+<div class="t"><table><tr><th>If the flaw…
+</th><th>on an internet-facing host
+</th><th>on an internal host
+</th></tr>
+<tr><td>is on the KEV list
+</td><td><strong>P1</strong>
+</td><td><strong>P2</strong>
+</td></tr>
+<tr><td>has a High or Critical score, or has no score or no EPSS value
+</td><td><strong>P2</strong>
+</td><td><strong>P3</strong>
+</td></tr>
+<tr><td>is anything else
+</td><td><strong>P4</strong>
+</td><td><strong>P4</strong>
+</td></tr>
+</table></div>
+<p><strong>Step 2: raise.</strong> Move the finding up by one class, once, if the EPSS value is 0.10 or more, <strong>or</strong> if the host is rated Critical or not rated at all. A raise never makes a P1.</p>
+<p><strong>Step 3: control.</strong> If a control stands on the path to the flaw, cancel the raise. The control never lowers the class of step 1. Only the web application firewall and the jump servers count.</p>
+<p><strong>Step 4: score.</strong> Use v4.0 if there is one, otherwise v3.1, and only to see whether the rating is High or Critical.</p>
+<p><strong>Step 5: order inside a class.</strong> Use the next line only when the lines before it are equal:</p>
+<ol><li>on the KEV list first;
+</li>
+<li>then internet-facing;
+</li>
+<li>then by EPSS: 0.10 or more first, then an unknown value, then the values below 0.10; the higher number first in each group;
+</li>
+<li>then the fix with fewer hours;
+</li>
+<li>then the lower fix number.
+</li>
+</ol>
+<p>The class then gives the days: P1 is 3, P2 is 14, P3 is 30 and P4 is 90 calendar days.</p>
+<p>If you took CS 102: its Session 6 lab used another rule for this bank, with other classes and days. In this course, only the rule on this page counts.</p>
+<p>Read it again and look for decisions. There are many, and each has a reason:</p>
+<ul><li><em>Why does only step 1 make a P1?</em> P1 means nights and weekends. If a high EPSS value on an important host could make a P1, there would be too many. The bank keeps P1 for flaws that are being used where strangers can reach them. The CISO can also declare an emergency (Session 09).
+</li>
+<li><em>Why "once"?</em> A Critical host with a high EPSS value would otherwise jump two classes. Then the class would depend on how many reasons you can find.
+</li>
+<li><em>Why does "no score" stand beside "High"?</em> Because nobody has rated the flaw yet. The finding waits in a class where somebody will look at it within 30 days.
+</li>
+<li><em>Why do unknown EPSS values stand in the middle?</em> A likely attack comes first, because we know something. Then comes the unknown value, because nobody can say that it is low. A problem without a CVE ID, such as an old operating system, can never get an EPSS value. If it stood before all others, it would push back flaws that are very likely to be attacked.
+</li>
+<li><em>Why "on the KEV list" and not "known to be exploited"?</em> Because everybody can check a list. If only the maker reports attacks, a named person reads the report and may move the finding by hand.
+</li>
+</ul>
+<p>The rule also <strong>simplifies</strong> two things, and the bank knows it:</p>
+<ul><li>Step 1 looks at the exposure of the <em>host</em>. It does not ask whether a stranger can reach this one flaw. A flaw that needs a signed-in user on a public web server is treated as internet-facing.
+</li>
+<li>Step 3 looks only at the <em>path</em>. It does not ask whether the web application firewall really stops this attack. Lesson S05-L03 gave you three questions for a control, and the rule asks one.
+</li>
+</ul>
+<p>More questions would make the rule more exact, and also slower and harder to check. If a simplification gives a wrong result in an important case, a person corrects the case by hand.</p>
+<p>Apply the rule to Mariam's five findings. Do it on paper before you read the table.</p>
+<div class="t"><table><tr><th>Finding
+</th><th>Start
+</th><th>Raise?
+</th><th>Control?
+</th><th>Class
+</th></tr>
+<tr><td>A
+</td><td>P3 (High or more, internal)
+</td><td>No: 0.03, Medium host
+</td><td>–
+</td><td><strong>P3</strong>
+</td></tr>
+<tr><td>B
+</td><td>P1 (KEV list, internet)
+</td><td>–
+</td><td>–
+</td><td><strong>P1</strong>
+</td></tr>
+<tr><td>C
+</td><td>P2 (High, internet)
+</td><td>No: 0.01, High host
+</td><td>–
+</td><td><strong>P2</strong>
+</td></tr>
+<tr><td>D
+</td><td>P3
+</td><td>Yes: EPSS 0.35
+</td><td>None on the path
+</td><td><strong>P2</strong>
+</td></tr>
+<tr><td>E
+</td><td>P3
+</td><td>Yes: Critical host
+</td><td>None on the path
+</td><td><strong>P2</strong>
+</td></tr>
+</table></div>
+<p>Inside P2, nothing is on the KEV list. C is internet-facing and comes first. Then D has the higher EPSS value, and E follows. The order is <strong>B, C, D, E, A</strong>. Neither colleague had exactly this list. From now on, both will have it.</p>
+<h2 id="4-test-it-on-real-work">4. Test it on real work</h2>
+<p>A rule can be logical and useless. If it puts 400 findings into P1, nothing is urgent any more. So before you publish a rule, let it run over a real list and look at three things: <strong>the sizes of the classes, the hours, and the surprises.</strong></p>
+<p>Here is a small list to test with. The first five findings are A to E. Seven more are below. All are invented. No control stands on any path except for finding F, which is reached through remote administration behind the jump servers.</p>
+<div class="t"><table><tr><th>Finding
+</th><th>Score
+</th><th>EPSS
+</th><th>KEV
+</th><th>Host
+</th><th>Class by the rule
+</th></tr>
+<tr><td>F
+</td><td>7.2
+</td><td>0.004
+</td><td>no
+</td><td>Internal, Critical
+</td><td>P3: raise cancelled by the control
+</td></tr>
+<tr><td>G
+</td><td>5.3
+</td><td>0.02
+</td><td>no
+</td><td>Internal, Critical
+</td><td>P3: raised from P4
+</td></tr>
+<tr><td>H
+</td><td>4.3
+</td><td>0.02
+</td><td>no
+</td><td>Internal, Low
+</td><td>P4
+</td></tr>
+<tr><td>J
+</td><td>none
+</td><td>none
+</td><td>no
+</td><td>Internal, High
+</td><td>P3: no score
+</td></tr>
+<tr><td>K
+</td><td>8.8
+</td><td>0.008
+</td><td>yes
+</td><td>Internal, Medium
+</td><td>P2: on the KEV list
+</td></tr>
+<tr><td>L
+</td><td>6.5
+</td><td>0.15
+</td><td>no
+</td><td>Internal, Medium
+</td><td>P3: raised from P4
+</td></tr>
+<tr><td>M
+</td><td>3.7
+</td><td>0.012
+</td><td>no
+</td><td>Internal, High
+</td><td>P4
+</td></tr>
+</table></div>
+<p><strong>The sizes.</strong> Count all twelve: P1 has 1 (B), P2 has 4 (C, D, E, K), P3 has 5 (A, F, G, J, L) and P4 has 2 (H, M). The top is small, and this is a good sign.</p>
+<p><strong>The hours.</strong> Suppose that each finding needs its own fix of 5 hours, and that the team has 30 hours in the next two weeks. P1 and P2 together are 5 findings, so 25 hours. They fit. There are 5 hours left for one P3 finding, and step 5 says which one: L, because its EPSS value is the only one of 0.10 or more. J, with its unknown value, would be next.</p>
+<p>If P1 and P2 did not fit, the rule would promise 14 days for work that cannot be done in 14 days. Then you must change something: the rule, the hours or the promise. It is much better to learn this in a test than in a report to the board.</p>
+<p><strong>The surprises.</strong> Take the findings whose place would make somebody angry, and ask whether the rule is wrong or the person. Finding A has the highest score of all, 9.8, and it is only P3. Can you defend this? Yes: it is on an internal host of medium importance, nobody is known to use it, and an attack is not likely. It still gets 30 days. If you cannot defend a result, the rule needs work.</p>
+<h3 id="change-one-thing-and-look-again">Change one thing, and look again</h3>
+<p>What happens if somebody asks for a stricter rule, with the EPSS line at 0.01 in place of 0.10? Now A (0.03), H (0.02) and M (0.012) also get a raise. C (0.01) also has a reason, but it is P2 already, and a raise never makes a P1.</p>
+<div class="t"><table><tr><th>
+</th><th>P1
+</th><th>P2
+</th><th>P3
+</th><th>P4
+</th><th>Hours for P1 and P2
+</th></tr>
+<tr><td>Line at 0.10
+</td><td>1
+</td><td>4
+</td><td>5
+</td><td>2
+</td><td>25
+</td></tr>
+<tr><td>Line at 0.01
+</td><td>1
+</td><td>5
+</td><td>6
+</td><td>0
+</td><td>30
+</td></tr>
+</table></div>
+<p>P1 and P2 now need all 30 hours, and P4 is empty. The new rule sounds safer. In fact it uses the word "likely" for flaws with a chance of one in a hundred, and the team has no hours left for anything unexpected. With 600 findings, the effect would be much larger.</p>
+<p>This is the right way to discuss a rule: <strong>change one thing, run it again and compare the classes and the hours.</strong> Arguments about "strict" and "relaxed" then become arguments about numbers.</p>
+<h2 id="5-how-rules-fail">5. How rules fail</h2>
+<p>You will meet these five failures more often than a wrong threshold.</p>
+<ol><li><strong>A case without an answer.</strong> The rule says "High goes first" and does not say what happens to a finding without a score. Somebody decides silently, and usually the row disappears.
+</li>
+<li><strong>A question that nobody can answer.</strong> "Is the flaw attractive to attackers?" sounds clever. Two people will give two answers. Ask only for facts that stand in a list.
+</li>
+<li><strong>Too many exceptions.</strong> Each angry meeting adds a line: "except on Fridays, except for treasury". After a year nobody can apply the rule. If a case is really special, write an exception for the case and leave the rule alone.
+</li>
+<li><strong>No tie-break.</strong> Two hundred findings are P2. Which one is first? If the rule is silent, the team that complains most goes first.
+</li>
+<li><strong>It never changes, or it changes every week.</strong> Look at it on fixed dates, for example every quarter, with the results of the last plans on the table. Do not change it in the middle of a plan because somebody does not like the result.
+</li>
+</ol>
+<p>There is one more temptation. Someone changes the <em>facts</em> until the rule gives the answer that he wants: the host becomes "Medium" on the day the finding arrives. Protect yourself with dates. A new rating counts from the day on which the service owner signs it, and the old one stays visible.</p>
+<h3 id="when-a-person-should-overrule">When a person should overrule</h3>
+<p>A rule cannot know everything. The security team may hear that a certain group attacks banks this week with a flaw that is P3. Then a named person may move the finding by hand. By hand it can reach P2 at most. Only step 1 of the rule or a declared emergency (Session 09) makes a P1. The bank asks for three things: the name, the reason and the date. These cases are also useful. If the same reason appears three times, a question is missing in the rule.</p>
+<h2 id="case">Case</h2>
+<p>Al Noor Health is a fictional hospital group in Abu Dhabi. It has no rule yet. On Monday 25 January 2027 Bilal Anwar, who leads clinical engineering, sends a draft to Maha Idris, the IT operations manager:</p>
+<blockquote><p>Sort all findings by CVSS score, highest first. Work down the list. Findings without a score are not security findings: remove them from the list.</p>
+</blockquote>
+<p>This week there is time for two fixes. These are five of the open findings. They are invented.</p>
+<div class="t"><table><tr><th>Finding
+</th><th>Host
+</th><th>Score, v3.1
+</th><th>EPSS
+</th><th>KEV
+</th><th>Exposure
+</th><th>Host rated
+</th></tr>
+<tr><td>1
+</td><td>anh-srv-020, a clinical server
+</td><td>9.8
+</td><td>0.01
+</td><td>no
+</td><td>internal
+</td><td>High
+</td></tr>
+<tr><td>2
+</td><td>anh-vpn-01, remote access for staff
+</td><td>6.4
+</td><td>0.22
+</td><td>yes
+</td><td>internet
+</td><td>High
+</td></tr>
+<tr><td>3
+</td><td>anh-pha-02, dispenses medicines; support for its Windows version ended on 12 January
+</td><td>none
+</td><td>none
+</td><td>no
+</td><td>internal
+</td><td>Critical
+</td></tr>
+<tr><td>4
+</td><td>anh-wks-adm-004, an office computer
+</td><td>8.1
+</td><td>0.003
+</td><td>no
+</td><td>internal
+</td><td>Medium
+</td></tr>
+<tr><td>5
+</td><td>anh-dc-03, checks staff sign-ins
+</td><td>7.4
+</td><td>0.04
+</td><td>no
+</td><td>internal
+</td><td>Critical
+</td></tr>
+</table></div>
+<ol><li>Which two findings does Bilal's draft choose? Which finding does it lose completely?
+</li>
+<li>Order the five with the bank's rule from section 3. Show the class of each one. No control stands on any path.
+</li>
+<li>Maha wants the hospital's own rule. Name two things in the bank's rule that she must decide again for a hospital, and why.
+</li>
+</ol>
+<p><strong>This Case is practice. You do not submit it.</strong> Write your own answers before you read on.</p>
+<h3 id="model-answers">Model answers</h3>
+<p><strong>1. The draft.</strong> By score, it chooses finding 1 (9.8) and finding 4 (8.1). It loses finding 3 completely, because an old Windows version has no score. It also puts finding 2 last of the four that remain. It is on the KEV list, and anybody on the internet can reach the host.</p>
+<p><strong>2. The order.</strong> Finding 2 is on the KEV list and internet-facing: P1. Finding 3 has no score and is internal, so it starts at P3; the host is Critical, so it moves to P2. Finding 5 is High and internal, so it starts at P3 and moves to P2 for the same reason. Findings 1 and 4 are High or Critical and internal, with no reason to raise: P3. Inside P2, finding 3 comes first: its EPSS value is unknown, and the value of finding 5 is below 0.10. Inside P3, finding 1 has the higher EPSS value. The order is <strong>2, 3, 5, 1, 4</strong>. This week: 2 and 3. Finding 3 cannot be closed by an update, so "fix" means to replace the system or to protect it while the replacement is prepared, together with its supplier.</p>
+<p><strong>3. Decide again.</strong> Many answers are good. <em>The EPSS line of 0.10 and the days</em> were chosen for the bank's hours, and the hospital has far fewer people. <em>Which controls count</em> is different, because the hospital has other controls and must prove their path. <em>The importance of a host</em> must include the safety of patients, and the person to ask is a ward or pharmacy manager. An answer that only says "the hospital is different" is not enough: say which line of the rule changes.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A rule says: "Findings with a high business impact go first." Two teams apply it and get different results. Which failure is this, and how do you repair it?
+</li>
+</ol>
+<p>Answer: The question cannot be answered from a list, so each team answers from its own feeling. Replace it with a fact that stands in the inventory, for example the rating of the host that the service owner signed.</p>
+<ol start="2"><li>Your new rule puts 45 per cent of all findings into the top class. The teams can finish 10 per cent in the time that this class allows. What do you do?
+</li>
+</ol>
+<p>Answer: Do not publish it. Change one thing, for example a limit, run the rule over the same list again and compare the classes and the hours. If the class cannot become smaller without losing real risks, show management the gap in hours.</p>
+<ol start="3"><li>Why does a good rule need a tie-break?
+</li>
+</ol>
+<p>Answer: Because many findings get the same class. Without a written order inside the class, something else decides: which team complains most, or the order in which the rows happen to stand in the file.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Class</strong> — In this course, one of the four groups P1 to P4 that say how soon a finding must be fixed.
+</li>
+<li><strong>Decision rule</strong> — A short written text that turns the facts of a finding into a class, so that two people with the same facts get the same class.
+</li>
+<li><strong>Decision table</strong> — A list of all combinations of answers, with one result for each.
+</li>
+<li><strong>Decision tree</strong> — A set of questions asked one after the other; each answer leads to the next question or to a result.
+</li>
+<li><strong>Raise</strong> — In the bank's rule, to move a finding up by one class because an attack is likely or the host is Critical or not rated.
+</li>
+<li><strong>SSVC</strong> — Stakeholder-Specific Vulnerability Categorization: a method that uses decision trees; CISA's tree has the results Track, Track*, Attend and Act.
+</li>
+<li><strong>Tie-break</strong> — The written order for findings that have the same class.
+</li>
+<li><strong>Workload</strong> — The amount of work that a list of findings makes for the teams, in hours.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>A rule is good when two people with the same facts get the same class.
+</li>
+<li>One number and points hide decisions. Tables and trees show them.
+</li>
+<li>The bank's rule has five steps: start, raise, control, score, order. It says what to do when something is unknown.
+</li>
+<li>Test a rule on a real list: the sizes of the classes, the hours and the surprises. Then change one thing and look again.
+</li>
+<li><strong>At work this week:</strong> take five findings and ask two colleagues to order them alone. Where their orders differ, you have found the first line of your rule.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>BOD 26-04: Prioritizing Security Updates Based on Risk</em> (June 2026), Cybersecurity and Infrastructure Security Agency: <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk">https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk</a>
+</li>
+<li><em>Stakeholder-Specific Vulnerability Categorization (SSVC)</em>, Cybersecurity and Infrastructure Security Agency: <a href="https://www.cisa.gov/resources-tools/resources/stakeholder-specific-vulnerability-categorization-ssvc">https://www.cisa.gov/resources-tools/resources/stakeholder-specific-vulnerability-categorization-ssvc</a>
+</li>
+<li><em>Using EPSS</em>, FIRST: <a href="https://www.first.org/epss/using-epss">https://www.first.org/epss/using-epss</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S05-L03.html">← S05-L03 — The same flaw on three hosts</a><a href="S05-L05.html">S05-L05 — The plan, and what you leave undone →</a></nav></main></body></html>

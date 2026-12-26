@@ -1,0 +1,348 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S01-L04 — Policy rules that can be measured | VG 101</title><meta name="description" content="Session 01: The programme"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/01-the-programme/S01-L04-policy-rules-that-can-be-measured.md">View on GitHub</a></div></div><main><p class="ses">Session 01: The programme</p><h1>S01-L04 — Policy rules that can be measured</h1><h2 id="overview">Overview</h2>
+<p>Mariam Qasim must write one number into a draft for Gulf Meridian Bank: how many days a team may take to fix a serious flaw. If the number is too low, every team fails. If it is too high, the rule protects nobody. This lesson shows how to choose that number, and how to write the words around it so that everybody can tell whether the rule was met.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S01-O4</strong> Write policy statements and service levels that can be measured
+</li>
+</ul>
+<h2 id="1-a-number-that-somebody-must-defend">1. A number that somebody must defend</h2>
+<p>Three people give Mariam three answers.</p>
+<ul><li>A friend who is an auditor (a person who checks, from evidence, whether an organisation follows its rules) says: "Everyone uses seven days. Write seven."
+</li>
+<li>Faisal, from the Server team, says: "Write sixty, and we will never be late."
+</li>
+<li>An advertisement for a product says: "Fix all critical flaws within 24 hours."
+</li>
+</ul>
+<p>None of them asked what the bank can really do. Mariam looks at the normal monthly run for the Windows servers. The bank does not update all servers on one night. It goes in groups, one group a week, so that a bad update stops at the first group and not at the whole bank. Counted from the day of release, the run looks like this:</p>
+<div class="t"><table><tr><th>Day
+</th><th>What happens
+</th></tr>
+<tr><td>0
+</td><td>The maker releases the update
+</td></tr>
+<tr><td>1
+</td><td>Test servers
+</td></tr>
+<tr><td>7
+</td><td>First group
+</td></tr>
+<tr><td>14
+</td><td>Second group
+</td></tr>
+<tr><td>21
+</td><td>Third group
+</td></tr>
+<tr><td>25
+</td><td>Payments servers, on their own night
+</td></tr>
+<tr><td>27
+</td><td>The last check is complete
+</td></tr>
+</table></div>
+<p>If the bank promises "seven days for every server", it will break its promise every month, and it can know that before it signs. The run needs 27 days <em>when everything goes well</em>. Mariam now has a real choice. She can give the routine run a limit that fits it and leaves a little room. Or she can shorten the run, and accept that a bad update will reach important servers sooner. For the few flaws that cannot wait, she needs a different, faster path with its own number.</p>
+<p><strong>A number in a rule is a promise about work.</strong> Look at the work first, and then write the number.</p>
+<h2 id="2-policy-standard-procedure-and-service-level">2. Policy, standard, procedure and service level</h2>
+<p>People say "policy" for four different documents. They have different readers and different lives.</p>
+<div class="t"><table><tr><th>Document
+</th><th>Answers
+</th><th>Example
+</th><th>Changes
+</th></tr>
+<tr><td><strong>Policy</strong>
+</td><td>What must be true, and who answers for it?
+</td><td>"Every host has a named service owner"
+</td><td>Seldom; senior management approves it
+</td></tr>
+<tr><td><strong>Standard</strong>
+</td><td>Exactly how much, how often, which kind?
+</td><td>"Backups are kept for 35 days"
+</td><td>Sometimes
+</td></tr>
+<tr><td><strong>Procedure</strong>
+</td><td>How do we do it, step by step?
+</td><td>"Open the console, select the group…"
+</td><td>Often; the team changes it
+</td></tr>
+<tr><td><strong>Service level</strong>
+</td><td>How fast or how well must it be done?
+</td><td>"A lost laptop is blocked within 1 hour of the report"
+</td><td>After a review of results
+</td></tr>
+</table></div>
+<p>A <strong>policy</strong> is a short set of rules that the management of an organisation approves and that everyone it covers must follow. A <strong>policy statement</strong> is one rule in it. A <strong>service level</strong> is a promise with a number about how fast or how well a piece of work will be done.</p>
+<p>In a small organisation all four may live in one file. That is fine. The danger is a policy full of buttons and screenshots, which is wrong after the next software version, or a policy with no numbers anywhere, which can never be wrong at all.</p>
+<p>Because of that last danger, we need a test.</p>
+<h2 id="3-the-test-two-people-one-record-the-same-answer">3. The test: two people, one record, the same answer</h2>
+<p>A statement is <strong>measurable</strong> if two people who have never met can look at the same record and give the same answer to the question "was this rule met?"</p>
+<p>Try it on this statement, written for this lesson:</p>
+<blockquote><p>Adequate testing is carried out before patching.</p>
+</blockquote>
+<p>Ask Faisal. He says yes: he started one server and it looked fine. Ask an auditor. She says no: she expected a signed test report. Neither of them is lying. The statement allows both answers. Nobody can break it, so nobody can follow it.</p>
+<p>Now the same idea, rewritten:</p>
+<blockquote><p>The Server team installs each monthly Windows update on the bank's ten test servers and leaves it running there for at least one night before it installs the update on any other server. The installation times in the change record are the evidence.</p>
+</blockquote>
+<p>Two strangers can now open the change record, compare two times and agree. The rule can be broken, and that is exactly why it is useful.</p>
+<p>A measurable statement has five parts. You can remember them as questions:</p>
+<ol><li><strong>Who?</strong> A role that exists. Not "IT", and not "it is ensured that".
+</li>
+<li><strong>Does what?</strong> A verb that you can see: installs, scans, approves, records. Not "supports", "considers" or "is aware of".
+</li>
+<li><strong>To which things?</strong> The <strong>scope</strong>: the hosts, people or cases that the rule covers. A stranger could check it against a list.
+</li>
+<li><strong>By when, or how often?</strong> A number with a unit and a starting point.
+</li>
+<li><strong>Shown by what?</strong> The record that proves it. This record is the <strong>evidence</strong>: something dated that another person can check.
+</li>
+</ol>
+<p>The table shows words to stop at. They are not forbidden. They are signs that a decision is missing.</p>
+<div class="t"><table><tr><th>When you read…
+</th><th>…the missing decision is
+</th></tr>
+<tr><td>"in a timely way", "regularly"
+</td><td>How many days? How often?
+</td></tr>
+<tr><td>"adequate", "sufficient"
+</td><td>Who decides what is enough, and by which test?
+</td></tr>
+<tr><td>"is reviewed", "will be handled"
+</td><td>By whom?
+</td></tr>
+<tr><td>"best practice", "industry standard"
+</td><td>Which document, which edition, which part?
+</td></tr>
+</table></div>
+<p>A sentence without any of these words can still fail. The five questions decide, not the style.</p>
+<p>One more example, with a different fault:</p>
+<blockquote><p>Scan reports are shared with the relevant teams in a timely way.</p>
+</blockquote>
+<p>The rewrite makes four decisions that the first version avoided:</p>
+<blockquote><p>By 12:00 every Monday, Security engineering sends each patching team the list of open findings on that team's hosts. The sent message, kept for one year, is the evidence.</p>
+</blockquote>
+<p>Read it critically. Why Monday? Because the server scan runs on Saturday. Why one year? Mariam chose it so that the yearly <strong>audit</strong>, a formal check of whether the rules were followed, can see a full cycle. You should be able to give a reason for every number that you write. If you cannot, ask the team that must live with it.</p>
+<p><strong>A rule also needs a way to ask for something else.</strong> Real life produces cases that no rule expected. If the policy has no such way, people do not follow the rule more strictly. They break it and tell nobody, and you learn nothing. The usual way is an <strong>exception</strong>: a written permission not to follow a rule in one named case. It says why, who agreed, what protects the system meanwhile, and on which day the permission ends. Session 09 shows how to write one.</p>
+<h2 id="4-a-service-level-has-a-clock">4. A service level has a clock</h2>
+<p>How long does a fix take? The question sounds simple. Look at one fix with five dates:</p>
+<div class="t"><table><tr><th>Date in December 2026
+</th><th>Event
+</th></tr>
+<tr><td>Tuesday 8
+</td><td>The maker releases the update
+</td></tr>
+<tr><td>Saturday 12
+</td><td>The bank's scan first shows the finding
+</td></tr>
+<tr><td>Tuesday 15
+</td><td>Security opens a ticket
+</td></tr>
+<tr><td>Tuesday 22
+</td><td>The update is installed
+</td></tr>
+<tr><td>Wednesday 30
+</td><td>The check shows that the flaw is gone
+</td></tr>
+</table></div>
+<p>How long did it take? From ticket to installation: 7 days. From release to proof: 22 days. Both numbers are true. One team will report "seven days, well done" and another "22 days, too late", about the same server.</p>
+<p>So a service level needs these decisions in writing:</p>
+<ul><li><strong>Start.</strong> Which event starts the clock? If the clock starts when somebody opens a ticket, a slow start becomes invisible. Nobody sees the days before the ticket.
+</li>
+<li><strong>Stop.</strong> Which event stops it? If "installed" stops the clock, a missing restart becomes invisible. "Shown to be gone" is stronger.
+</li>
+<li><strong>Unit.</strong> Calendar days or working days? Attackers work at the weekend. If you choose working days, say which days are not working days.
+</li>
+<li><strong>Scope.</strong> Which findings, on which hosts?
+</li>
+<li><strong>Pause.</strong> May the clock stop while you wait for a supplier? If yes, who may stop it, and who can see that it was stopped?
+</li>
+</ul>
+<h3 id="measuring-the-result-honestly">Measuring the result, honestly</h3>
+<p>Now you need a figure that says how often you kept the promise. The usual figure is the <strong>on-time rate</strong>: the share of the work due in a period that was finished in time.</p>
+<p>Suppose that 40 findings were due in one month:</p>
+<ul><li>30 were closed in time,
+</li>
+<li>4 were closed, but late,
+</li>
+<li>6 are still open, and their due date has passed.
+</li>
+</ul>
+<p>The honest calculation divides by everything that was due: 30 ÷ 40 = 75 per cent.</p>
+<p>The flattering calculation divides by everything that was <em>closed</em>: 30 ÷ 34 = 88 per cent. It leaves out the six that nobody finished. Those are the worst cases. With this method, the report gets <em>better</em> when a team simply never closes its late work.</p>
+<p>A finding that is not due yet belongs in neither number. It can still be in time.</p>
+<p>So write the calculation next to the service level: "Measured each month as findings closed in time, divided by all findings due in that month." That one line will save you many arguments.</p>
+<h3 id="choosing-the-levels">Choosing the levels</h3>
+<p>Return to the number that Mariam must write. This order of work gives a number that she can defend:</p>
+<ol><li><strong>Make two to four classes.</strong> A fast one for the worst cases, a normal one for routine work, and perhaps a slow one. With only one class, teams cannot see what comes first.
+</li>
+<li><strong>Define each class by facts, not feelings.</strong> "A lost laptop that can open company email" is a fact. "Serious" is a feeling. For flaws, one such fact is public: the <strong>KEV catalogue</strong>, a list kept by the US agency CISA, names the flaws for which there is reliable evidence of real attacks.
+</li>
+<li><strong>Look at the work for each class.</strong> How many days does the normal run take? How long does a fast change need for a test, an approval and a restart?
+</li>
+<li><strong>Test the draft on the past.</strong> Take last month's cases. How many would have been late? If the answer is "nearly all", the number is a wish. If it is "none", ask whether it protects anybody.
+</li>
+<li><strong>Agree it with the teams that must do the work, and with the owners who must allow the downtime.</strong> Then let management approve it.
+</li>
+</ol>
+<p>Agreement does not mean that the slowest team chooses the number. If the work takes 27 days and the risk allows 10, you do not write 27. You show management the gap and ask: more people, a faster method, or a risk that somebody accepts?</p>
+<h3 id="one-finished-table">One finished table</h3>
+<p>Here is a finished example from another subject. It belongs to the IT Service Desk of a hotel group, invented for this lesson. The desk blocks devices and closes accounts.</p>
+<div class="t"><table><tr><th>Class
+</th><th>Which cases
+</th><th>The clock starts
+</th><th>The clock stops
+</th><th>Limit
+</th></tr>
+<tr><td>1
+</td><td>A lost or stolen device that can open company email
+</td><td>The employee's report reaches the desk
+</td><td>The management tool shows the device as blocked
+</td><td>1 hour, day or night
+</td></tr>
+<tr><td>2
+</td><td>The account of a person who has left
+</td><td>17:00 on the last working day in the staff list
+</td><td>The directory shows the account as switched off
+</td><td>24 hours
+</td></tr>
+<tr><td>3
+</td><td>Access that a person no longer needs in a new job
+</td><td>The first day of the new job in the staff list
+</td><td>The access list no longer shows the person
+</td><td>14 calendar days
+</td></tr>
+</table></div>
+<p><em>Measured each month for each class: cases finished within the limit, divided by all cases whose limit ended in that month. Owner: the head of the IT Service Desk.</em></p>
+<p>Each limit has a reason. Blocking takes ten minutes, and somebody is always on duty, so one hour is possible. The staff list arrives every morning, so 24 hours always includes one new list. In class 3 two managers must agree, and one may be on leave. Notice that no class says "important". A stranger could put a new case into the right class without a telephone call.</p>
+<h2 id="5-optional-numbers-from-outside">5. Optional: numbers from outside</h2>
+<p><strong>You can skip this box. The quiz does not ask about it.</strong> It helps when somebody asks whether your number is reasonable. Position in December 2026.</p>
+<div class="t"><table><tr><th>Source
+</th><th>What it says
+</th><th>Whom it binds
+</th></tr>
+<tr><td><strong>PCI DSS</strong> v4.0.1, the security standard of the payment card industry
+</td><td>Patches for critical vulnerabilities within 30 days
+</td><td>Organisations that must follow the card standard
+</td></tr>
+<tr><td><strong>CIS Controls</strong> v8.1, a public list of security practices
+</td><td>Operating systems and applications updated monthly or more often
+</td><td>Nobody by itself; an organisation chooses it
+</td></tr>
+<tr><td><strong>BOD 26-04</strong>, a directive of the US agency CISA, June 2026
+</td><td>3, 14 or 60 calendar days, or the next system upgrade
+</td><td>US federal civilian agencies only
+</td></tr>
+</table></div>
+<p><strong>Why does a bank in the UAE read a US directive?</strong> Because BOD 26-04 shows its reasoning. It does not say "critical means 14 days". It asks four questions: is the system exposed to the public? Is the flaw in the KEV catalogue? Can an attacker automate the attack? Would the attacker get partial or total control? With the worst answer to all four, an agency has 3 days and must look for signs of a break-in. A flaw that is not public, not in the list and not automatable may wait for the next upgrade. The effort goes where an attack is likely.</p>
+<p>For this bank the directive is a <strong>benchmark</strong>: something outside that you compare yourself with, not a rule that you must obey. The bank follows its own <strong>regulator</strong> (the public authority that supervises banks), its contracts and its own policy. Two older directives, BOD 22-01 and BOD 19-02, were revoked in June 2026, so do not quote them.</p>
+<p>The standard ISO/IEC 27001, in its 2022 edition, also has a control on technical vulnerabilities. If your organisation is certified, ask your compliance team what your own documents promise.</p>
+<h2 id="6-test-your-sentence-before-you-publish-it">6. Test your sentence before you publish it</h2>
+<p>A policy statement is like a program. It works in the head of its author. Test it before others depend on it. The test takes ten minutes and needs one colleague who did not help you write.</p>
+<ol><li><strong>The stranger test.</strong> Give your colleague the sentence and one real record. Ask: "Was the rule met?" Do not explain anything. If the colleague asks a question, the answer to that question is missing from the sentence.
+</li>
+<li><strong>The breaking test.</strong> Describe one event that would clearly break the rule. If you cannot, the rule says nothing.
+</li>
+<li><strong>The Monday test.</strong> Ask the role that is named: "What will you do differently on Monday?" If the answer is "nothing", you either describe what already happens, which can be useful, or you wrote a decoration.
+</li>
+<li><strong>The cheating test.</strong> Ask how a tired and clever person could meet the words and miss the purpose. You saw one example already: closing nothing late, by never closing it.
+</li>
+</ol>
+<p>Here is the cheating test on a sentence that looks good:</p>
+<blockquote><p>The IT Service Desk closes every report of a broken laptop within 2 working days.</p>
+</blockquote>
+<p>Who? The desk. What? Closes a report. By when? Two working days. The report system is the record. Now cheat. The desk writes "new laptop ordered", closes the report on day 2, and asks the employee to open another one next week. Every report is closed in time, and the employee still cannot work.</p>
+<p>You can repair it with one more sentence: "A report is closed only when the employee has confirmed that a working laptop is there." Now the rule speaks about the purpose, and not only about the form.</p>
+<h3 id="two-good-rules-can-clash">Two good rules can clash</h3>
+<p>A sentence can pass all four tests and still cause trouble beside another one. The hotel group once had these two rules:</p>
+<blockquote><p>The IT Service Desk switches off the account of a person who has left within 24 hours of the last working day.</p>
+</blockquote>
+<blockquote><p>The IT Service Desk keeps the account of a person who has left open for 30 days, so that the manager can save the files.</p>
+</blockquote>
+<p>Each rule can be measured. But ask one question: "Is the account open on day 3?" The first rule says no, and the second says yes. The desk will break one of them every time. The repair is to find what each rule protects. The first protects against a stranger who uses the account. The second protects the files. So the second becomes: "The IT Service Desk keeps the <em>files</em> of a person who has left for 30 days and gives them to the manager on request." Now both can be kept.</p>
+<p>Read every new rule beside its neighbours, and look for one question with two answers.</p>
+<p>You will probably not find a perfect sentence. You are looking for one that is hard to misunderstand and easy to check.</p>
+<h2 id="case">Case</h2>
+<p>Al Noor Health is a fictional hospital group in Abu Dhabi. You will meet it again in the capstone project. Four of its servers run the system that dispenses medicines in the pharmacy. They are rated Critical for importance, because the pharmacy cannot work normally without them. The supplier's engineers update them at a visit once every quarter. The pharmacy manager is the service owner.</p>
+<p>The supplier sends a draft for the new contract. One paragraph says:</p>
+<blockquote><p>The supplier will apply relevant updates to the pharmacy servers during the quarterly visit, subject to availability, and will inform the hospital of completion.</p>
+</blockquote>
+<p>Maha Idris, the IT operations manager, must answer by Thursday. The pharmacy manager says that any restart must avoid the busy morning hours.</p>
+<ol><li>Which decisions are missing from the supplier's paragraph? Use the five questions from section 3.
+</li>
+<li>Rewrite the paragraph so that two strangers would agree whether it was met. State any number that you had to choose, and why.
+</li>
+<li>A serious flaw becomes known two weeks after a visit. Who should decide whether the hospital waits for the next visit, and what does that person need to know?
+</li>
+</ol>
+<p><strong>This Case is practice. You do not submit it.</strong> Write your own answers before you read on.</p>
+<h3 id="model-answers">Model answers</h3>
+<p><strong>1. The missing decisions.</strong> <em>Who</em> is only "the supplier", and nobody at the hospital receives the message. <em>Does what</em>: "relevant updates" does not say which updates, or who decides. <em>To which things</em> is nearly clear, but the four servers should be named. <em>By when</em>: "subject to availability" allows a visit to be missed, with no new date. <em>Shown by what</em>: a message that the work is complete is not evidence.</p>
+<p><strong>2. One good rewrite.</strong> "At each quarterly visit, on a date agreed with the pharmacy manager two weeks before, the supplier's engineer installs on the four named servers every security update released up to seven days before the visit. Restarts take place outside the morning, at an hour that the pharmacy manager agrees. On the same day the engineer sends the IT operations manager the version before and after, and the last start time, of each server. A missed visit takes place within ten working days." Two weeks let the pharmacy plan its work. Seven days let the supplier test the update. Your numbers may differ, if you can give a reason.</p>
+<p><strong>3. Who decides.</strong> The pharmacy manager is the service owner, and weighs the harm to the pharmacy. Patients can be affected too, so the decision should go higher, for example to the hospital director. Maha explains and proposes. The supplier gives facts. The person who decides must know what can happen, whether the flaw is used in attacks, who can reach the servers, what an earlier visit costs, and what can protect the servers until then.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A statement says: "Laptops are encrypted as appropriate." Name two decisions that are missing.
+</li>
+</ol>
+<p>Answer: For example: which laptops (all, or only some?), who does it, by when after a laptop is issued, and which record proves it. "As appropriate" also hides who may decide that a laptop needs no encryption.</p>
+<ol start="2"><li>A team closed 18 findings in time and 2 late. Another 5 were due and are still open. What is the on-time rate?
+</li>
+</ol>
+<p>Answer: All work that was due is 18 + 2 + 5 = 25. The rate is 18 ÷ 25 = 72 per cent. Dividing by the 20 closed findings would give 90 per cent and hide the five that are still open.</p>
+<ol start="3"><li>Two teams report on the same repair. One says "4 days", and the other says "11 days". Neither is lying. How is this possible, and what is missing?
+</li>
+</ol>
+<p>Answer: They started or stopped the clock at different events, for example "ticket opened" and "fault reported". The service level does not say in writing which event starts the clock and which one stops it.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Audit</strong> — A formal check, from evidence, of whether rules were followed.
+</li>
+<li><strong>Benchmark</strong> — Something outside the organisation that you compare yourself with, not a rule that you must obey.
+</li>
+<li><strong>BOD 26-04</strong> — A directive of the US agency CISA (June 2026) that sets times for security updates from exposure, known exploitation, automation and impact; it binds US federal civilian agencies only.
+</li>
+<li><strong>CIS Controls</strong> — A public list of security practices from the Center for Internet Security; version 8.1 at the time of writing.
+</li>
+<li><strong>Evidence</strong> — Something dated that another person can check, and that shows whether something was done.
+</li>
+<li><strong>Exception</strong> — A written permission not to follow a rule in one named case, with a reason, a name and an end date.
+</li>
+<li><strong>KEV catalogue</strong> — CISA's public list of vulnerabilities for which it has reliable evidence of real attacks.
+</li>
+<li><strong>Measurable</strong> — Of a statement: two people who look at the same record give the same answer to the question whether it was met.
+</li>
+<li><strong>On-time rate</strong> — The share of the work due in a period that was finished in time; open work that is past its due date counts as not in time.
+</li>
+<li><strong>PCI DSS</strong> — The security standard of the payment card industry; version 4.0.1 at the time of writing.
+</li>
+<li><strong>Policy</strong> — A short set of rules that the management of an organisation approves and that everyone it covers must follow.
+</li>
+<li><strong>Policy statement</strong> — One rule in a policy.
+</li>
+<li><strong>Procedure</strong> — A description of how a task is done, step by step.
+</li>
+<li><strong>Regulator</strong> — The public authority that supervises an industry, such as banks.
+</li>
+<li><strong>Scope</strong> — The hosts, people or cases that a rule covers.
+</li>
+<li><strong>Service level</strong> — A promise with a number about how fast or how well a piece of work will be done.
+</li>
+<li><strong>Standard</strong> — A document that fixes exact amounts, frequencies or kinds, such as how long backups are kept.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>A measurable statement answers five questions: who, does what, to which things, by when, shown by what.
+</li>
+<li>A service level needs a start, a stop, a unit and a scope. Without them, one fix can take 7 days or 22.
+</li>
+<li>Divide by everything that was due, not by everything that was closed.
+</li>
+<li>Make a few classes from facts, and give a reason for every number. A number from outside is a benchmark unless it binds you.
+</li>
+<li><strong>At work this week:</strong> take one sentence from a policy that you must follow and give it to a colleague with one real record. Ask only: "Was it met?"
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>BOD 26-04: Prioritizing Security Updates Based on Risk</em> (June 2026), Cybersecurity and Infrastructure Security Agency: <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk">https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk</a>
+</li>
+<li><em>Just Published: PCI DSS v4.0.1</em> (2024), PCI Security Standards Council: <a href="https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1">https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1</a>
+</li>
+<li><em>CIS Control 7: Continuous Vulnerability Management</em> (Controls v8.1), Center for Internet Security: <a href="https://cas.docs.cisecurity.org/en/latest/source/Controls7/">https://cas.docs.cisecurity.org/en/latest/source/Controls7/</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S01-L03.html">← S01-L03 — Who finds, who fixes, who decides</a><a href="S01-L05.html">S01-L05 — How good is the programme, really? →</a></nav></main></body></html>

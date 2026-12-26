@@ -1,0 +1,296 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S09-L02 — The first 72 hours | VG 101</title><meta name="description" content="Session 09: Emergencies and exceptions"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/09-emergencies-and-exceptions/S09-L02-the-first-72-hours.md">View on GitHub</a></div></div><main><p class="ses">Session 09: Emergencies and exceptions</p><h1>S09-L02 — The first 72 hours</h1><h2 id="overview">Overview</h2>
+<p>An emergency has begun. Now four jobs run at the same time: find every affected host, contain the danger, install the fix when there is one, and check whether an attacker was already there. The last job is the one that people forget. This lesson gives you an order for the first three days, and it shows how the four jobs can disturb each other.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S09-O2</strong> Run the first 72 hours: find, contain, patch, look for compromise
+</li>
+</ul>
+<h2 id="1-i-will-restart-it-quickly">1. "I will restart it quickly"</h2>
+<p>It is 10:00 at a ferry company. A flaw in the ticket server is used in attacks, and the company has declared an emergency. An experienced administrator says: "I install the new version now and restart the server. In ten minutes we are safe."</p>
+<p>Is this a good idea? Take a moment before you read on.</p>
+<p>It would close the door. That is good. But look at what happens to the traces of a person who came through this door last week. Some traces are only in the memory of the server: running programs, open connections, commands that are never written to a file. A restart empties the memory. The installation may also overwrite log files. In ten minutes the server has the fix, and nobody can say any more whether a stranger has been in it.</p>
+<p>The opposite is also wrong. If you spend two days collecting evidence while the door is open, the next stranger walks in.</p>
+<p>A good answer at 10:00 has three parts, in this order:</p>
+<ol><li><strong>Stop new visitors from outside, without touching the server.</strong> For example, close the path in front of it. The memory stays as it is.
+</li>
+<li><strong>Copy what a change would destroy:</strong> the memory and the logs.
+</li>
+<li><strong>Then change the server.</strong>
+</li>
+</ol>
+<p>If somebody is attacking at this moment and doing damage, stop the damage first. A copy of the memory is worth less than the data of your customers. Write down that you decided this, and why.</p>
+<h2 id="2-four-jobs-at-the-same-time">2. Four jobs at the same time</h2>
+<p>Here is the plan for three days as one table. The hours are a guide and not a law.</p>
+<div class="t"><table><tr><th>Job
+</th><th>The question
+</th><th>Hours 0 to 4
+</th><th>Hours 4 to 24
+</th><th>Hours 24 to 72
+</th></tr>
+<tr><td><strong>Find</strong>
+</td><td>Where do we have it?
+</td><td>Quick answer from the lists that exist
+</td><td>Second and third source; ask the owners and the vendors
+</td><td>Hosts that no source can see
+</td></tr>
+<tr><td><strong>Contain</strong>
+</td><td>How do we stop it from spreading?
+</td><td>Close the most dangerous path
+</td><td>Protect the other hosts, and test it
+</td><td>Keep the protection until the fix is proved
+</td></tr>
+<tr><td><strong>Patch</strong>
+</td><td>When does the flaw disappear?
+</td><td>Is there a fix?
+</td><td>Test it on one host
+</td><td>Install in small groups, check each group
+</td></tr>
+<tr><td><strong>Look for compromise</strong>
+</td><td>Was somebody already here?
+</td><td>Save evidence
+</td><td>First look at the exposed hosts
+</td><td>Look at all the others, and decide
+</td></tr>
+</table></div>
+<p>A <strong>compromise</strong> means that an attacker has already had control of a system, or has already read or changed something in it. A vulnerable host is a house with an open window. A compromised host is a house in which somebody has been.</p>
+<p>To <strong>contain</strong> a danger means to stop it from growing while it still exists. NIST, the standards agency of the United States, says it in one sentence: "Containment refers to preventing the expansion of an incident." The sentence comes from its current guide to incident response, SP 800-61 Revision 3, of April 2025.</p>
+<p>An <strong>incident</strong> is an event that has harmed your systems or your information, or that probably will. Not each emergency is an incident. If the flaw is dangerous but nobody has used it against you, it is an emergency for the vulnerability team. If you find signs of a compromise, it becomes an incident, and other people lead it.</p>
+<h3 id="who-does-what">Who does what?</h3>
+<p>The four jobs need different people, or they will block each other. One person <strong>leads</strong> and does nothing else: this person decides, watches the time and speaks with the managers. Each job has one name. And one person writes the <strong>log</strong>.</p>
+<p>The log is a simple list: time, what happened, who decided, and on which facts. It has two uses. The next shift can continue at 20:00 without 40 questions. And in two weeks you can learn something, because you see what you knew at 09:10 and not only what you know now.</p>
+<h2 id="3-find-two-lists-not-one">3. Find: two lists, not one</h2>
+<p>Start with a table that has one line for each host, and one column for each source. After two hours it may look like this. The example is invented.</p>
+<div class="t"><table><tr><th>Host
+</th><th>Product list
+</th><th>Scan with login
+</th><th>Owner says
+</th><th>State
+</th></tr>
+<tr><td>Ticket server 1
+</td><td>yes
+</td><td>version 5.1
+</td><td>yes
+</td><td>affected
+</td></tr>
+<tr><td>Ticket server 2
+</td><td>yes
+</td><td>login refused
+</td><td>"I think it is 5.1"
+</td><td>probably affected
+</td></tr>
+<tr><td>Test server
+</td><td>no
+</td><td>version 4.9
+</td><td>"Forgot about it"
+</td><td>affected
+</td></tr>
+<tr><td>Harbour display
+</td><td>no
+</td><td>not scanned; the vendor runs it
+</td><td>no answer yet
+</td><td><strong>not known</strong>
+</td></tr>
+</table></div>
+<p>Three lines have an answer. The fourth has a question, a person and a time. "Not known" is a result, and it must stay visible. If you leave the line out, your manager reads "three hosts" and thinks that the search is finished.</p>
+<p>Then make a second list: <strong>the hosts that you looked at and removed</strong>, with the reason. At 02:00 somebody will ask: "What about the archive server? It uses the same port." If the second list says "checked at 11:20, another program", nobody has to check it again.</p>
+<h2 id="4-contain-small-fast-and-with-a-way-back">4. Contain: small, fast, and with a way back</h2>
+<p>Choose the smallest action that closes the dangerous path now. A small action needs fewer approvals, disturbs fewer people and can be undone.</p>
+<p>Ask four questions about each possible action:</p>
+<ul><li><strong>How fast</strong> does it work?
+</li>
+<li><strong>What does it stop</strong> for the people who work with the system?
+</li>
+<li><strong>What does it destroy?</strong> For example, memory or logs.
+</li>
+<li><strong>How do we undo it</strong>, and in how many minutes?
+</li>
+</ul>
+<p>At the ferry company, the choice was between closing the path from the internet (5 minutes of work; online tickets stop; nothing is lost; undone in 2 minutes) and switching the server off (1 minute; online tickets <em>and</em> the ticket offices stop; the memory is lost; undone in 20 minutes). The first one is slower by four minutes and better in every other column.</p>
+<p>Two warnings.</p>
+<p><strong>A closed path is closed for one direction and one way.</strong> If you block visitors from the internet, a computer inside your network may still reach the server. If you stop connections <em>to</em> the server, connections <em>from</em> the server may still go out. An attacker who is already inside may use exactly these. Lesson S09-L03 shows how to test this.</p>
+<p><strong>Containment can warn the attacker.</strong> If somebody is in your network, a sudden change shows that you have noticed. This is one reason why the people who look for signs must know about each step before it happens. Talk to them over a channel that does not run on the systems that may be affected. If the mail server is the problem, do not discuss it by e-mail.</p>
+<h2 id="5-look-for-compromise">5. Look for compromise</h2>
+<p>This job belongs to the SOC, the security operations centre: the team that watches for attacks and responds to them. Your part is to tell it what to look for, where and since when.</p>
+<h3 id="look-back-before-the-notice">Look back before the notice</h3>
+<p>When did the danger begin? Not at the moment when you read the message. Attackers used the flaw before the maker knew about it. That is how the maker learned of it.</p>
+<p>Example: the maker writes on 23 February. The first attack that it knows about was on 14 February. Then your search must start on 14 February at the latest, and better some days earlier, because this is only the first attack that <em>somebody noticed</em>.</p>
+<p>Now compare this with the records that you have.</p>
+<div class="t"><table><tr><th>
+</th><th>First day
+</th></tr>
+<tr><td>First known attack
+</td><td>14 February
+</td></tr>
+<tr><td>Your log on the server begins
+</td><td>16 February
+</td></tr>
+<tr><td><strong>Days that you cannot see</strong>
+</td><td><strong>14 and 15 February</strong>
+</td></tr>
+</table></div>
+<p>Is there another place that holds these two days: a central log server, the firewall, a backup? If not, two days are missing, and you say so.</p>
+<h3 id="three-answers-not-two">Three answers, not two</h3>
+<p>People want "yes" or "no". There is a third answer, and it is very common.</p>
+<div class="t"><table><tr><th>Answer
+</th><th>It means
+</th></tr>
+<tr><td><strong>Signs found</strong>
+</td><td>There are entries that no normal work and no approved change explains
+</td></tr>
+<tr><td><strong>Nothing found, and the records are complete</strong>
+</td><td>We looked at the whole time, and at all the kinds of record that we needed
+</td></tr>
+<tr><td><strong>Cannot say</strong>
+</td><td>Records are missing, for a time or for a kind of event
+</td></tr>
+</table></div>
+<p>"We found nothing" is worth something only together with "and this is where we looked". Nothing found in seven days of a nine-day period is the third answer, not the second.</p>
+<h3 id="strange-is-not-yet-bad">Strange is not yet bad</h3>
+<p>Logs are full of strange entries. A new account at 22:15 can be an attacker. It can also be a colleague who works late. So compare each strange entry with a second source: the change records, the plan of work, the person whose name is on it. Three steps help:</p>
+<ol><li><strong>Collect</strong> the entries that are not part of the daily pattern.
+</li>
+<li><strong>Explain</strong> each one, with a record. "Somebody probably did an update" is not a record.
+</li>
+<li><strong>Keep</strong> those without an explanation. They are signs, and they need a person from the SOC.
+</li>
+</ol>
+<p>Watch the clock. One system writes the time in UTC, the world's common reference time, and another one in local time. The UAE uses GST, which is UTC plus 4 hours. An entry at 21:00 UTC on Monday happened at 01:00 GST on <em>Tuesday</em>. If you forget this, you look for the wrong night shift.</p>
+<h3 id="if-you-find-signs">If you find signs</h3>
+<ul><li><strong>Do not repair it quietly.</strong> Do not delete the account, and do not "clean" the server. You see one sign. You do not know the others.
+</li>
+<li><strong>Isolate the host, and keep it running if you can.</strong> To isolate means to allow only the few connections that a host needs for its job, and to block all others. Here, only the people who examine it may reach it. Its memory stays.
+</li>
+<li><strong>Hand it over.</strong> From now on the person who leads the incident decides about this host, also about the fix.
+</li>
+<li><strong>Write down who collected what, and when.</strong> Four things for each piece of evidence: what it is, from which system, date and time, and the name of the collector.
+</li>
+<li><strong>Think about passwords.</strong> If people signed in on this host, an attacker may know their passwords.
+</li>
+</ul>
+<p>An update does not remove an attacker. It closes the window, and the visitor is still in the house. That is why a compromised server is normally built again from a clean source.</p>
+<h2 id="6-patch-but-not-everywhere-at-once">6. Patch, but not everywhere at once</h2>
+<p>A fix arrives on the second day. Everybody is tired and wants to install it on every host tonight. NIST warns, in its guide to patching, SP 800-40 Revision 4: "a patch might be flawed and not actually correct a vulnerability, or a patch might inadvertently disrupt the operation of other software or systems." A fix that a maker wrote in two days, under pressure, deserves this warning more than any other.</p>
+<p>So keep the small groups, and make them faster. NIST calls the first hosts "canary assets": a small number of hosts that get the patch before the others.</p>
+<p>At the bank, an emergency run looks like this. Here day 0 is the day on which the fix is released. For a host that cannot take the fix, day 0 stays the day on which the bank first saw the flaw.</p>
+<div class="t"><table><tr><th>Time
+</th><th>What happens
+</th></tr>
+<tr><td>Day 0
+</td><td>Decision, change record, call-out of the people
+</td></tr>
+<tr><td>Night of day 1
+</td><td>One host of each group. If it works, up to half of the group
+</td></tr>
+<tr><td>Night of day 2
+</td><td>The rest
+</td></tr>
+<tr><td>Day 3
+</td><td>Every host is checked, also at the weekend
+</td></tr>
+</table></div>
+<p>After the first host, look at more than "the installation finished". Is the new version running? Do users get their work done? Before the installation, write down some facts about the host that matter to you. Read the same facts after it, and compare. The maker's notes tell you what should happen. Your test host tells you what does happen.</p>
+<h2 id="7-one-example-from-public-guidance">7. One example from public guidance</h2>
+<p>In June 2026 CISA published the directive BOD 26-04 for the federal agencies of the United States. For the most dangerous flaws, it asks these agencies to "carry out a forensic triage of the asset to assess whether the system is compromised". A <strong>triage</strong> is a quick first examination that decides what needs more work. <strong>Forensic</strong> means: done in a way that keeps the evidence usable.</p>
+<p>The guidance to the directive, in the version of 10 December 2026, describes six steps with recommended times. It says itself that these times are not a requirement. The hours count from the moment when the flaw enters the KEV list.</p>
+<div class="t"><table><tr><th>Step
+</th><th>Recommended time
+</th></tr>
+<tr><td>1. Decide what to look at
+</td><td>first 2 hours
+</td></tr>
+<tr><td>2. Preserve and collect evidence
+</td><td>hours 2 to 24
+</td></tr>
+<tr><td>3. Install the critical patch, and make the system stable
+</td><td>hours 2 to 24
+</td></tr>
+<tr><td>4. Contain and control
+</td><td>hours 6 to 24
+</td></tr>
+<tr><td>5. Analyse
+</td><td>hours 24 to 48
+</td></tr>
+<tr><td>6. Decide: is it an incident?
+</td><td>hours 48 to 72
+</td></tr>
+</table></div>
+<p>Two sentences are worth remembering. "Do not alter or remediate systems prior to evidence/artifact collection when possible." And: "Premature containment can destroy vital evidence." An artifact is a trace that was left on a system, such as a file or a log entry.</p>
+<p>You may notice that containment comes fairly late in this table. The words "when possible" are important. These steps are for one host that you examine. They do not say that you should leave a door open for six hours. Closing the path <em>in front of</em> the host changes nothing on the host.</p>
+<p>The directive does not bind the bank or a company in the UAE. It is a good template, because it is public and somebody has thought about the order. NIST says about its own guide that organisations should use the model "that suits them best".</p>
+<h2 id="worked-example">Worked example</h2>
+<p>The program and its flaw are invented.</p>
+<h3 id="finding">Finding</h3>
+<p>It is Tuesday 23 February 2027, 13:00, at Al Noor Health, a fictional hospital group in Abu Dhabi. The maker of Rota Desk, the program for duty rosters, reports attacks. A person inside the network can open its web page without a password and run commands on the server. A fix is ready. The program runs on anh-srv-058, and no other host has it. Maha Idris, the IT operations manager, declares an emergency.</p>
+<h3 id="evidence">Evidence</h3>
+<ul><li>anh-srv-058 can be reached from all office computers, and not from the internet.
+</li>
+<li>The first attack that the maker knows about was on 14 February.
+</li>
+<li>The log of the program begins on 16 February, 00:00, because it keeps only the last seven days.
+</li>
+<li>The backup of 16 February, 02:00, holds the older log, from 9 February.
+</li>
+<li>Three other kinds of record are kept for 30 days on another server: new accounts, program starts, and connections from and to anh-srv-058.
+</li>
+<li>One strange entry: on 19 February at 20:40 UTC, a new user "roster-ext2" was created. No change record names it.
+</li>
+<li><strong>Not confirmed:</strong> whether "roster-ext2" belongs to the supplier, who has worked on the program before.
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<p>At 13:20 Maha decides three things, in this order. The internal firewall closes the page for everybody except three computers of the ward planners. The Server team copies the memory and the log. Only after that, it installs the fix. The wards print the roster of this week and work with the paper until the evening.</p>
+<h3 id="action">Action</h3>
+<p>The firewall rule works at 13:45. The copies are ready at 15:10. The team calls the supplier and asks about "roster-ext2", with the time in local time: 20 February, 00:40. The supplier confirms by e-mail that its engineer created the user that night, and sends the order that he had. The team restores the log of 9 to 16 February from the backup, and reads it. It also reads the new accounts, the program starts and the connections of the same days. This is necessary, because the flaw lets an attacker run commands on the server, and the log of Rota Desk does not show them.</p>
+<p>The fix is installed at 17:30.</p>
+<h3 id="check">Check</h3>
+<p>The search now covers 9 to 23 February without a gap, in all four kinds of record. One strange entry was found, and it is explained by a record from outside. The result for anh-srv-058 is "nothing found, and the records are complete". Maha writes one thing more: the supplier created a user without telling the hospital. That was not an attack, and it is still a problem to solve.</p>
+<p>If the backup had been missing, the result would have been "cannot say for 14 and 15 February". The hospital would then have to decide whether to build the server again.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>The maker of a program reports the first attacks for 2 June. The log of your server begins on 5 June. From 5 June until today, you find nothing strange. What is your answer to the question "Are we compromised?"
+</li>
+</ol>
+<p>Answer: "We cannot say yet." The records from 5 June show nothing. 2, 3 and 4 June are missing. Look for another source for these days, such as a central log or a backup, and say openly which days nobody can see.</p>
+<ol start="2"><li>On a server with a known flaw you find a new administrator account that nobody can explain. A colleague wants to delete the account and install the fix, and then go on. What do you say?
+</li>
+</ol>
+<p>Answer: No. The account is one sign, and there may be others that you have not seen. Isolate the server, keep it running, save the evidence and hand it over to the person who leads the incident. The server will normally be built again. The fix closes the flaw and does not remove an attacker.</p>
+<ol start="3"><li>An entry in a log says "Sunday, 21:30 UTC". When did it happen in Abu Dhabi, and why does it matter?
+</li>
+</ol>
+<p>Answer: On Monday at 01:30 GST. You compare log entries with change records and work plans. If you use the wrong day, you may explain an entry with work that was done in another night.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Compromise</strong> — An attacker has already had control of a system, or has read or changed something in it.
+</li>
+<li><strong>Contain</strong> — To stop a danger from growing while it still exists.
+</li>
+<li><strong>Emergency log</strong> — The list of times, events, decisions and the facts behind them, written while an emergency runs.
+</li>
+<li><strong>Incident</strong> — An event that has harmed your systems or information, or that probably will.
+</li>
+<li><strong>Isolate</strong> — To allow only the few connections that a host needs for its job, and to block all others.
+</li>
+<li><strong>SOC</strong> — Security operations centre: the team that watches for attacks and responds to them.
+</li>
+<li><strong>Triage</strong> — A quick first examination that decides what needs more work.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Four jobs run at the same time: find, contain, patch, look for compromise. Each one has a name behind it.
+</li>
+<li>Close the path first, then save the evidence, then change the host. If damage is happening now, stop it first.
+</li>
+<li>Look back to a time before the notice, and compare it with the days that your records cover.
+</li>
+<li>There are three answers: signs found, nothing found in complete records, and cannot say.
+</li>
+<li><strong>At work this week:</strong> choose one important server. Find out how many days its logs go back, and where a second copy is. Write down the number.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile</em>, NIST SP 800-61 Rev. 3 (April 2025), National Institute of Standards and Technology: <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">https://csrc.nist.gov/pubs/sp/800/61/r3/final</a>
+</li>
+<li><em>Guide to Enterprise Patch Management Planning: Preventive Maintenance for Technology</em>, NIST SP 800-40 Rev. 4 (April 2022), National Institute of Standards and Technology: <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">https://csrc.nist.gov/pubs/sp/800/40/r4/final</a>
+</li>
+<li><em>BOD 26-04 Implementation Guidance</em> (updated 10 December 2026), Cybersecurity and Infrastructure Security Agency: <a href="https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk">https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S09-L01.html">← S09-L01 — Is this an emergency?</a><a href="S09-L03.html">S09-L03 — Protect it without a patch →</a></nav></main></body></html>

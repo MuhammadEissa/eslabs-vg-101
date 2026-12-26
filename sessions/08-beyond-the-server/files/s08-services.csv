@@ -1,0 +1,10 @@
+service,kind,bank_host,message_date,message
+db-mobile,managed database,,2027-01-04,A minor version of the database engine is available. We do not apply it by ourselves. Choose a time in your console.
+db-fraud,managed database,,2027-01-07,A required security update of the database engine will be applied by us in your maintenance window of Tuesday 19 January.
+db-statements,managed database,,,
+db-loans,managed database,,,
+Meridian HR Cloud,SaaS,,2027-01-08,CVE-2026-59374: all our servers have run Spring Framework 7.0.11 since 7 January. Nothing is installed on your side.
+Meridian E-Sign,SaaS,GMB-APP06,2027-01-11,CVE-2026-59374: our service was updated on 9 January. The E-Sign Connector on your own server also contains Spring Framework. Version 4.6 holds release 6.2.19. Version 4.8 holds 7.0.11 and is ready to download. A connector does not update itself.
+Meridian Service Desk,SaaS,,,
+Meridian Expenses,SaaS,,2027-01-10,Our service holds no Spring Framework. Another matter: the old sign-in for phones is weak. Customers who still allow it must switch it off in their settings by 31 January. We cannot change your settings.
+Meridian Learning,SaaS,,2027-01-05,CVE-2026-59374: our service is not affected.

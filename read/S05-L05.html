@@ -1,0 +1,329 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S05-L05 — The plan, and what you leave undone | VG 101</title><meta name="description" content="Session 05: Deciding what to fix first"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/05-deciding-what-to-fix-first/S05-L05-the-plan-and-what-you-leave-undone.md">View on GitHub</a></div></div><main><p class="ses">Session 05: Deciding what to fix first</p><h1>S05-L05 — The plan, and what you leave undone</h1><h2 id="overview">Overview</h2>
+<p>After the rule has done its work, you have a list in the right order. A list is not a plan. A plan says which team does what with the hours it has, and it says openly what will not be done. This lesson shows how to get from one to the other, and how to defend the result in front of people who wanted something else.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S05-O5</strong> Defend a priority order, including what is deferred
+</li>
+</ul>
+<h2 id="1-a-hundred-findings-twenty-eight-hours">1. A hundred findings, twenty-eight hours</h2>
+<p>It is Wednesday, 08:30. A team lead has 100 findings, already in the right order, and 28 hours until the end of next week. She must tell her team by 09:00 what it will do. If she gives them the list, everybody starts at row 1, and three people update the same server.</p>
+<p>The first step is to stop looking at rows. Ask for each row: <strong>which piece of work makes this row disappear?</strong> One piece of work is a <strong>fix</strong>. Very often one fix closes many findings. In this invented example, the 100 rows become five fixes:</p>
+<div class="t"><table><tr><th>Fix
+</th><th>What it is
+</th><th>Findings that it closes
+</th><th>Highest class among them
+</th></tr>
+<tr><td>R
+</td><td>One Windows update, installed by a tool
+</td><td>40
+</td><td>P2
+</td></tr>
+<tr><td>S
+</td><td>One new version of a drawing program, installed by a tool
+</td><td>22
+</td><td>P2
+</td></tr>
+<tr><td>T
+</td><td>Replace two old servers that get no updates
+</td><td>2
+</td><td>P2
+</td></tr>
+<tr><td>U
+</td><td>One update by hand on 30 servers
+</td><td>30
+</td><td>P3
+</td></tr>
+<tr><td>V
+</td><td>One change of a setting, sent by a tool
+</td><td>6
+</td><td>P3
+</td></tr>
+</table></div>
+<p>Now the lead has five decisions in place of 100. This step is called <strong>grouping</strong>.</p>
+<p>Two rules keep the grouping honest.</p>
+<p><strong>A fix takes the class of its highest finding.</strong> Fix R closes 40 findings. Perhaps only one of them is P2 and the others are P3. The fix is still P2, because the one finding needs it within 14 days. The others come along at no extra cost.</p>
+<p><strong>The number of rows does not decide.</strong> Fix U closes 30 findings, and fix T closes only two. That does not put U before T. If you order by rows, you do the work that makes the report look good. Thirty rows can be one small flaw on 30 quiet servers.</p>
+<h2 id="2-what-does-a-fix-cost">2. What does a fix cost?</h2>
+<p>To make a plan, you need hours. Nobody knows them exactly, and that is no reason to leave them out. Use a few simple figures that the teams have agreed, and use the same figures every time. These are the bank's:</p>
+<div class="t"><table><tr><th>Kind of work
+</th><th>Hours
+</th></tr>
+<tr><td>A tool installs it
+</td><td>4 for the fix, whatever the number of hosts, plus 1 for each host where the installation failed before
+</td></tr>
+<tr><td>Somebody does it by hand
+</td><td>4 for the fix, plus 1 for each started group of 25 hosts
+</td></tr>
+<tr><td>A host is replaced
+</td><td>16 for each host
+</td></tr>
+</table></div>
+<p>Why does a tool cost the same for 5 hosts and for 500? The work is in the preparation: test, ask for approval, announce, check. The tool does the rest. But a host where the last installation failed needs a person who finds the cause.</p>
+<p>With these figures the five fixes cost:</p>
+<ul><li><strong>R:</strong> 4, plus 3 hosts that failed before: 4 + 3 = <strong>7 hours</strong>
+</li>
+<li><strong>S:</strong> 4, no failures: <strong>4 hours</strong>
+</li>
+<li><strong>T:</strong> two hosts: 2 × 16 = <strong>32 hours</strong>
+</li>
+<li><strong>U:</strong> 30 hosts are two started groups: 4 + 2 = <strong>6 hours</strong>
+</li>
+<li><strong>V:</strong> <strong>4 hours</strong>
+</li>
+</ul>
+<p>Together this is 53 hours. The team has 28.</p>
+<h2 id="3-fill-the-hours-from-the-top">3. Fill the hours from the top</h2>
+<p>Start at the top of the ranked fixes. For each one, ask if it fits into the hours that are left.</p>
+<div class="t"><table><tr><th>Order
+</th><th>Fix
+</th><th>Class
+</th><th>Needs
+</th><th>Left before
+</th><th>Decision
+</th><th>Left after
+</th></tr>
+<tr><td>1
+</td><td>R
+</td><td>P2
+</td><td>7
+</td><td>28
+</td><td>Do it
+</td><td>21
+</td></tr>
+<tr><td>2
+</td><td>S
+</td><td>P2
+</td><td>4
+</td><td>21
+</td><td>Do it
+</td><td>17
+</td></tr>
+<tr><td>3
+</td><td>T
+</td><td>P2
+</td><td>32
+</td><td>17
+</td><td>Does not fit. Replace one of the two servers: 16
+</td><td>1
+</td></tr>
+<tr><td>4
+</td><td>V
+</td><td>P3
+</td><td>4
+</td><td>1
+</td><td>Does not fit
+</td><td>1
+</td></tr>
+<tr><td>5
+</td><td>U
+</td><td>P3
+</td><td>6
+</td><td>1
+</td><td>Does not fit
+</td><td>1
+</td></tr>
+</table></div>
+<p>V stands before U because V needs fewer hours, and nothing else is different between them in this example.</p>
+<p>Three details in this table matter.</p>
+<p><strong>What may be split?</strong> Two servers can be replaced one after the other, and one finished replacement is worth something. Half a Windows update is worth nothing. So the bank allows a split only for replacements.</p>
+<p><strong>What if something does not fit?</strong> Go on to the next line. A small fix lower in the list may still fit into the hours that are left. In this example nothing does. But do not put it <em>before</em> the large one. You go down the list, and you do not choose the pleasant work first.</p>
+<p><strong>Is it sensible that one old server takes 16 hours, when U and V together need only 10?</strong> This is the question that somebody will ask. The honest answer is: the rule says that a P2 finding on an old server comes before 36 findings of class P3. If you do not agree, discuss the rule before the next plan. If the plan bends each time a fix is large, the old servers will still be there in three years. Large work is always inconvenient this week.</p>
+<h3 id="one-total-can-hide-the-problem">One total can hide the problem</h3>
+<p>Now put a second team beside the first. A manager likes one number for everybody.</p>
+<div class="t"><table><tr><th>
+</th><th>Has
+</th><th>Needs
+</th></tr>
+<tr><td>Team 1
+</td><td>40 hours
+</td><td>70 hours
+</td></tr>
+<tr><td>Team 2
+</td><td>40 hours
+</td><td>10 hours
+</td></tr>
+<tr><td><strong>Together</strong>
+</td><td><strong>80 hours</strong>
+</td><td><strong>80 hours</strong>
+</td></tr>
+</table></div>
+<p>In the last line everything fits. In reality, team 1 leaves 30 hours of work undone, and team 2 has 30 hours that nobody uses for these findings. The people who look after the network cannot replace the database people, even if they want to. <strong>Capacity</strong>, the hours that are really available, belongs to one team. So a plan is made for each team, and never for the total.</p>
+<p>A team that has too few hours for its work again and again is a <strong>bottleneck</strong>. You cannot repair a bottleneck by ordering the list better. You can only show it, with numbers, to somebody who can give the team people, money or less work.</p>
+<h2 id="4-leave-things-undone-in-the-open">4. Leave things undone, in the open</h2>
+<p>Every plan leaves something out. The difference between a good plan and a bad one is whether you can read what was left out.</p>
+<p>To <strong>defer</strong> a fix means to decide, with a name and a date, that it will be done later. If there is no name and no date, you did not defer it. You only stopped talking about it.</p>
+<p>For each deferred fix, write six short lines:</p>
+<ol><li><strong>What</strong> is left out: the fix, how many hosts, how many hours.
+</li>
+<li><strong>Why</strong> it did not fit.
+</li>
+<li><strong>The due date</strong> of its highest finding.
+</li>
+<li><strong>Who answers for it.</strong> One role, and not "IT". At the bank this is the lead of the team that does the work. If a vendor does the work, it is the owner of the hosts.
+</li>
+<li><strong>When it will be done.</strong> A date that fits the hours of the following weeks.
+</li>
+<li><strong>What protects the hosts until then.</strong> If the answer is "nothing", write "nothing". This is important information for the person who signs.
+</li>
+</ol>
+<h3 id="does-it-need-an-exception">Does it need an exception?</h3>
+<p>Not every deferred fix breaks a promise. Compare the date of the work with the due date.</p>
+<ul><li><strong>The work will be finished before the due date.</strong> Then nobody needs a permission. Fix V is P3, and the bank's limit is 30 days. If the team does it in the next two weeks, it is in time. You need an owner and a date.
+</li>
+<li><strong>The work will be finished after the due date.</strong> Then you need an <strong>exception</strong>, a written permission with a reason, a name and an end date. At the bank, the CISO approves it for P1 and P2, for at most 14 and 30 days. For P3 and P4, the service owner and the vulnerability management lead approve it together. The owner alone is not enough, because nobody should approve only their own delay.
+</li>
+</ul>
+<p>Ask for the exception <em>before</em> the due date. After it, the same paper is an excuse.</p>
+<h3 id="work-too-large-for-one-plan">Work too large for one plan</h3>
+<p>Some work does not fit into any single plan. Here is an invented example. An old reporting program gets no more updates after 3 March. A team must move 24 reports to a new program, and each report takes 3 hours. That is 72 hours. In each period of two weeks, about 24 hours are left for it after the urgent work. The first period starts on 20 January.</p>
+<ul><li>One period is enough for 24 ÷ 3 = 8 reports.
+</li>
+<li>24 reports need three periods, which is six weeks.
+</li>
+<li>Six weeks from 20 January end on 2 March. That is one day before the date.
+</li>
+</ul>
+<p>On paper it fits. But the plan has only one free day. One urgent week in February, or one report that takes 6 hours and not 3, and the date is missed. The person who signs must hear this in January, and not in March. There are four honest ways out, and each has a price:</p>
+<ul><li>give the team more hours for this job, or pay somebody from outside;
+</li>
+<li>take other work away from the team, and say which;
+</li>
+<li>protect what is still open after the date, so well that the owner of the risk can accept a longer time;
+</li>
+<li>turn the old thing off, and live without it.
+</li>
+</ul>
+<p>Do this calculation <em>now</em>, in the first plan. If you write "deferred to the next period" each time, nobody sees the date coming.</p>
+<h2 id="5-defend-it">5. Defend it</h2>
+<p>On Thursday the plan is on the table, and five people have questions. They are good questions. Prepare the answers before the meeting.</p>
+<div class="t"><table><tr><th>Question
+</th><th>A weak answer
+</th><th>A strong answer
+</th></tr>
+<tr><td>"This flaw was in the news. Why is it not first?"
+</td><td>"The news always exaggerates"
+</td><td>"Two of our hosts have this program. Both are internal, and the update is planned for Thursday. The two fixes before it are for hosts that a stranger can reach"
+</td></tr>
+<tr><td>"Why is my system so far down?"
+</td><td>"The rule says so"
+</td><td>"Here are the facts that the rule used for it. Which one is wrong?"
+</td></tr>
+<tr><td>"Can we do a little more?"
+</td><td>"We will try"
+</td><td>"Yes. The next fix needs 6 hours of the Linux team. Which 6 hours do we take away?"
+</td></tr>
+<tr><td>"How many findings will be left?"
+</td><td>"Many"
+</td><td>"This many, in these classes, each with an owner and a date. None of them is P1"
+</td></tr>
+<tr><td>"What if you are wrong?"
+</td><td>"The rule is a good practice"
+</td><td>"These two things would change the order, and we look at them on this day"
+</td></tr>
+</table></div>
+<p>The strong answers have something in common. They name a <strong>fact that can be checked</strong>, or they show the <strong>price</strong> of another choice. They do not hide behind a tool, a rule or a standard.</p>
+<p>The second question is worth a longer look. "Which fact is wrong?" is not a trick. The owner often knows something that the list does not: the server was moved, the service ended in December, the firewall rule was opened last week. If a fact is wrong, correct it and run the rule again. If all the facts are right, the order stays, and the owner has at least seen why.</p>
+<p>Do not say these things, even if they are quick:</p>
+<ul><li><em>"The tool decided."</em> A tool calculates. A person decides and signs.
+</li>
+<li><em>"Everything is under control."</em> You have just listed what is not done.
+</li>
+<li><em>"It is only Medium."</em> Medium flaws are used in real attacks too. Say what you know about this one.
+</li>
+</ul>
+<h3 id="write-it-so-that-it-can-be-checked-later">Write it so that it can be checked later</h3>
+<p>In three months, somebody may ask why a certain server was not updated in January. A good plan answers without you. It has the date of the list, the date of the scores, the rule and its version, the hours of each team and the six lines for each deferred fix. That fits on two pages.</p>
+<h2 id="6-after-the-plan-starts">6. After the plan starts</h2>
+<p>The plan lasts two weeks, and the world does not wait. Three things will happen.</p>
+<p><strong>A new urgent finding arrives.</strong> Do it, and write down what it pushed out. The plan has a fixed number of hours. If something goes in, something else goes out, and it needs an owner and a date like all the others.</p>
+<p><strong>A fix takes longer than you thought.</strong> Tell the next person in the line on the same day. At the end, compare the hours with the figures from section 2. If "4 hours" is always 7, change the figure for the next plan, and do not work at night to protect it.</p>
+<p><strong>A deferred fix is deferred again.</strong> Once is planning. Twice is a sign. Three times means that somebody has accepted a risk without saying so. Mark each deferred fix with the number of times it was moved, and show this number to the CISO. This single column often does more than a long report.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>The two programs and their flaws are invented.</p>
+<h3 id="finding">Finding</h3>
+<p>On Tuesday 19 January 2027 Mariam Qasim and the lead of the Endpoint team make the plan for 20 January to 2 February. After all higher fixes, the team has 9 hours left. Two fixes remain. Both are P3, internal and not on the KEV list, and a tool installs both.</p>
+<div class="t"><table><tr><th>Fix
+</th><th>Hours
+</th><th>EPSS
+</th><th>First seen
+</th><th>Due (30 days)
+</th></tr>
+<tr><td>Screen-sharing program
+</td><td>6 (4, and 2 failed hosts)
+</td><td>0.02
+</td><td>5 January
+</td><td>4 February
+</td></tr>
+<tr><td>Label-printing program
+</td><td>5 (4, and 1 failed host)
+</td><td>0.07
+</td><td>13 January
+</td><td>12 February
+</td></tr>
+</table></div>
+<h3 id="evidence">Evidence</h3>
+<ul><li>Together the two need 11 hours. Only 9 are left, so one must wait.
+</li>
+<li>The bank's order puts the label-printing program first, because its EPSS value is higher.
+</li>
+<li>The next plan starts on Wednesday 3 February. The screen-sharing fix would then have two days: installation on many workstations, restarts and a check, all by Thursday 4 February.
+</li>
+<li>The label-printing fix would have ten days in the next plan.
+</li>
+<li><strong>Not confirmed:</strong> how many workstations will be switched on in those two days. Some staff work in the branches and are not in every day.
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<p>The rule gives the order inside a class, and it does not look at due dates. Here the order would probably break a promise, and the other order keeps both. Mariam therefore moves the screen-sharing fix up by hand. She writes the three things that the bank asks for: her name, the reason ("both due dates can be met only in this order") and the date.</p>
+<p>Deferred: the label-printing program, 5 hours, due 12 February. The Endpoint team lead answers for it. It is planned for 3 to 5 February. This is before the due date, so no exception is needed.</p>
+<h3 id="action">Action</h3>
+<p>The Endpoint team tests the screen-sharing update on the workstations of the IT staff on Wednesday 20 January and sends it to all others from Monday 25 January. If calls to the service desk show a problem, the team stops the tool and removes the update from the workstations that have it.</p>
+<h3 id="check">Check</h3>
+<p>On 2 February the workstation report shows the fixed version on each host of the list, and 2 February is before 4 February. The first line of the next plan is the label-printing program. In March, when the bank looks at its rule, Mariam brings this case along: should the due date be part of the order?</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>Fix X closes 60 findings, all of them P3. Fix Y closes one finding, which is P2. Both need 6 hours, and the team has 8. Which one goes into the plan, and what do you write about the other?
+</li>
+</ol>
+<p>Answer: Fix Y, because the class of the highest finding decides and not the number of rows. Fix X is deferred: write the hours, the due date, the owner, the date on which it will be done, and what protects the hosts until then.</p>
+<ol start="2"><li>A plan says: "Remaining items will be handled in the next cycle." What is missing?
+</li>
+</ol>
+<p>Answer: Which items and how many hours, who answers for each one, a date, and whether this date is before the due date. If it is after it, an exception is missing too.</p>
+<ol start="3"><li>Two teams have 30 free hours each. One needs 50 hours and the other needs 5. A manager says: "60 hours are enough for 55." What do you say?
+</li>
+</ol>
+<p>Answer: The hours belong to different teams with different skills. The first team leaves 20 hours of work undone, although the other team has 25 hours left. Show the numbers for each team.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Bottleneck</strong> — A team or step that has less capacity than the work that arrives, so that everything behind it waits.
+</li>
+<li><strong>Capacity</strong> — The hours that one team really has for this work in one period.
+</li>
+<li><strong>Defer</strong> — To decide, with a name and a date, that a fix will be done later.
+</li>
+<li><strong>Exception</strong> — A written permission not to follow a rule in one named case, with a reason, a name and an end date.
+</li>
+<li><strong>Fix</strong> — In this course, one piece of work that closes one or more findings, such as one update, one change of a setting or one replacement.
+</li>
+<li><strong>Grouping</strong> — Putting all the findings together that one fix closes.
+</li>
+<li><strong>Period</strong> — The two weeks that one plan covers.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Rank fixes, not rows. A fix takes the class of its highest finding.
+</li>
+<li>Fill the hours of each team from the top. Never add the hours of different teams.
+</li>
+<li>Deferred means: a reason, an owner, a date and what protects the hosts until then. After the due date you also need an exception.
+</li>
+<li>Defend the plan with facts that can be checked and with the price of the other choice.
+</li>
+<li><strong>At work this week:</strong> find one piece of work that was "moved to next month". Ask who answers for it, by which date, and how many times it has moved.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Guide to Enterprise Patch Management Planning: Preventive Maintenance for Technology</em>, NIST SP 800-40 Rev. 4 (April 2022), National Institute of Standards and Technology: <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">https://csrc.nist.gov/pubs/sp/800/40/r4/final</a>
+</li>
+<li><em>BOD 26-04: Prioritizing Security Updates Based on Risk</em> (June 2026), Cybersecurity and Infrastructure Security Agency: <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk">https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S05-L04.html">← S05-L04 — A rule that anyone can apply</a><a href="S05-lab.html">Lab 05 — A ranked plan that fits the hours of the teams →</a></nav></main></body></html>

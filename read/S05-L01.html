@@ -1,0 +1,348 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S05-L01 — What a CVSS score says | VG 101</title><meta name="description" content="Session 05: Deciding what to fix first"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/05-deciding-what-to-fix-first/S05-L01-what-a-cvss-score-says.md">View on GitHub</a></div></div><main><p class="ses">Session 05: Deciding what to fix first</p><h1>S05-L01 — What a CVSS score says</h1><h2 id="overview">Overview</h2>
+<p>Two people sort the same flaws by their score and get opposite orders. Both used official numbers. This lesson shows how that can happen, how to read a score and the text behind it, and which questions a score cannot answer.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S05-O1</strong> Use CVSS v4.0 and v3.1 correctly, including what the base score leaves out
+</li>
+</ul>
+<h2 id="1-two-lists-opposite-orders">1. Two lists, opposite orders</h2>
+<p>It is Monday morning at Gulf Meridian Bank. Mariam Qasim, who leads vulnerability management, is training two new colleagues. She gives them two real flaws and one question: which of the two is more severe? They have ten minutes.</p>
+<p>Both flaws are in programs for Linux:</p>
+<ul><li><strong>runc</strong> is a small program that starts containers (packaged applications). It does not check one kind of file well enough.
+</li>
+<li>The <strong>log server of sudo</strong> is an optional program. It receives records of what administrators do. A stranger can stop it from the network.
+</li>
+</ul>
+<p>The first colleague looks for the newest kind of score. The second looks for the kind that most reports still show. These are their tables. The values are from the snapshot of 25 December 2026, which is the fixed copy of public scores that this course uses.</p>
+<div class="t"><table><tr><th>Flaw
+</th><th>First colleague: version 4.0
+</th><th>Second colleague: version 3.1
+</th></tr>
+<tr><td>sudo log server, CVE-2026-150135
+</td><td><strong>8.7</strong>
+</td><td>7.5
+</td></tr>
+<tr><td>runc, CVE-2025-31133
+</td><td>7.3
+</td><td><strong>7.8</strong>
+</td></tr>
+</table></div>
+<p>The first colleague says that the sudo log server is worse, 8.7 against 7.3. The second says that runc is worse, 7.8 against 7.5. Nobody made a mistake in copying. The two versions of the scoring system count in different ways.</p>
+<p>Now imagine a third colleague with one mixed column: 8.7 for sudo and 7.8 for runc, each with the highest number that could be found. The order looks clear, and it means nothing. It compares a number from one scale with a number from another.</p>
+<p>Mariam has to decide what she will allow in the bank's reports. Before we can help her, you need to know what these numbers are made of.</p>
+<h2 id="2-five-ideas-you-may-know-already">2. Five ideas you may know already</h2>
+<p>If you took CS 102, Session 6 introduced the ideas in this table. If you did not, the table is enough for now. The next lesson explains the third and the fourth.</p>
+<div class="t"><table><tr><th>Idea
+</th><th>In one sentence
+</th><th>The question it answers
+</th></tr>
+<tr><td><strong>Scanning</strong>
+</td><td>A tool checks hosts for signs of known flaws
+</td><td>What may be wrong, and where?
+</td></tr>
+<tr><td><strong>CVSS</strong>
+</td><td>A public method that gives a flaw a number from 0 to 10 for its severity
+</td><td>How bad is the flaw by itself?
+</td></tr>
+<tr><td><strong>EPSS</strong>
+</td><td>A daily estimate of the chance that somebody will try to use the flaw in the next 30 days
+</td><td>How likely are attacks?
+</td></tr>
+<tr><td><strong>KEV</strong>
+</td><td>CISA's list of flaws that attackers are known to have used
+</td><td>Has it already happened?
+</td></tr>
+<tr><td><strong>Exception</strong>
+</td><td>A written permission not to follow a rule in one named case
+</td><td>What if we cannot fix it in time?
+</td></tr>
+</table></div>
+<p>Each idea answers a different question. Most mistakes in this session come from using one answer for another question. The most common one is to use severity as if it were risk.</p>
+<p>Session 01 gave you both words. <strong>Severity</strong> is a rating of how serious a flaw is by itself, without looking at the place where it sits. <strong>Risk</strong> is the chance that something harmful happens, combined with how bad it would be. A serious flaw on a computer that is switched off is still a serious flaw. It is hardly a risk.</p>
+<h2 id="3-how-a-score-is-made">3. How a score is made</h2>
+<p><strong>CVSS</strong> is the Common Vulnerability Scoring System. It is owned by FIRST, an international association of security teams. The score is not somebody's feeling. A person answers a fixed list of questions about the flaw. Each question is called a <strong>metric</strong>. The answers are written in a short line of text, the <strong>vector</strong>, and a published method turns the vector into a number.</p>
+<p>Here is the vector of the sudo flaw in version 4.0:</p>
+<pre><code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N</code></pre>
+<p>It looks like a code, but you can read it in two minutes. Each part is a question and an answer.</p>
+<div class="t"><table><tr><th>Part
+</th><th>The question
+</th><th>The answer here
+</th></tr>
+<tr><td><code>AV:N</code>
+</td><td>From where can it be attacked? (attack vector)
+</td><td>From the network
+</td></tr>
+<tr><td><code>AC:L</code>
+</td><td>Must the attacker get around a protection first? (attack complexity)
+</td><td>Low: no
+</td></tr>
+<tr><td><code>AT:N</code>
+</td><td>Must something special be true on the target? (attack requirements)
+</td><td>None
+</td></tr>
+<tr><td><code>PR:N</code>
+</td><td>Which rights does the attacker need first? (privileges required)
+</td><td>None
+</td></tr>
+<tr><td><code>UI:N</code>
+</td><td>Must another person do something? (user interaction)
+</td><td>None
+</td></tr>
+<tr><td><code>VC:N</code>, <code>VI:N</code>
+</td><td>Can secrets be read or data be changed on this system?
+</td><td>No
+</td></tr>
+<tr><td><code>VA:H</code>
+</td><td>Can this system be stopped?
+</td><td>High: yes
+</td></tr>
+<tr><td><code>SC</code>, <code>SI</code>, <code>SA</code>
+</td><td>The same three questions for <strong>other</strong> systems behind it
+</td><td>No
+</td></tr>
+</table></div>
+<p>Now the number 8.7 has a meaning. A stranger on the network can stop the program with no help, but cannot read or change anything.</p>
+<p>The vector of runc is different:</p>
+<pre><code>CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:A/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H</code></pre>
+<p>Read it with the same table. <code>AV:L</code> means that the attacker must already be on the machine. <code>AT:P</code> means that something special must be true. <code>PR:L</code> means that some rights are needed, and <code>UI:A</code> that another person must act. But all the effects are high, and they reach other systems too.</p>
+<p>Which one is worse for you? It depends on whether you fear a stopped log server or an attacker who gets out of a container. The number hides this difference. The vector shows it. So here is the first habit: <strong>read the vector before you argue about the number.</strong></p>
+<p>The older numbers of section 1, 7.5 for sudo and 7.8 for runc, come from these two v3.1 vectors:</p>
+<pre><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H</code></pre>
+<p>There are fewer questions, and some answers are different. For runc, the v3.1 vector says <code>UI:N</code>, no other person needed, and the v4.0 vector says <code>UI:A</code>. This is one reason why the two versions put the flaws in opposite orders.</p>
+<h3 id="from-a-number-to-a-word">From a number to a word</h3>
+<p>The scale has names for parts of its range. They are the same in v3.1 and v4.0.</p>
+<div class="t"><table><tr><th>Rating
+</th><th>Score
+</th></tr>
+<tr><td>Low
+</td><td>0.1 to 3.9
+</td></tr>
+<tr><td>Medium
+</td><td>4.0 to 6.9
+</td></tr>
+<tr><td>High
+</td><td>7.0 to 8.9
+</td></tr>
+<tr><td>Critical
+</td><td>9.0 to 10.0
+</td></tr>
+</table></div>
+<p>Take care with the word "Critical". In this course it is used for two things: a <strong>severity</strong> of a flaw, as in this table, and the <strong>importance</strong> of a host, as in "a host rated Critical". They are different facts. In this session we always say which one we mean.</p>
+<h2 id="4-two-versions-and-four-labels">4. Two versions and four labels</h2>
+<p>Version 4.0 was first released in November 2023, and it is the current version. Version 3.1 is still everywhere: in older records, in reports and in contracts. You will work with both for years.</p>
+<p>What changed? Three things matter for your daily work.</p>
+<ol><li><strong>A new question.</strong> Attack requirements (<code>AT</code>) asks whether something special must be true on the target.
+</li>
+<li><strong>Two sets of effects.</strong> Version 3.1 had one difficult idea called Scope. Version 4.0 replaced it with separate effects on the <strong>vulnerable system</strong> (<code>VC</code>, <code>VI</code>, <code>VA</code>) and on the <strong>subsequent systems</strong> behind it (<code>SC</code>, <code>SI</code>, <code>SA</code>).
+</li>
+<li><strong>A label for every number.</strong> A v4.0 number must say which groups of questions made it.
+</li>
+</ol>
+<p>The label is the most useful change. The questions of v4.0 come in four groups:</p>
+<div class="t"><table><tr><th>Group
+</th><th>What it holds
+</th><th>Who fills it in
+</th></tr>
+<tr><td><strong>Base</strong>
+</td><td>The flaw itself, the same for everybody
+</td><td>Usually the maker of the software
+</td></tr>
+<tr><td><strong>Threat</strong>
+</td><td>Is there exploit code? Are there attacks? It changes with time
+</td><td>You, the user of the score
+</td></tr>
+<tr><td><strong>Environmental</strong>
+</td><td>Your hosts, your needs, your protections
+</td><td>You
+</td></tr>
+<tr><td><strong>Supplemental</strong>
+</td><td>Extra facts, such as how easily an attack can be automated
+</td><td>Optional. It never changes the number
+</td></tr>
+</table></div>
+<p>The label tells you which groups were used:</p>
+<ul><li><strong>CVSS-B</strong>: base only
+</li>
+<li><strong>CVSS-BT</strong>: base and threat
+</li>
+<li><strong>CVSS-BE</strong>: base and environmental
+</li>
+<li><strong>CVSS-BTE</strong>: all three
+</li>
+</ul>
+<p>Here is a real example from the snapshot of 25 December 2026. It is a flaw in firewalls of Palo Alto Networks, CVE-2026-0310. For its hardware firewalls the maker published this vector:</p>
+<pre><code>CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:N/E:U/AU:N/R:U/V:D/RE:M/U:Red</code></pre>
+<p>Look at <code>E:U</code>. It is the threat question, called exploit maturity, and the answer U means "unreported": the maker knew of no attacks and no public exploit code. The published score is <strong>7.2, CVSS-BT</strong>.</p>
+<p>What would the same flaw score without the threat answer? We put the base part of the vector into the published method and got <strong>9.2, CVSS-B</strong>. The maker gives the same number. So one flaw can honestly be called 9.2 or 7.2. The label explains the difference. Without the label, one report says Critical, another says High, and two teams argue for an hour.</p>
+<p>Notice also what happens when nobody answers the threat question. The method then takes the worst case, as if attacks were already reported. A CVSS-B score is therefore a careful starting point, and not a prediction.</p>
+<h3 id="the-rules-for-mixing">The rules for mixing</h3>
+<p>FIRST says plainly that the same vulnerability gets different scores in v3.1 and v4.0. From this follow three rules:</p>
+<ol><li><strong>Do not mix the versions.</strong> Section 1 showed why. An average of the two is just as empty.
+</li>
+<li><strong>Always write the version</strong>, and for v4.0 also the label: "8.7 (CVSS-B, v4.0)".
+</li>
+<li><strong>Choose one version for each decision, by a fixed rule.</strong> The bank uses v4.0 when there is one, and v3.1 when there is not.
+</li>
+</ol>
+<p>You may see a problem in rule 3. If some flaws have only v3.1, one list will contain both versions. That is why the bank uses the number for one question only: is the rating High or Critical, yes or no? Each version can answer this question.</p>
+<h3 id="when-the-two-versions-fall-on-different-sides-of-the-line">When the two versions fall on different sides of the line</h3>
+<p>A flaw close to 7.0 can be High in one version and Medium in the other. This example is invented, but both numbers were calculated with the published methods. A person with a normal account on a report server can read every report on it over the network.</p>
+<pre><code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N                      6.5, Medium
+CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N   7.1, High (CVSS-B)</code></pre>
+<p>The answers say the same thing in both vectors: over a network, not difficult, some rights needed, all data can be read, nothing can be changed or stopped. Only the counting is different. The server is internal and of medium importance, and nobody is known to use the flaw. At the bank, a flaw rated High on such a server has a limit of 30 days, and a flaw rated Medium has 90.</p>
+<p>Which limit is right? The rule has already decided: there is a v4.0 score, so the bank uses 7.1. The limit is 30 days. If the maker had published only the v3.1 score, it would be 90 days. That is a weakness of every fixed line, and you should know it. Two things keep it honest:</p>
+<ul><li>The choice was made <strong>before</strong> the flaw arrived. Nobody may pick the version that gives more time.
+</li>
+<li>The ticket shows both scores and both vectors, so a colleague can see that this one was close.
+</li>
+</ul>
+<h2 id="5-what-the-base-score-leaves-out">5. What the base score leaves out</h2>
+<p>FIRST writes that base scores measure severity and "should not be used alone to assess risk". Here is what is missing, in five questions.</p>
+<div class="t"><table><tr><th>Question
+</th><th>Does the base score know?
+</th><th>Where you find the answer
+</th></tr>
+<tr><td>Is anybody attacking it?
+</td><td>No
+</td><td>The KEV list, EPSS, reports from your own security team
+</td></tr>
+<tr><td>Can a stranger reach it <strong>here</strong>?
+</td><td>No
+</td><td>Your list of hosts, a scan from outside
+</td></tr>
+<tr><td>How important is this host to us?
+</td><td>No
+</td><td>The rating in the inventory, the service owner
+</td></tr>
+<tr><td>Does something already stand in the way?
+</td><td>No
+</td><td>Your list of controls, a test
+</td></tr>
+<tr><td>What does the fix cost, and what can it break?
+</td><td>No
+</td><td>The team that will do it
+</td></tr>
+</table></div>
+<p>Look again at the vector <code>AV:N</code>. Many people read it as "it is on the internet". It says something else: <em>if</em> somebody can reach the program over a network, the attack works over that network. Whether anybody can reach <strong>your</strong> copy is a fact about your network, and the score knows nothing about your network.</p>
+<p>The specification says who must add these facts: applying the environmental and threat metrics "is the responsibility of the CVSS consumer". The consumer is you.</p>
+<p>There are two ways to do this work. One is to fill in the threat and environmental metrics and calculate a CVSS-BTE score for every finding. FIRST has a guide for this and recommends it, best with automation. The other is to keep the base score as one input and ask the other questions separately, in a rule. Gulf Meridian Bank does the second, because its rule must work in a spreadsheet, and because a manager can follow a question more easily than a decimal. Both ways are correct. The mistake is to do neither.</p>
+<h2 id="6-when-the-numbers-disagree-or-are-missing">6. When the numbers disagree, or are missing</h2>
+<h3 id="two-organisations-one-flaw">Two organisations, one flaw</h3>
+<p>A score has an author. Often it is the <strong>CNA</strong>, the organisation that gave the flaw its CVE ID, which is usually the maker of the software. It can also be the <strong>NVD</strong>, the National Vulnerability Database of the US institute NIST, or CISA. They do not always agree, even in the same version.</p>
+<p>A real case from the snapshot of 25 December 2026 is CVE-2025-32463, a flaw in sudo itself, the program that gives administrators full rights on Linux.</p>
+<div class="t"><table><tr><th>Who scored it
+</th><th>Score, v3.1
+</th><th>Vector
+</th></tr>
+<tr><td>The CNA
+</td><td>9.3, Critical
+</td><td><code>CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code>
+</td></tr>
+<tr><td>The NVD
+</td><td>7.8, High
+</td><td><code>CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H</code>
+</td></tr>
+</table></div>
+<p>Compare the vectors. The CNA says that the attacker needs no rights (<code>PR:N</code>) and that the effect goes beyond the program (<code>S:C</code>, scope changed). The NVD says that some rights are needed (<code>PR:L</code>) and that the scope is unchanged. These are two readings of one text. The bank's rule for this case is simple: take the higher score and write down who gave it. Another organisation may choose another order. What you may not do is choose, case by case, the number you like.</p>
+<h3 id="no-score-at-all">No score at all</h3>
+<p>Some flaws have no score. The NVD does not score everything. Since April 2026 it gives priority to some groups of CVEs, and others are "not scheduled for immediate enrichment", which means that nobody there is adding a score soon. It also no longer routinely adds its own score when the CNA gave one. Three Linux flaws in our snapshot had no CVSS score from anybody.</p>
+<p>And many real problems have no CVE at all: an expired certificate, an old operating system, a management page that is open to everybody.</p>
+<p><strong>A missing score is not a low score.</strong> It means that nobody has answered the questions yet. In a spreadsheet it is easy to get this wrong. An empty cell becomes 0 in a calculation, 0 looks like "no severity", and the row sinks to the bottom of the list. So:</p>
+<ul><li>leave the cell empty, and write "none" under "scored by";
+</li>
+<li>never type 0, and never call it Low;
+</li>
+<li>never delete the row;
+</li>
+<li>use what you do know: known attacks, who can reach it, what the maker says.
+</li>
+</ul>
+<h3 id="a-score-can-be-wrong">A score can be wrong</h3>
+<p>Scores are typed and calculated by people and programs. In 2026 the NVD reported that about 4,500 of its records had a wrong v4.0 number, and announced a correction. The vector lets you check. Put it into the calculator on the FIRST website and compare. In this course every v4.0 score in the snapshot was calculated again from its vector.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>The flaw in this example is invented, so it has no CVE ID.</p>
+<h3 id="finding">Finding</h3>
+<p>On Monday 4 January 2027 the report of Saturday's server scan (2 January) shows a flaw on GMB-MAIL01, the server that sends mail from the bank's applications. The mail program accepts a message with a broken header and may run part of it as code. The report shows "9.2 Critical". On the maker's page a colleague finds "8.1 High". He asks Mariam which number is the right one.</p>
+<h3 id="evidence">Evidence</h3>
+<ul><li>The report's number is v4.0, CVSS-B. The maker's number is v3.1. The two cannot be compared, so neither is "the right one".
+</li>
+<li>Both vectors begin with <code>AV:N</code> and <code>PR:N</code>: over a network, and with no rights.
+</li>
+<li>The scanner logged in to the host and read the version of the mail program. It is lower than the fixed version on the maker's page. The finding is confirmed.
+</li>
+<li>The host list shows GMB-MAIL01 as internal, and its importance as Medium.
+</li>
+<li>The flaw is not on the KEV list.
+</li>
+<li><strong>Not confirmed:</strong> whether mail from outside the bank can reach this server through another system. The host list says "internal", but nobody has tested the path of a message.
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<p>The bank gives a High or Critical flaw on an internal host 30 days. The rating is Critical in one version and High in the other, so the limit is the same. Nobody needs to settle the argument about the number. The clock starts on the day of the scan. 30 days from 2 January is 1 February.</p>
+<p>The open question matters more than the score. If a message from outside can reach the program, the host is not really "internal" for this flaw.</p>
+<h3 id="action">Action</h3>
+<p>Mariam asks the owner, IT Collaboration, to follow one test message from outside and to answer by Thursday 7 January. The Server team plans the update in the host's normal weekly window, after a good backup and a snapshot (a saved state of the server to return to). Rollback: return to the snapshot if test messages do not arrive.</p>
+<h3 id="check">Check</h3>
+<p>After the installation a new scan must no longer show the finding, and the running version must be the fixed one. If the test message shows a path from outside, Mariam changes the exposure, and the bank's limit becomes 14 days instead of 30.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A report shows two flaws: one with 8.2 in v3.1 and one with 7.9 in v4.0. A colleague writes: "The first is more severe." What is wrong, and what do you do?
+</li>
+</ol>
+<p>Answer: The numbers come from two versions and cannot be compared. Look for a score of both flaws in the same version, or compare the vectors: who can attack, what is needed first, and what the effect is.</p>
+<ol start="2"><li>A maker publishes "6.6, CVSS-BT" for a flaw. Your scanner shows 8.7, CVSS-B, for the same flaw and the same version. How can both be right?
+</li>
+</ol>
+<p>Answer: The base score holds only the flaw itself, and with no threat answer it assumes the worst case. The maker added a threat answer, for example that no attacks are reported, and this made the number lower. The threat answer can change on any day, so look at its date.</p>
+<ol start="3"><li>Name two facts about your own organisation that no base score contains.
+</li>
+</ol>
+<p>Answer: For example: whether a stranger can reach the host, how important the host is, whether a control stands on the path, or how much work the fix takes.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Base score</strong> — A CVSS score made only from facts about the flaw itself; it is the same for every organisation.
+</li>
+<li><strong>CNA</strong> — CVE Numbering Authority: an organisation that may give CVE IDs, usually for its own products, and that often publishes the first score.
+</li>
+<li><strong>CVSS</strong> — Common Vulnerability Scoring System: a public method, owned by FIRST, that gives a flaw a number from 0 to 10 for its severity.
+</li>
+<li><strong>CVSS-B, -BT, -BE, -BTE</strong> — Labels that say which groups of questions made a v4.0 score: base, threat and environmental.
+</li>
+<li><strong>Environmental metrics</strong> — The CVSS questions about your own hosts, needs and protections; the user of the score answers them.
+</li>
+<li><strong>Metric</strong> — In CVSS, one fixed question about a flaw, with a short list of possible answers.
+</li>
+<li><strong>NVD</strong> — National Vulnerability Database: a public database of CVE records kept by the US institute NIST.
+</li>
+<li><strong>Severity rating</strong> — The word for a part of the CVSS scale: Low, Medium, High or Critical.
+</li>
+<li><strong>Snapshot of scores</strong> — A dated copy of public scores, kept so that everybody works with the same values.
+</li>
+<li><strong>Threat metrics</strong> — The CVSS questions about exploit code and attacks; the answer changes with time, and the user of the score gives it.
+</li>
+<li><strong>Vector</strong> — The line of text that holds all the answers behind a CVSS score.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>A CVSS base score gives the severity of a flaw. It is not a risk, and it knows nothing about your organisation.
+</li>
+<li>Read the vector: it says who can attack, what is needed first and what the effect is.
+</li>
+<li>Never compare a v3.1 number with a v4.0 number. Write the version, and for v4.0 the label.
+</li>
+<li>A missing score is not a low score. Keep the cell empty and the row in the list.
+</li>
+<li><strong>At work this week:</strong> take one flaw from a report. Find its version, its label and its author, and read its vector aloud to a colleague.
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Common Vulnerability Scoring System version 4.0: Specification Document</em>, FIRST: <a href="https://www.first.org/cvss/v4.0/specification-document">https://www.first.org/cvss/v4.0/specification-document</a>
+</li>
+<li><em>Common Vulnerability Scoring System version 4.0: User Guide</em>, FIRST: <a href="https://www.first.org/cvss/v4.0/user-guide">https://www.first.org/cvss/v4.0/user-guide</a>
+</li>
+<li><em>CVSS v4.0 Consumer Implementation Guide</em>, FIRST: <a href="https://www.first.org/cvss/v4.0/implementation-guide">https://www.first.org/cvss/v4.0/implementation-guide</a>
+</li>
+<li><em>Common Vulnerability Scoring System version 3.1: Specification Document</em>, FIRST: <a href="https://www.first.org/cvss/v3.1/specification-document">https://www.first.org/cvss/v3.1/specification-document</a>
+</li>
+<li><em>National Vulnerability Database</em>, National Institute of Standards and Technology: <a href="https://www.nist.gov/itl/nvd">https://www.nist.gov/itl/nvd</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S04-lab.html">← Lab 04 — Check 40 findings and write three tickets</a><a href="S05-L02.html">S05-L02 — Likely to be attacked, or attacked already →</a></nav></main></body></html>

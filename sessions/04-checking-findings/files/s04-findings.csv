@@ -1,0 +1,41 @@
+finding_id,scan,scan_date,reported_for,finding,cve,how_checked,scanner_output
+F-10701,SC-03,2027-01-02,cbs-02,Linux kernel: timing error in the packet filter,CVE-2026-52910,Login: read what is in use,Running kernel 4.18.0-553.187.1.el8_10. Fixed from 5.10.259 (kernel project)
+F-10702,SC-03,2027-01-02,web-02,Linux kernel: timing error in the packet filter,CVE-2026-52910,Login: read what is in use,Running kernel 5.15.0-194.204. Fixed from 5.15.0-198.208
+F-10703,SC-03,2027-01-02,web-08,OpenSSL: a certificate can use up the memory,CVE-2026-35189,Login: read what is in use,A running service uses an OpenSSL library from before 3.0.2-0ubuntu1.30
+F-10704,SC-03,2026-12-26,web-12,nginx: memory error in HTTP/2,CVE-2026-123007,"Network: read the banner, no login",Server: nginx/1.18.0. Fixed from 1.30.7 and 1.31.9 (nginx project)
+F-10705,SC-01,2027-01-02,GMB-FS29,Windows Message Queuing: memory error,CVE-2026-109459,Login: read the running build,Running build 17763.9376. Fixed from build 17763.9487
+F-10706,SC-01,2027-01-02,GMB-SRV197,Windows web service driver (HTTP.sys): memory contents can be read,CVE-2026-145705,Login: read the running build,Running build 17763.9487. Fixed from build 17763.9623
+F-10707,SC-03,2027-01-02,web-18,sudo: a local user can get full rights,CVE-2025-32463,Login: read the program version,sudo version 1.9.15p5. Fixed from 1.9.17p1 (sudo project)
+F-10708,SC-02,2026-12-23,GMB-WKS-AUH-412,7-Zip: memory error with CAB archives,CVE-2026-125742,Login: searched the disk,Found 7-Zip 24.09. Fixed from 26.06
+F-10709,SC-01,2027-01-02,GMB-SRV186,Windows web service driver (HTTP.sys): memory contents can be read,CVE-2026-145705,Login: read the running build,Running build 17763.9376. Fixed from build 17763.9623
+F-10710,SC-01,2027-01-02,GMB-FS24,Windows process management: a local user can get more rights,CVE-2026-127951,Login: read the running build,Running build 17763.9376. Fixed from build 17763.9623
+F-10711,SC-03,2027-01-02,web-07,nginx: memory error in HTTP/2,CVE-2026-123007,"Network: read the banner, no login",Server: nginx/1.18.0. Fixed from 1.30.7 and 1.31.9 (nginx project)
+F-10712,SC-07,2027-01-04,203.0.113.13,NetScaler Gateway: memory contents can be read,CVE-2025-5777,"Network: read the banner, no login",Page of NetScaler Gateway 14.1. Fixed from 14.1-43.56
+F-10713,SC-02,2026-12-16,GMB-WKS-DXB-247,Google Chrome: missing check in the graphics process,CVE-2026-141809,Login: read the program version,Chrome 158.0.8127.88. Fixed from 158.0.8127.107
+F-10714,SC-01,2027-01-02,GMB-RDS01,Windows Remote Desktop Services: memory contents can be read,CVE-2026-144364,Login: read the running build,Running build 17763.9487. Fixed from build 17763.9623
+F-10715,SC-04,2027-01-03,vpn-02,NetScaler Gateway: memory error,CVE-2026-88772,"Network: read the banner, no login",Page of NetScaler Gateway 14.1. Fixed from 14.1-73.37
+F-10716,SC-01,2027-01-02,GMB-SRV172,Windows web service driver (HTTP.sys): memory contents can be read,CVE-2026-145705,Login: read the running build,Running build 20348.5870. Fixed from build 20348.6016
+F-10717,SC-04,2027-01-03,proxy-02,OpenSSL: a certificate can use up the memory,CVE-2026-35189,"Network: read the banner, no login",Page header: OpenSSL/3.0.19. Fixed from 3.0.23 (OpenSSL project)
+F-10718,SC-09,2027-01-03,GMB-LEG01,Windows object linking (OLE): memory error,CVE-2026-135353,"Network: read the banner, no login",Likely Windows Server 2016 (no login). This version can have the flaw
+F-10719,SC-03,2027-01-02,web-20,nginx: memory error in HTTP/2,CVE-2026-123007,"Network: read the banner, no login",Server: nginx/1.24.0. Fixed from 1.30.7 and 1.31.9 (nginx project)
+F-10720,SC-03,2027-01-02,web-08,Linux kernel: timing error in the packet filter,CVE-2026-52910,Login: read what is in use,Running kernel 5.15.0-194.204. Fixed from 5.15.0-198.208
+F-10721,SC-02,2026-12-23,GMB-WKS-AUH-219,7-Zip: memory error with CAB archives,CVE-2026-125742,Login: searched the disk,Found 7-Zip 24.09. Fixed from 26.06
+F-10722,SC-03,2027-01-02,cbs-02,Linux kernel: error with shared memory in the network code,CVE-2026-46300,Login: read what is in use,Running kernel 4.18.0-553.187.1.el8_10. Fixed from 5.10.257 (kernel project)
+F-10723,SC-07,2027-01-04,203.0.113.15,Windows Remote Desktop Services: memory contents can be read,CVE-2026-144364,"Network: read the banner, no login","Remote Desktop answers. Likely Windows Server 2019, build 17763. This version can have the flaw"
+F-10724,SC-03,2027-01-02,web-21,nginx: memory error in HTTP/2,CVE-2026-123007,"Network: read the banner, no login",Server: nginx/1.24.0. Fixed from 1.30.7 and 1.31.9 (nginx project)
+F-10725,SC-01,2027-01-02,GMB-SRV186,Windows directory protocol code (LDAP): memory error,CVE-2026-119958,Login: read the running build,Running build 17763.9376. Fixed from build 17763.9487
+F-10726,SC-01,2027-01-02,GMB-SRV100,Windows web service driver (HTTP.sys): memory contents can be read,CVE-2026-145705,Login: searched the list of updates,Update KB5133464 of 8 December is not in the list of updates
+F-10727,SC-02,2026-12-16,GMB-WKS-DXB-101,Google Chrome: missing check in the graphics process,CVE-2026-141809,Login: read the program version,Chrome 158.0.8127.88. Fixed from 158.0.8127.107
+F-10728,SC-03,2027-01-02,web-10,Linux kernel: timing error in the packet filter,CVE-2026-52910,Login: read what is in use,Running kernel 5.15.0-194.204. Fixed from 5.15.0-198.208
+F-10729,SC-03,2027-01-02,web-12,nginx: memory error as HTTP/2 proxy,CVE-2026-123633,"Network: read the banner, no login",Server: nginx/1.18.0. Fixed from 1.30.7 and 1.31.9 (nginx project)
+F-10730,SC-03,2027-01-02,web-12,nginx: memory error in HTTP/2,CVE-2026-123007,"Network: read the banner, no login",Server: nginx/1.18.0. Fixed from 1.30.7 and 1.31.9 (nginx project)
+F-10731,SC-03,2027-01-02,sftp-01,OpenSSH server: timing error at sign-in,CVE-2024-6387,"Network: read the banner, no login",SSH service: OpenSSH 9.2p1. Fixed from 9.8 (OpenSSH project)
+F-10732,SC-04,2027-01-03,vpn-01,NetScaler Gateway: memory error,CVE-2026-88772,"Network: read the banner, no login",Page of NetScaler Gateway 14.1. Fixed from 14.1-73.37
+F-10733,SC-03,2027-01-02,web-09,Linux kernel: timing error in the packet filter,CVE-2026-52910,Login: read what is in use,Running kernel 5.15.0-194.204. Fixed from 5.15.0-198.208
+F-10734,SC-01,2027-01-02,GMB-SRV104,Windows file server for NFS: service can be stopped,CVE-2026-137209,Login: read the running build,Running build 20348.5870. Fixed from build 20348.6016
+F-10735,SC-01,2027-01-02,GMB-SRV200,Windows web service driver (HTTP.sys): memory contents can be read,CVE-2026-145705,Login: read the running build,Running build 17763.9487. Fixed from build 17763.9623
+F-10736,SC-02,2026-12-23,GMB-WKS-AUH-152,7-Zip: memory error with CAB archives,CVE-2026-125742,Login: searched the disk,Found 7-Zip 24.09. Fixed from 26.06
+F-10737,SC-03,2027-01-02,dns-02,OpenSSH server: a wrong password can be accepted,CVE-2026-123158,"Network: read the banner, no login",SSH service: OpenSSH 9.9p1. Fixed from 10.6p2 (OpenSSH project)
+F-10738,SC-05,2027-01-03,GMB-VND024,Windows web server (IIS): code can be run from the network,CVE-2026-105519,"Network: read the banner, no login",Server: Microsoft-IIS/10.0. This version can have the flaw
+F-10739,SC-01,2027-01-02,GMB-FS29,Windows web service driver (HTTP.sys): memory contents can be read,CVE-2026-145705,Login: read the running build,Running build 17763.9376. Fixed from build 17763.9623
+F-10740,SC-03,2027-01-02,dns-04,OpenSSL: a certificate can use up the memory,CVE-2026-35189,Login: read what is in use,Could not read which library files the running services use

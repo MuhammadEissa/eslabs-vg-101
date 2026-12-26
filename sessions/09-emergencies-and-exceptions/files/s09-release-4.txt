@@ -1,0 +1,135 @@
+LAB 09, RELEASE 4 OF 4
+Wednesday 17 March 2027, 14:00 GST
+
+Leave your earlier answers as they are, and go on from the facts below.
+
+----------------------------------------------------------------------------
+4.1  What happened since Tuesday, 10:00
+----------------------------------------------------------------------------
+  - Tuesday 10:40: GMB-RDS01 and GMB-JMP02 are isolated. Both keep running, and
+    the SOC makes new copies of their memory and disks. Karim Nassar leads the
+    incident. He will not release them before Friday. After that they will be
+    built again from a clean image, and not repaired.
+  - An unknown person used GMB-RDS01 from Friday 12 March, 01:42 GST. What this
+    person did on GMB-JMP02 is not known yet. Nobody can say yet whether data
+    left the bank.
+  - 61 people signed in on GMB-RDS01 since Friday 12 March, 01:42 GST. Each of
+    them must change the password. 38 have done it.
+  - GMB-JMP02 leads to the payments, core banking and card servers. Four
+    administrators signed in on it since Saturday 13 March, 02:06 GST. All four
+    have new passwords since Tuesday evening. The SOC is checking every session
+    from GMB-JMP02 to these servers since then. Payments: finished, nothing
+    unexplained. Core banking and card: ready on Thursday evening.
+  - The vendor of GMB-VND017 found his older logs. The broker log, the program
+    starts and the new accounts are complete from 1 March. The SOC read them:
+    nothing unexplained. Nobody has the single connections to this server from
+    before 15 March.
+
+----------------------------------------------------------------------------
+4.2  Notice 4 of the maker, Tuesday 16 March 2027, 22:00 GST
+----------------------------------------------------------------------------
+  - Version 4.2.7 is ready. It closes INV-2027-001.
+  - Installation takes 35 minutes with the restart. Existing settings are kept.
+  - Version 4.2.7 cannot be used for a broker that is built into another
+    program. Ask the maker of that program.
+
+----------------------------------------------------------------------------
+4.3  The test of the Server team, Wednesday morning
+----------------------------------------------------------------------------
+  Faisal Darwish's team made a copy of GMB-RDS04 in a closed test network and
+  installed 4.2.7 on it.
+
+  Read on the copy                       Before              After the restart
+  Version of the running service         4.2.6               4.2.7
+  The maker's check for the flaw         flaw present        flaw not present
+  Sign-in of a test user                 works               works
+  Web gateway                            off                 on
+  Allowed addresses, port 47110          2 networks          no entry
+  Oldest entry in the broker's log       1 February          today, 09:52
+  Start type of the service              automatic           automatic
+  Windows firewall of the host           not changed         not changed
+
+  The team repeated it on a copy of GMB-JMP01, where the service was "disabled".
+  After the installation, the start type was "automatic" and the service ran.
+
+----------------------------------------------------------------------------
+4.4  GMB-VND017: messages of this morning
+----------------------------------------------------------------------------
+  From the vendor, 11:15:
+    "We must build the new broker into our program and test it. The package will
+    be ready on Thursday 25 March. We install it that day from 18:00, and it
+    takes four hours. On Friday 26 March we send you the version of the running
+    program and its start time. On Thursday 18 March at 10:00 we can set the
+    Windows firewall of the server, if you tell us what it must allow. For both
+    days we need our VPN access again."
+
+  From IT Infrastructure, the service owner, 11:40:
+    "Every working day at 16:00 this server receives the cash orders of the 14
+    branches from GMB-APP07 and sends them to the transport company, 192.0.2.60,
+    port 443. Without it, three people need two hours each day to do it by
+    phone, with more mistakes. By contract the vendor had two days to fix or
+    disconnect the server. They end today. We ask to keep it running."
+
+  From the CISO, 12:30:
+    "I can agree, but only on paper and only if the paper is honest. I sign or
+    refuse at 16:00."
+
+  The control on this server was tested on Tuesday at 17:30:
+
+  From                         Port 47110 of GMB-VND017
+  GMB-APP07                    works
+  GMB-SRV060                   no answer
+  an office workstation        no answer
+  the VPN                      no answer
+  GMB-VND018                   answers
+
+  The owner of GMB-SRV060 says that it makes a monthly report from this server
+  on the last working day of each month, and that the report can wait.
+
+----------------------------------------------------------------------------
+4.5  Rules of the bank that you need now
+----------------------------------------------------------------------------
+  - The emergency run. In the night of day 1: one host of each group first, then
+    up to half of the group. In the night of day 2: the rest. On day 3 every
+    host is checked. P1 is due on day 3.
+  - Which day is day 0? For a host that can take the fix, it is the day on which
+    the fix was released. So a host that gets it in the night of day 2, and is
+    checked on day 3, is in time and needs no exception. Its controls stay on
+    until then. For a host that cannot take the fix, day 0 stays the day on
+    which the bank saw the flaw: Monday 15 March. If its days end without a fix,
+    the bank needs a tested control and an exception.
+  - Groups for this plan: GMB-RDS02 to 04, and GMB-JMP01.
+  - The night work is from 22:00 to 02:00. The service owner is on the call.
+  - A host that is isolated for an investigation keeps its finding open. The
+    person who leads the incident gives its date.
+  - An exception for P1 is approved by the CISO. It starts on the due date and
+    lasts at most 14 days. It has a number, which Security engineering gives.
+
+----------------------------------------------------------------------------
+4.6  A draft that somebody has already written
+----------------------------------------------------------------------------
+    "To all staff: Yesterday hackers attacked our server GMB-RDS01 with
+    INV-2027-001. The problem is solved, all servers are patched and no data
+    was stolen. No action is needed."
+
+============================================================================
+YOUR DECISIONS FOR RELEASE 4. Time after the first reading: 60 minutes.
+All answers together: at most 5,500 characters.
+============================================================================
+4a  (8 marks) Write the plan for the fix: which host in which night, what is done
+    before the installation, what is done after it and before users return, the
+    check, and the due date. What happens with GMB-RDS01 and GMB-JMP02?
+
+4b  (10 marks) Write the exception for GMB-VND017, ready for the CISO's
+    signature. Say what is not protected.
+
+4c  (8 marks) Write two messages in place of the draft in 4.6:
+    - to the CISO, sent today, for the management meeting on Thursday at 08:00,
+      at most 130 words;
+    - to the 61 people who signed in on GMB-RDS01, at most 130 words.
+    The IT Service Desk writes to the other users about the night work.
+
+After this, write the look back (at most 1,000 characters). If no later fact
+contradicted an assumption of yours, take a statement of the maker from release
+1 that turned out to be wrong, and say how you protected yourself against it.
+Then submit.

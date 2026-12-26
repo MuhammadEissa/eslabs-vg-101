@@ -1,0 +1,324 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S06-L03 — Rings, windows and permission | VG 101</title><meta name="description" content="Session 06: Patch management"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/06-patch-management/S06-L03-rings-windows-and-permission.md">View on GitHub</a></div></div><main><p class="ses">Session 06: Patch management</p><h1>S06-L03 — Rings, windows and permission</h1><h2 id="overview">Overview</h2>
+<p>A good patch can still arrive at the wrong time, on too many computers, without anybody's permission. This lesson shows how the bank moves an update through its hosts in groups, in fixed hours, past the days on which nothing may change. You learn to turn rules into dates.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S06-O3</strong> Plan rings, maintenance windows and change approval
+</li>
+</ul>
+<h2 id="1-forty-six-computers-that-must-not-restart">1. Forty-six computers that must not restart</h2>
+<p>It is Friday 15 January 2027. The January update for Windows 11 is on its way. A pilot of 40 computers has finished without a problem. The second group, 185 computers, has its last day today and is checked on Monday. The next group is 625 computers in the main offices. Their last day is Tuesday 19 January: whoever has not restarted by then is restarted after 17:00.</p>
+<p>At 11:00 the head of Finance telephones Dina Khoury, the change manager. "We close the year from Monday to Friday. Forty-six of our computers are in your group. If one of them restarts in the middle of a posting, we start again. Stop the update."</p>
+<p>Dina has three choices:</p>
+<ol><li>Stop the update for all 625 computers until Finance has finished.
+</li>
+<li>Go on with all 625. The update is important.
+</li>
+<li>Go on with some, and let the others wait.
+</li>
+</ol>
+<p>The due date for this update is Thursday 11 February. The head of Finance is not wrong, and neither is the team that wants to patch. What would you decide, and on which date would the forty-six computers get their update?</p>
+<p>By the end of section 4 you can answer with a rule and a date. To do it, you need three things: groups, hours and quiet days.</p>
+<h2 id="2-rings-small-first-large-later">2. Rings: small first, large later</h2>
+<p>A <strong>ring</strong> is a group of hosts that get the same update at the same time. Rings follow each other, from small to large. Microsoft uses the same word: each ring is a group "that receive a particular update concurrently".</p>
+<p>Why not all at once? Suppose that an update breaks one server in ten. If all 306 bank-managed Windows servers get it in one night, about 31 are broken in the morning. If ten test servers get it first, about one is broken, and no customer notices.</p>
+<p>These are the bank's rings:</p>
+<div class="t"><table><tr><th>Hosts
+</th><th>Rings
+</th><th>Size
+</th></tr>
+<tr><td>Windows servers
+</td><td>R0, R1, R2, R3
+</td><td>10, 60, 140, 96
+</td></tr>
+<tr><td>Workstations
+</td><td>W0, W1, W2, W3
+</td><td>40, 185, 625, 1,000
+</td></tr>
+<tr><td>Internet banking web servers
+</td><td>L1, L2, L3
+</td><td>4, 8, 12
+</td></tr>
+</table></div>
+<p>The workstation rings hold 1,850 computers. Sixty of them have the edition Pro, which gets no more updates, so a Windows 11 update goes to 1,790. The examples in this session count the whole rings, to keep the numbers simple.</p>
+<p>There is no correct number of rings. Microsoft says so: "There are no definite rules for exactly how many rings to have". The bank chose by three questions:</p>
+<ul><li><strong>Who can lose an hour?</strong> They go early: test servers, the IT staff, volunteers.
+</li>
+<li><strong>Who shows problems quickly?</strong> Also early: people who use many programs every day.
+</li>
+<li><strong>What must never stop?</strong> Late, but not too late: payments, domain controllers, databases.
+</li>
+</ul>
+<p>"Late" is a word with a price. The most important servers are in the last ring, so they keep the flaw for the longest time. For an ordinary update, the bank accepts this. For a P2 update, the same rings follow each other much faster.</p>
+<p>Small groups that do the same job are not always a ring. The bank has two file exchange servers and four DNS servers. It changes <strong>one half first and the other half later</strong>, so that the service never stops.</p>
+<h3 id="the-gate-between-two-rings">The gate between two rings</h3>
+<p>A ring is only useful if somebody looks at the result before the next one starts. The bank calls this check the <strong>gate</strong>. A ring passes when:</p>
+<ul><li>at least 95 per cent of its hosts have the update installed <strong>and</strong> in use, <strong>and</strong>
+</li>
+<li>no major incident caused by the update is open.
+</li>
+</ul>
+<p>An incident is <strong>major</strong> when it stops a service for customers or for a whole department.</p>
+<p>Both parts must be true. The first part asks: did the work happen? The second asks: did the work do harm? Take ring W1 with its 185 workstations. Ninety-five per cent of 185 is 175.75, so 176 must be ready. If 180 are ready and three branches cannot print new bank cards because of the update, the ring does <strong>not</strong> pass.</p>
+<p>A host that fails does not hold back the ring if the gate passes. It is repaired in the next window. But its finding stays open, and its due date does not move.</p>
+<p>What if the ring misses the gate? People then like to change the count: "without the broken hosts, we have 98 per cent". The bank does not allow this:</p>
+<ul><li>The gate is written for the whole ring, and the count never leaves a host out.
+</li>
+<li>If a ring misses the gate, the next ring does not start. Part of the next ring may still go only by a written decision of the change manager with the service owner, for hosts that do not have the role that caused the fault, after the incidents are closed. The missed gate stays on record with its figure.
+</li>
+<li>An incident closes when the service works again and its users have confirmed it. The search for the cause may go on after that.
+</li>
+</ul>
+<p>So there is a way forward, but two people sign it, and everybody can see later what the figure was.</p>
+<p>The bank's pairs and small groups, such as the DNS servers, have halves and not rings. There, the second half starts when the first half has been checked and no major incident caused by the update is open.</p>
+<p>Some companies let the rings run on and only stop them when somebody presses a "red button". Others wait at each ring until somebody presses a "green button". Microsoft describes both. The bank has a green button for servers, and it knows the price: each ring costs days.</p>
+<h2 id="3-windows-the-hours-in-which-you-may-restart">3. Windows: the hours in which you may restart</h2>
+<p>A <strong>maintenance window</strong> is a planned time in which changes to a system may be made. Outside the window, the system belongs to its users. The bank has a small number of fixed windows. These are the ones that you need most often:</p>
+<div class="t"><table><tr><th>Hosts
+</th><th>When (GST)
+</th><th>Limit
+</th></tr>
+<tr><td>Windows servers
+</td><td>Wednesday 01:05 to 04:05, called "Tuesday night"
+</td><td>At most 240 servers
+</td></tr>
+<tr><td>Web, file exchange and DNS servers
+</td><td>Friday 02:00 to 04:00, called "Thursday night"
+</td><td>At most half of a group at once
+</td></tr>
+<tr><td>Any group in a fast run
+</td><td>Tuesday night and Friday night (Saturday 01:05 to 04:05)
+</td><td>At most 240 servers
+</td></tr>
+<tr><td>Payments, core banking, cards
+</td><td>Once a month, on the first Saturday night after ring R3: Sunday 00:00 to 04:00. If R3 moves, this window moves with it
+</td><td>The service owner is on call
+</td></tr>
+</table></div>
+<p>The third column is not decoration. A limit can come from the number of people, from the network, from the service or from a contract. When you plan a ring, compare its size with the limit of its window. A plan with 300 servers in a window for 240 is wrong before it starts.</p>
+<h3 id="one-night-has-two-dates">One night has two dates</h3>
+<p>"Tuesday night" is a comfortable name and a dangerous one. The work happens on Wednesday morning. Tools often show a third version, because they write UTC, and the Gulf is four hours ahead. So one moment has several names:</p>
+<ul><li>people say: Friday night, 19 February;
+</li>
+<li>the clock on the wall says: Saturday 20 February, 01:05;
+</li>
+<li>the tool writes: 2027-02-19 21:05 UTC.
+</li>
+</ul>
+<p>In February the bank has a freeze that starts on Saturday 20 February at 00:00. Somebody who looks only at the name "Friday 19 February" sees a free evening. The work would fall into the freeze. <strong>Write the real date and time of every window into your plan, and compare the real date.</strong> This one habit prevents a whole class of mistakes.</p>
+<h3 id="from-rule-to-date">From rule to date</h3>
+<p>A date in a patch plan is not chosen. It is calculated. You start from day 0 and apply the rule of each ring. For the January update, day 0 was Tuesday 12 January:</p>
+<div class="t"><table><tr><th>Ring
+</th><th>Rule
+</th><th>Date
+</th></tr>
+<tr><td>R0
+</td><td>The next working day
+</td><td>Wednesday 13 January, in office hours
+</td></tr>
+<tr><td>R1
+</td><td>The first Tuesday night after R0's first night
+</td><td>Tuesday night, 19 January
+</td></tr>
+<tr><td>R2
+</td><td>One week after R1
+</td><td>Tuesday night, 26 January
+</td></tr>
+<tr><td>R3
+</td><td>One week after R2
+</td><td>Tuesday night, 2 February
+</td></tr>
+</table></div>
+<p>Each ring is checked on the first working day that begins after the window ends. If the window ends before 08:00 on a working day, this is the same day: for a Tuesday night, Wednesday. For a Friday or Saturday night it is Monday. Then compare the <em>check</em> with the due date, and not the installation. January's R3 was checked on Wednesday 3 February, which is day 22. The limit is 30 days, so there were eight days left. Those eight days are your reserve for one bad ring. <strong>A plan that ends exactly on the due date has no room for a problem.</strong></p>
+<p>The bank also counts the hours of its people. One ring in one night costs its team 6 hours: preparing, watching, checking. Two groups in the same night are two times 6 hours, because two sets of owners must be informed and two results must be checked.</p>
+<p>When you have all dates, write them into one calendar, in the order of the days and not in the order of the rings. Then read it like a person who works in the bank. On which nights does the same team work twice? In which week does one department lose two services? Which ring is checked on a day when nobody is there? Three rings that look good alone can make one impossible week together.</p>
+<h2 id="4-freezes-the-days-on-which-nothing-moves">4. Freezes: the days on which nothing moves</h2>
+<p>A <strong>change freeze</strong> is a period in which changes to certain systems are not allowed because the business needs calm. At the bank, one freeze returns every month: the last two working days, when salaries are paid. Others come from a project or from the end of the year.</p>
+<p>A freeze has three parts, and people often read only the first:</p>
+<ol><li><strong>Days:</strong> from which day to which day, in the local date.
+</li>
+<li><strong>Scope:</strong> which hosts. All others may be changed.
+</li>
+<li><strong>What happens to the hosts that must wait.</strong>
+</li>
+</ol>
+<p>If the third part is missing, a freeze becomes an excuse. Hosts drop out of the plan, and nobody brings them back. The bank therefore wrote this rule:</p>
+<blockquote><p><strong>If a freeze blocks a ring:</strong></p>
+<ol><li>Only the hosts in the scope wait. The rest of the ring goes ahead.
+</li>
+<li>The waiting hosts go in the first window of the same kind after the freeze. For workstations, this is a deadline on the first working day after it.
+</li>
+<li>If that would miss the limit of the class, they go in the first fast night after the freeze.
+</li>
+<li>A fast run does not wait. The change manager, the service owner and the CISO sign a permission together.
+</li>
+</ol>
+</blockquote>
+<h3 id="dinas-answer">Dina's answer</h3>
+<p>Now you can answer the head of Finance. The freeze for the end of the year is from Monday 18 to Friday 22 January. Its scope is the 60 finance workstations and two application servers. Fourteen of the 60 are in the second group, whose last day is today, before the freeze. The other 46 are in the group of 625.</p>
+<ul><li>By line 1, the other 579 computers go ahead on Tuesday 19 January, if the second group passes its gate on Monday.
+</li>
+<li>By line 2, the 46 wait. The first working day after the freeze is <strong>Monday 25 January</strong>. This is their new deadline.
+</li>
+<li>By line 3, we check the limit. The deadline on Monday 25 January is day 13, and the check on Tuesday is day 14. The limit is 30 days. So nothing more is needed.
+</li>
+</ul>
+<p>Choice 1 would have left 579 computers open for no reason. Choice 2 would have broken the bank's own rule. And the head of Finance gets more than a "yes": she gets a date.</p>
+<p>Finance also learns the price. For six more days, these computers have a known flaw. For a Medium flaw, this is acceptable. For a flaw that attackers use today, line 4 or an emergency would apply.</p>
+<h2 id="5-permission-who-may-say-yes">5. Permission: who may say yes</h2>
+<p>A <strong>change approval</strong> is the recorded decision of a named person that a change may be made at a certain time. The person who does the work does not approve it alone. You met this principle in Session 01, as separation of duties.</p>
+<p>If every small change needs a meeting, nobody patches. If no change needs a question, somebody restarts the payment system at noon. The bank has four types:</p>
+<div class="t"><table><tr><th>Type
+</th><th>Used for
+</th><th>Approved by
+</th><th>Latest approval
+</th></tr>
+<tr><td>Standard
+</td><td>An ordinary run in its own windows
+</td><td>The change manager, once a year for all of them
+</td><td>Nothing more to approve; owners get the dates
+</td></tr>
+<tr><td>Fast
+</td><td>A P2 update
+</td><td>Change manager and service owner
+</td><td>By the end of the working day before the first fast night
+</td></tr>
+<tr><td>Normal
+</td><td>Anything else
+</td><td>Change manager and service owner
+</td><td>3 working days before
+</td></tr>
+<tr><td>Emergency
+</td><td>A P1 update
+</td><td>Change manager and CISO, by phone
+</td><td>At once; written down within one working day
+</td></tr>
+</table></div>
+<p>A <strong>standard change</strong> is one that is well known, has the same steps every time and was approved in advance. The monthly update is the best example. Nobody asks "may we patch in February?" The answer was given in the policy. What remains is to tell people the date.</p>
+<p>Count working days carefully. "3 working days before" a change on Wednesday morning means that Friday, Monday and Tuesday must lie between. The approval must be there on Thursday.</p>
+<p>For a fast run, the rule is shorter: by the end of the working day before the first fast night. If the first fast night is a Friday night, the approval must be there on Thursday. The evening gives the night its name, also here. And the night of day 0 itself does not count, because no server gets an update on day 0.</p>
+<h3 id="permission-for-the-way-back">Permission for the way back</h3>
+<p>What if the update does harm and must be removed at 11:00 in the morning? Nobody has three working days then. The bank's rule is: <strong>The way back is part of the approved change: the change manager and the service owner may start it at any hour while a major incident is open.</strong> So the request must describe the way back before anybody approves it.</p>
+<h3 id="what-a-change-request-says">What a change request says</h3>
+<p>A <strong>change request</strong> asks for permission. The approver was not in your meetings, and may read it on a telephone. It must answer eight questions:</p>
+<div class="t"><table><tr><th>Question
+</th><th>Weak answer
+</th><th>Useful answer
+</th></tr>
+<tr><td>What?
+</td><td>"Security patches"
+</td><td>The update id, and the product
+</td></tr>
+<tr><td>Where?
+</td><td>"Some servers"
+</td><td>The names or the ring, and the number
+</td></tr>
+<tr><td>When?
+</td><td>"Tuesday"
+</td><td>Both real times, start and end
+</td></tr>
+<tr><td>Why now?
+</td><td>"It is critical"
+</td><td>Class, day 0 and due date
+</td></tr>
+<tr><td>What do users notice?
+</td><td>"Minimal impact"
+</td><td>What stops, and for how many minutes
+</td></tr>
+<tr><td>How was it tested?
+</td><td>"Tested OK"
+</td><td>Level, result, name, date
+</td></tr>
+<tr><td>What if it fails?
+</td><td>"Rollback"
+</td><td>The method, its time, and who decides
+</td></tr>
+<tr><td>How do we know that it worked?
+</td><td>"Monitoring"
+</td><td>Which check, on which day, by whom
+</td></tr>
+</table></div>
+<p>Look at the left column again. Each weak answer is polite, short and useless. The approver cannot say no to it, because it contains nothing to disagree with.</p>
+<p>The last two lines are the subjects of the next two lessons. The question of <em>which tool</em> installs the update is not here. Session 07 answers it.</p>
+<h2 id="worked-example">Worked example</h2>
+<h3 id="finding">Finding</h3>
+<p>A flaw in the program that answers DNS questions, rated High. DNS connects names with addresses, so the four servers dns-01 to dns-04 are rated Critical. The flaw is invented. Its notice was published on Wednesday 3 March 2027.</p>
+<h3 id="evidence">Evidence</h3>
+<ul><li>High on an internal, Critical host with no control on the path: P2, a fast run. Day 0 is 3 March, and the limit is 14 days: Wednesday 17 March.
+</li>
+<li>The rule for DNS servers in a fast run: half in the first fast night after day 0, half in the next.
+</li>
+<li>No freeze has these servers in its scope. Public holidays are not modelled in this example.
+</li>
+<li><strong>Not confirmed:</strong> whether two servers can answer all questions of the bank on a working morning. In a normal week, all four work. <strong>Next evidence:</strong> the number of questions per second from last Monday, compared with the limit of one server.
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<div class="t"><table><tr><th>Servers
+</th><th>Real time (GST)
+</th><th>Checked on
+</th></tr>
+<tr><td>dns-01, dns-02
+</td><td>Saturday 6 March, 01:05 to 04:05
+</td><td>Monday 8 March
+</td></tr>
+<tr><td>dns-03, dns-04
+</td><td>Wednesday 10 March, 01:05 to 04:05
+</td><td>Wednesday 10 March
+</td></tr>
+</table></div>
+<p>The last check is on day 7. Seven days remain.</p>
+<h3 id="action">Action</h3>
+<p>One change request, type Fast, covers both nights. The change manager and the Network Team, which owns the service, approve it by Thursday 4 March. That is the working day before the first fast night, Friday 5 March. The Linux team plans 12 hours: two groups, 6 hours each.</p>
+<h3 id="check">Check</h3>
+<p>Before the second night, the first two servers must be checked and no major incident may be open. The request says so. If the first half fails, the second half does not start.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A ring has 40 hosts. After its night, 38 are ready, and two did not install the update. No incident is open. May the next ring start? What happens to the two?
+</li>
+</ol>
+<p>Answer: Yes. 38 of 40 is exactly 95 per cent, and no major incident is open. The two are repaired in the next window. Their finding stays open, and their due date does not move.</p>
+<ol start="2"><li>A freeze covers "all database servers" on 20 and 21 February. A ring has 90 servers, and 7 of them are database servers. The project manager wants to move the whole ring by a week. What do you answer?
+</li>
+</ol>
+<p>Answer: Only the hosts in the scope wait. The 83 others go on the planned date. For the 7, find the first window of the same kind after the freeze and compare its check with the due date.</p>
+<ol start="3"><li>Why does the change manager approve the monthly update only once a year?
+</li>
+</ol>
+<p>Answer: It is a standard change: well known, with the same steps every time, in fixed windows. One approval for the year keeps the control and saves the meeting. A change outside this pattern needs its own request.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Change approval</strong> — The recorded decision of a named person that a change may be made at a certain time.
+</li>
+<li><strong>Change freeze</strong> — A period in which changes to certain systems are not allowed because the business needs calm.
+</li>
+<li><strong>Change request</strong> — The text that asks for permission to make a change, with everything the approver needs to decide.
+</li>
+<li><strong>Gate</strong> — The check that a ring must pass before the next ring may start.
+</li>
+<li><strong>Maintenance window</strong> — A planned time in which changes to a system may be made.
+</li>
+<li><strong>Major incident</strong> — At the bank, an incident that stops a service for customers or for a whole department.
+</li>
+<li><strong>Ring</strong> — A group of hosts that get the same update at the same time; rings follow each other, usually from small to large.
+</li>
+<li><strong>Standard change</strong> — A well-known change with the same steps every time, approved in advance.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Rings limit the harm of a bad update. A gate makes them useful: look at the result before you go on.
+</li>
+<li>Dates are calculated from day 0. Compare the day of the check, and not the installation, with the due date.
+</li>
+<li>Give every night its real date and time before you compare it with a freeze.
+</li>
+<li>A ring that misses the gate stays on record. Part of the next ring goes only with a signed decision.
+</li>
+<li>In a freeze, only the hosts in the scope wait, and they get a new date at once.
+</li>
+<li><strong>At work this week:</strong> take the last change request that you saw and look for the eight answers. Which one is missing?
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Create a deployment plan</em>, Microsoft Learn: <a href="https://learn.microsoft.com/en-us/windows/deployment/update/create-deployment-plan">https://learn.microsoft.com/en-us/windows/deployment/update/create-deployment-plan</a>
+</li>
+<li><em>Guide to Enterprise Patch Management Planning</em>, NIST SP 800-40 Rev. 4, section 3.5: <a href="https://csrc.nist.gov/pubs/sp/800/40/r4/final">https://csrc.nist.gov/pubs/sp/800/40/r4/final</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S06-L02.html">← S06-L02 — How much testing is enough?</a><a href="S06-L04.html">S06-L04 — The way back, and the message before →</a></nav></main></body></html>

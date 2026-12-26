@@ -1,0 +1,61 @@
+Lab 08 deliverable: one library in images, cloud services and SBOMs
+
+Complete Lab 08 (see the lab lesson in this session). Then copy the template below into your answer and fill in every line. The score of the flaw comes from the snapshot of 25 December 2026 in the lab files. Do not use newer values.
+
+Submit the lab of this session before you open the next session. Later sessions show results of earlier labs.
+
+Write short lines. Do not paste the tables of your workbook, and do not submit the workbook.
+
+Use only the fictional bank. Do not include the name, the hosts or the data of a real employer. One answer holds at most 20,000 characters, counting spaces and line ends, and no attachment. Text beyond that is lost, and you may see no warning. Keep yours under 18,000.
+
+PART 1. WHERE THE LIBRARY IS
+For each image: release in the running containers | containers with an affected release / all containers | result (not present, fixed, ruled out, cannot tell yet, must be changed) | the fact that decided
+- mobile-api:
+- web-login:
+- chat-relay:
+- doc-upload:
+- branch-locator:
+- fraud-score:
+- statement-pdf:
+- card-notify:
+- fx-rates:
+- loan-calc:
+- report-export:
+- job-scheduler:
+- For each "cannot tell yet": the question, and whom you ask:
+- Search word 1: lines found / what it misses or finds too much:
+- Search word 2: lines found / what it misses or finds too much:
+- The full SBOM of doc-upload: does it hold the library? If yes, which component brings it in?
+- Builds with an affected release that no container runs, and what should happen to them:
+
+PART 2. THE VEX STATEMENTS (one line for each of the nine statements)
+Product and version | status | rules the entry out? | the condition that fails, or what the statement tells you
+1 |
+2 |
+(continue to 9)
+- Images with an affected release and no statement about the build that runs:
+
+PART 3. THE CLOUD SERVICES
+For each service: who does the next step | what it is | about our library, or another matter
+- db-mobile:
+- db-fraud:
+- db-statements:
+- db-loans:
+- Meridian HR Cloud:
+- Meridian E-Sign:
+- Meridian Service Desk:
+- Meridian Expenses:
+- Meridian Learning:
+- Other places under the bank's own care with an affected release (host / class / due date / team), or "none":
+
+PART 4. THE PLAN (one line for each image or host that must be changed, first what the Cloud team can start by itself, then the work that waits for somebody else)
+Image or host | containers that change | class | due date | kind of work | who does it / who agrees the time | hours | finished on
+1 |
+2 |
+(continue as needed)
+- The facts that show that a change of containers is finished, with the values that you know today, and the fact that proves nothing alone, with one container as an example:
+- The work that depends on somebody outside: what you ask for today / what happens on the due date without a fix, who approves it and until when / how the service is protected until then:
+
+PART 5. TWO MESSAGES (at most 120 words each)
+- To the developer of mobile-api:
+- To the service owner who wants to leave the list, with two events after which you check again:

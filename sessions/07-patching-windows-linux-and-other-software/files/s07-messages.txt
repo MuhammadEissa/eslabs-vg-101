@@ -1,0 +1,26 @@
+Messages about the January updates. All times are GST.
+
+1. From: IT Infrastructure, 9 February 2027, 09:20. To: the CISO
+   "Good news for the board paper: 97 per cent of our servers run the January
+   security updates. The report of the patch console is attached."
+
+2. From: Linux team, 5 February 2027. To: Security engineering
+   "The ring job for the web servers is finished: 24 of 24, no error."
+
+3. From: Server team, 4 February 2027. To: the owners of the applications
+   "Java on the general servers: 62 of 62 done. The 12 application servers
+   follow in the night of 9 February, as planned. Tomcat: 12 of 12 done."
+
+4. From: the vendor of the servers GMB-VND001 to GMB-VND120, letter of
+   15 January 2027. To: IT Infrastructure
+   "In our window of 21 November 2026 all 120 servers received every available
+   update. All systems are up to date. The next window is on 13 February 2027."
+
+5. From: Change management, 3 February 2027. To: the patching teams
+   "Rings of the January cycle. Each ring was released when the console showed
+   at least 95 per cent for the ring before it. The results of the scanner were
+   filed. No meeting was needed."
+
+6. From: IT Infrastructure, 28 January 2027. To: Security engineering
+   "The replacement of the five servers without an owner is late. All five are
+   still switched on. We have no login for them."

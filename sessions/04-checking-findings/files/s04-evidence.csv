@@ -1,0 +1,160 @@
+host,read_with,item,value
+GMB-FS24,winver,Running build,build 17763.9376
+GMB-FS24,systeminfo,Last start,2026-10-28 03:02
+GMB-FS24,Update history,Update of November 2026,Failed 2026-11-25: There is not enough space on the disk
+GMB-FS24,Update history,Update of December 2026,Failed 2026-12-23: There is not enough space on the disk
+GMB-FS24,Disk report,Free space on drive C:,0.4 GB
+GMB-FS29,winver,Running build,build 17763.9376
+GMB-FS29,systeminfo,Last start,2026-10-28 02:49
+GMB-FS29,Update history,Update of November 2026,Failed 2026-11-25: There is not enough space on the disk
+GMB-FS29,Update history,Update of December 2026,Failed 2026-12-23: There is not enough space on the disk
+GMB-FS29,Disk report,Free space on drive C:,1.1 GB
+GMB-FS29,Get-WindowsFeature,Feature Message Queuing,not installed
+GMB-RDS01,winver,Running build,build 17763.9487
+GMB-RDS01,systeminfo,Last start,2026-11-18 02:15
+GMB-RDS01,Update history,Update of December 2026,Failed 2026-12-16: There is not enough space on the disk
+GMB-RDS01,Disk report,Free space on drive C:,0.9 GB
+GMB-SRV100,winver,Running build,build 20348.6019
+GMB-SRV100,systeminfo,Last start,2026-12-14 11:20
+GMB-SRV100,Update history,Update of December 2026,KB5143584 installed 2026-12-14 10:52
+GMB-SRV100,Disk report,Free space on drive C:,31 GB
+GMB-SRV104,winver,Running build,build 20348.5870
+GMB-SRV104,systeminfo,Last start,2026-11-18 01:58
+GMB-SRV104,Update history,Update of December 2026,Failed 2026-12-16: There is not enough space on the disk
+GMB-SRV104,Disk report,Free space on drive C:,0.8 GB
+GMB-SRV104,Get-WindowsFeature,Feature Server for NFS,not read: the server refused the request
+GMB-SRV172,winver,Running build,build 20348.5870
+GMB-SRV172,systeminfo,Last start,2026-12-02 01:57
+GMB-SRV172,Update history,Update of December 2026,KB5133464 installed 2026-12-30 01:39
+GMB-SRV172,Disk report,Free space on drive C:,32 GB
+GMB-SRV186,winver,Running build,build 17763.9376
+GMB-SRV186,systeminfo,Last start,2026-10-28 02:33
+GMB-SRV186,Update history,Update of November 2026,Failed 2026-11-25: There is not enough space on the disk
+GMB-SRV186,Update history,Update of December 2026,Failed 2026-12-23: There is not enough space on the disk
+GMB-SRV186,Disk report,Free space on drive C:,0.7 GB
+GMB-SRV197,winver,Running build,build 17763.9487
+GMB-SRV197,systeminfo,Last start,2026-11-25 02:12
+GMB-SRV197,Update history,Update of December 2026,KB5134640 installed 2026-12-23 01:48
+GMB-SRV197,Disk report,Free space on drive C:,52 GB
+GMB-SRV200,winver,Running build,build 17763.9487
+GMB-SRV200,systeminfo,Last start,2026-11-25 02:20
+GMB-SRV200,Update history,Update of December 2026,KB5134640 installed 2026-12-23 02:05
+GMB-SRV200,Disk report,Free space on drive C:,22 GB
+GMB-VND024,Web page header,Announced by the host,Microsoft-IIS/10.0
+GMB-VND024,Contract file,Login for the bank,not allowed
+GMB-VND024,Contract file,Last report of the vendor,Letter of 2026-09-30: all updates are in order. It names no build
+GMB-WKS-DXB-101,File version,chrome.exe on disk,158.0.8127.88
+GMB-WKS-DXB-101,Program list,Other copies of Chrome,none
+GMB-WKS-DXB-101,Deployment console,Last contact with the agent,On 2026-12-03. Its service on this host is stopped
+GMB-WKS-DXB-247,File version,chrome.exe on disk,158.0.8127.88
+GMB-WKS-DXB-247,Program list,Other copies of Chrome,none
+GMB-WKS-DXB-247,Deployment console,Last contact with the agent,On 2026-12-04. Its service on this host is stopped
+GMB-WKS-AUH-152,Program list,7-Zip in the list of programs,"yes, 24.09"
+GMB-WKS-AUH-152,Disk search,7z.exe,"C:\Program Files\7-Zip, version 24.09"
+GMB-WKS-AUH-152,Disk search,Last used,2027-01-04
+GMB-WKS-AUH-152,Deployment console,Package for 7-Zip,none
+GMB-WKS-AUH-219,Program list,7-Zip in the list of programs,no
+GMB-WKS-AUH-219,Disk search,7z.exe,"C:\Tools\pack, version 24.09"
+GMB-WKS-AUH-219,Disk search,Last used,"On 2027-01-04, by the scheduled task Pack reports"
+GMB-WKS-AUH-219,Deployment console,Package for 7-Zip,none
+GMB-WKS-AUH-412,Program list,7-Zip in the list of programs,"no, removed 2025-08-19"
+GMB-WKS-AUH-412,Disk search,7z.exe,not on this disk
+GMB-WKS-AUH-412,Disk search,Other files,"C:\Program Files\7-Zip holds History.txt and License.txt only. No program file (exe, dll)"
+GMB-WKS-AUH-412,Deployment console,Package for 7-Zip,none
+web-02,Package list,Installed package nginx,1.18.0-6ubuntu14.24
+web-02,Package list,Packages on hold,none
+web-02,Package list,Installed package openssl,3.0.2-0ubuntu1.31
+web-02,Package list,Installed package linux-image,5.15.0-204.214
+web-02,Package list,Last package installation,2026-12-04
+web-02,/proc/version_signature,Running kernel,5.15.0-194.204
+web-02,uptime -s,Last start,2026-10-02 02:22
+web-02,Process list,Process nginx started,2026-12-04 02:14
+web-07,Package list,Installed package nginx,1.18.0-6ubuntu14.24
+web-07,Package list,Packages on hold,none
+web-07,Package list,Installed package openssl,3.0.2-0ubuntu1.31
+web-07,Package list,Installed package linux-image,5.15.0-204.214
+web-07,Package list,Last package installation,2026-12-04
+web-07,/proc/version_signature,Running kernel,5.15.0-204.214
+web-07,uptime -s,Last start,2026-12-04 02:35
+web-07,Process list,Process nginx started,2026-12-04 02:35
+web-07,Process list,Old files still in use,none
+web-07,Configuration of nginx,HTTP/2,on for visitors. Requests are passed to the application servers
+web-08,Package list,Installed package nginx,1.18.0-6ubuntu14.24
+web-08,Package list,Packages on hold,none
+web-08,Package list,Installed package openssl,3.0.2-0ubuntu1.31
+web-08,Package list,Installed package linux-image,5.15.0-204.214
+web-08,Package list,Last package installation,2026-12-04
+web-08,/proc/version_signature,Running kernel,5.15.0-194.204
+web-08,uptime -s,Last start,2026-10-09 02:41
+web-08,Process list,Process nginx started,2026-12-04 02:14
+web-08,Process list,Old files still in use,"libssl.so.3 and libcrypto.so.3 of release 3.0.2-0ubuntu1.29, by the log agent"
+web-09,Package list,Installed package nginx,1.18.0-6ubuntu14.24
+web-09,Package list,Packages on hold,none
+web-09,Package list,Installed package openssl,3.0.2-0ubuntu1.31
+web-09,Package list,Installed package linux-image,5.15.0-204.214
+web-09,Package list,Last package installation,2026-12-04
+web-09,/proc/version_signature,Running kernel,5.15.0-194.204
+web-09,uptime -s,Last start,2026-10-16 02:28
+web-09,Process list,Process nginx started,2026-12-04 02:14
+web-10,Package list,Installed package nginx,1.18.0-6ubuntu14.24
+web-10,Package list,Packages on hold,none
+web-10,Package list,Installed package openssl,3.0.2-0ubuntu1.31
+web-10,Package list,Installed package linux-image,5.15.0-204.214
+web-10,Package list,Last package installation,2026-12-04
+web-10,/proc/version_signature,Running kernel,5.15.0-194.204
+web-10,uptime -s,Last start,2026-10-16 02:36
+web-10,Process list,Process nginx started,2026-12-04 02:14
+web-12,Package list,Installed package nginx,1.18.0-6ubuntu14.22
+web-12,Package list,Packages on hold,"nginx, set 2026-11-12"
+web-12,Package list,Installed package openssl,3.0.2-0ubuntu1.31
+web-12,Package list,Installed package linux-image,5.15.0-204.214
+web-12,Package list,Last package installation,2026-12-04
+web-12,/proc/version_signature,Running kernel,5.15.0-204.214
+web-12,uptime -s,Last start,2026-12-04 02:44
+web-12,Process list,Process nginx started,2026-12-04 02:44
+web-12,Process list,Old files still in use,none
+web-12,Configuration of nginx,HTTP/2,on for visitors. Requests are passed to the application servers
+web-18,Package list,Installed package sudo,1.9.15p5-3ubuntu5.24.04.4
+web-18,Package list,Packages on hold,none
+web-18,Package list,Last package installation,2026-12-11
+web-18,uptime -s,Last start,2026-12-11 02:27
+web-20,Package list,Installed package nginx,1.24.0-2ubuntu7.19
+web-20,Package list,Packages on hold,"nginx, set 2026-11-12"
+web-20,Package list,Last package installation,2026-12-04
+web-20,uptime -s,Last start,2026-12-04 02:52
+web-20,Process list,Process nginx started,2026-12-04 02:52
+web-20,Process list,Old files still in use,none
+web-20,Configuration of nginx,HTTP/2,on for visitors. Requests are passed to the application servers
+web-21,Package list,Installed package nginx,1.24.0-2ubuntu7.21
+web-21,Package list,Packages on hold,none
+web-21,Package list,Last package installation,2026-12-04
+web-21,uptime -s,Last start,2026-12-04 02:31
+web-21,Process list,Process nginx started,2026-12-04 02:31
+web-21,Process list,Old files still in use,none
+web-21,Configuration of nginx,HTTP/2,on for visitors. Requests are passed to the application servers
+sftp-01,Package list,Installed package openssh-server,1:9.2p1-2+deb12u9
+sftp-01,uptime -s,Last start,2026-12-11 02:19
+sftp-01,Process list,Process sshd started,2026-12-11 02:19
+sftp-01,Process list,Old files still in use,none
+cbs-02,Package list,Installed package kernel,4.18.0-553.187.1.el8_10
+cbs-02,uname -r,Running kernel,4.18.0-553.187.1.el8_10
+cbs-02,uptime -s,Last start,2026-12-06 00:51
+dns-02,Package list,Installed package openssh-server,9.9p1-16.el9_9
+dns-02,Package list,C library of the system,glibc
+dns-02,Configuration of sshd,UsePAM,on
+dns-02,Process list,Process sshd started,2026-12-11 02:33
+dns-04,Package list,Installed package openssl,3.5.9-1.el9_9
+dns-04,Package list,Installed on,2026-11-20
+dns-04,uptime -s,Last start,not collected
+dns-04,Process list,Old files still in use,not collected
+vpn-01,Status page,Active firmware build,14.1-60.58
+vpn-01,Configuration,DTLS on the VPN service,on (the default)
+vpn-01,Status page,Role in the pair,active
+vpn-02,Status page,Active firmware build,14.1-60.58
+vpn-02,Configuration,DTLS on the VPN service,on (the default)
+vpn-02,Status page,Role in the pair,standby
+proxy-02,Status page,Active firmware build,9.2
+proxy-02,Status page,OpenSSL library,not shown
+GMB-LEG01,Discovery sweep,Announced by the host,"Name GMB-LEG01, file sharing and Remote Desktop"
+GMB-LEG01,Discovery sweep,Login for the bank,none known
+GMB-LEG01,Inventory,Owner,none recorded. Temporary owner: IT Infrastructure

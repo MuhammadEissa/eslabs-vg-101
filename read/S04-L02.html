@@ -1,0 +1,293 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>S04-L02 — Proof without an attack | VG 101</title><meta name="description" content="Session 04: Checking findings"><link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/read.css"></head><body><div class="bar"><div><a href="../index.html">VG 101</a><a href="https://github.com/MuhammadEissa/eslabs-vg-101/blob/main/sessions/04-checking-findings/S04-L02-proof-without-an-attack.md">View on GitHub</a></div></div><main><p class="ses">Session 04: Checking findings</p><h1>S04-L02 — Proof without an attack</h1><h2 id="overview">Overview</h2>
+<p>You have read what the scanner saw. Now you must decide if it is true. This lesson shows how to confirm or reject a finding from evidence alone, which evidence is strong enough, and what to write when the evidence is not enough. You never need to use the flaw to know that it is there.</p>
+<h2 id="learning-objectives">Learning objectives</h2>
+<ul><li><strong>VG101-S04-O2</strong> Confirm or reject a finding without exploiting it
+</li>
+<li><strong>VG101-S04-O1</strong> Read a finding critically: plugin output, version logic, evidence
+</li>
+</ul>
+<h2 id="1-give-me-five-minutes-then-we-know">1. "Give me five minutes, then we know"</h2>
+<p>It is Thursday, 15:20. A finding says that a program on GMB-SQL03, a database server of the bank, has a serious flaw. The version in the report is doubtful. A colleague leans over: "There is a tool on the internet for this one. I run it against the server. If it works, the flaw is real. Five minutes, and we know."</p>
+<p>You are responsible for the answer. Do you let him?</p>
+<p>Think about what can happen, and count.</p>
+<ul><li><strong>The tool works.</strong> The server now runs somebody else's code. Is the database still correct? Nobody knows. You must now treat your own server as attacked.
+</li>
+<li><strong>The tool stops the service.</strong> Many flaws are errors in memory, and touching them makes the program stop. 200 people cannot work, on a Thursday afternoon, because of a test.
+</li>
+<li><strong>The tool fails.</strong> This feels like good news, and it proves nothing. Perhaps the tool was made for another version. Perhaps a protection stopped this one attempt and not the next.
+</li>
+</ul>
+<p>Two of the three results are bad, and the third gives no answer. There is also a fourth problem: a tool from the internet does what its author wants, and you have not read it.</p>
+<p>So the bank's rule is short: <strong>a finding is confirmed from evidence, never by using the flaw.</strong> To use a flaw is called <strong>exploiting</strong> it. There are people who do this as their work. They have a written contract, a fixed time and a plan for the damage. That is another job, and it answers another question.</p>
+<p>The better way often takes five minutes too. You read what is on the server.</p>
+<h2 id="2-four-questions-that-make-a-proof">2. Four questions that make a proof</h2>
+<p>For nearly every finding, the proof has the same four parts.</p>
+<ol><li><strong>Is this the right host?</strong> The scan may know only an address. Which host had this address on that day? Several hosts can share one address on the outside.
+</li>
+<li><strong>Is the flawed version there?</strong> Read the exact version on the host itself: a file, a package or a build number.
+</li>
+<li><strong>Is it the one that runs?</strong> A new version on the disk does not help while the old one is still working in the memory.
+</li>
+<li><strong>Is the flawed part there, and is it on?</strong> Many flaws sit in one part of a large program. If this part was never installed, the flaw is not on this host.
+</li>
+</ol>
+<p>For the fourth question, read the notice of the maker. If it names an optional part or a setting, look for it on the host. If it names none, the flaw is in a part that is always there, and the answer is "yes".</p>
+<p>To confirm a finding, you need a "yes" to all four. To reject it, one clear "no" is enough. This sounds as if rejecting were the easy way. It is not, because the "no" must be a fact that you can show.</p>
+<p>Look at this example with an invented mail program. The flaw is in its calendar part and is repaired from version 6.3.</p>
+<div class="t"><table><tr><th>Question
+</th><th>What was read on the host today
+</th><th>Answer
+</th></tr>
+<tr><td>Right host?
+</td><td>Name and address fit the finding
+</td><td>Yes
+</td></tr>
+<tr><td>Flawed version there?
+</td><td>Program file, version 6.1
+</td><td>Yes
+</td></tr>
+<tr><td>Does it run?
+</td><td>Started on 3 December, version 6.1
+</td><td>Yes
+</td></tr>
+<tr><td>Flawed part there?
+</td><td>The list of installed parts: mail, address book
+</td><td><strong>No calendar</strong>
+</td></tr>
+</table></div>
+<p>The version is old, and the finding is still not true for this host. The person who looks only at line 2 sends a ticket for nothing. The person who writes only "calendar not used" has not proved anything: "not used" is an opinion, and "not in the list of installed parts" is a fact.</p>
+<p>What happens if somebody installs the calendar next month? Then the finding becomes true at once. So write this condition beside your result. And mention the old version to the team anyway: it will probably need the update for other reasons.</p>
+<h2 id="3-where-the-evidence-lives">3. Where the evidence lives</h2>
+<p>You do not need to be an administrator of every system. You need to know which question to ask, and what a good answer looks like.</p>
+<div class="t"><table><tr><th>System
+</th><th>The version that is there
+</th><th>What is running
+</th></tr>
+<tr><td>Windows
+</td><td>The full build number, from <code>winver</code> or from Settings, System, About
+</td><td>The same build number, together with the last start, from <code>systeminfo</code>
+</td></tr>
+<tr><td>Linux: packages
+</td><td>The package list, from <code>dpkg -l</code> on Ubuntu and Debian or <code>rpm -q</code> on Red Hat
+</td><td>The start time of the service, and whether it still uses old files
+</td></tr>
+<tr><td>Linux: the kernel
+</td><td>The list of installed kernel packages
+</td><td>Red Hat: <code>uname -r</code>. Ubuntu: the file <code>/proc/version_signature</code>
+</td></tr>
+<tr><td>A program on a workstation
+</td><td>The version inside the program file
+</td><td>The time when the program was last started
+</td></tr>
+<tr><td>A device such as a firewall
+</td><td>The version on its own status page, marked as active
+</td><td>The same page
+</td></tr>
+</table></div>
+<p>The <strong>kernel</strong> is the central part of an operating system. A <strong>build number</strong> is the exact number of one state of Windows, such as 26100.4652. The part after the point goes up with every update.</p>
+<h3 id="does-the-command-show-the-whole-number">Does the command show the whole number?</h3>
+<p>Some commands print a number that looks complete and is not. Two of them are used every day.</p>
+<div class="t"><table><tr><th>Command
+</th><th>What it prints
+</th><th>What is missing
+</th><th>What shows all of it
+</th></tr>
+<tr><td><code>systeminfo</code> on Windows
+</td><td><code>10.0.26100 N/A Build 26100</code>
+</td><td>The part after the point, which goes up with every update
+</td><td><code>winver</code>: OS Build 26100.4652
+</td></tr>
+<tr><td><code>uname -r</code> on Ubuntu
+</td><td><code>5.15.0-91-generic</code>
+</td><td>The last part of the package release
+</td><td><code>/proc/version_signature</code>: begins with Ubuntu 5.15.0-91.101-generic
+</td></tr>
+</table></div>
+<p>So a server that was never updated and a server that was updated yesterday print the same build in <code>systeminfo</code>. If somebody sends you "Build 26100" as a proof, ask again. On Red Hat, <code>uname -r</code> prints the whole release of the kernel.</p>
+<p>On Windows, one number answers two questions, because the running system reports its own build. If the update is installed but the server was not restarted, the running system still reports the old number. On Linux, you must ask twice, because the package list talks about the disk and not about the memory.</p>
+<h3 id="put-the-times-in-order">Put the times in order</h3>
+<p>Often you have two times and must draw one conclusion from them. Here are three servers with the same invented update, version 3.5 of a service. All three have 3.5 on the disk.</p>
+<div class="t"><table><tr><th>Server
+</th><th>Update installed
+</th><th>Service last started
+</th><th>Which version is running?
+</th></tr>
+<tr><td>A
+</td><td>Tuesday 23:10
+</td><td>Tuesday 23:15
+</td><td>3.5. It started after the installation
+</td></tr>
+<tr><td>B
+</td><td>Tuesday 23:10
+</td><td>4 November
+</td><td>The old one. It started before the new files came, and it has not looked at them since
+</td></tr>
+<tr><td>C
+</td><td>Tuesday 23:10
+</td><td>not known
+</td><td>Cannot tell yet. Ask for the start time
+</td></tr>
+</table></div>
+<p>A program reads its files when it starts, and then it works from the memory. So the question is always the same: <strong>which came first, the installation or the start?</strong> If the start is earlier, the old version is still at work, whatever the disk says. Server B has a flaw that is open today, and the package list looks perfect.</p>
+<p>Notice server C. You have good evidence for the disk and none for the memory. Half of a proof is not a proof. It is a good question, and you already know which one.</p>
+<h3 id="what-is-not-a-proof">What is not a proof</h3>
+<p>Some things look like evidence and are only promises:</p>
+<ul><li><em>The tool says "installed".</em> It says that an installation program finished. It often does not know if the host was restarted.
+</li>
+<li><em>The ticket is closed.</em> Somebody clicked a button.
+</li>
+<li><em>"We always update on Tuesday."</em> That is a plan.
+</li>
+<li><em>The vendor wrote a letter.</em> A letter that names no version says that the vendor feels good.
+</li>
+</ul>
+<p>None of them is a lie. But none of them was read on the host. Good evidence has four marks: it comes <strong>from the host itself</strong>, it shows <strong>the exact value</strong>, it has <strong>a date</strong>, and <strong>another person can read it again</strong>.</p>
+<h2 id="4-four-results-and-what-a-mistake-costs">4. Four results, and what a mistake costs</h2>
+<p>At the bank, a checked finding gets one of four results. The words are the bank's choice, and other companies use other words.</p>
+<ul><li><strong>Confirmed.</strong> All four questions have the answer "yes". Write the fact.
+</li>
+<li><strong>False positive.</strong> One question has a proven "no". Write the fact, and what would make the finding true again.
+</li>
+<li><strong>Cannot tell yet.</strong> The evidence does not decide. Write what is missing and whom you ask.
+</li>
+<li><strong>Repeat of another finding.</strong> The same flaw on the same host is already in the list. Write the number of the first one, and count it once.
+</li>
+</ul>
+<p>You can be wrong in two directions, and the prices are different.</p>
+<div class="t"><table><tr><th>Mistake
+</th><th>What happens
+</th><th>Who notices
+</th></tr>
+<tr><td>You confirm something that is not true
+</td><td>A team does work that was not needed, and trusts you a little less
+</td><td>The team, within days
+</td></tr>
+<tr><td>You reject something that is true
+</td><td>The flaw stays open, and no list shows it any more
+</td><td>Perhaps an attacker. Perhaps nobody
+</td></tr>
+</table></div>
+<p>The second mistake is worse because it is silent. So the bank asks for more before a finding may disappear. A doubt is enough for "cannot tell yet". It is never enough for "false positive".</p>
+<p>Here is a small calculation. Suppose that you check 50 findings a week, and one in 50 of your results is wrong. If the wrong one is a confirmation, a team loses perhaps an hour, tells you, and you correct it. If the wrong one is a rejection, one open flaw a week disappears from every report. After a year there are about 50 of them, and the reports say that everything is fine. The number of mistakes is the same. The damage is not.</p>
+<p>This does not mean that you confirm everything to be safe. If you do this, you have moved the checking to the teams and given them back the problem that they had before.</p>
+<h2 id="5-how-to-write-cannot-tell-yet">5. How to write "cannot tell yet"</h2>
+<p>Many people do not like this result. It feels like failure. In truth it is often the best sentence in the report, if it is complete. Compare:</p>
+<blockquote><p><em>"Needs more information."</em></p>
+</blockquote>
+<blockquote><p><em>"Cannot tell yet. The scan saw only 'version 9'. The repair is in 9.4.2. Missing: the full version from the program file. Asked: the lead of the Server team, on 7 January. If it is 9.4.2 or higher, the finding is rejected; if it is lower, it is confirmed."</em></p>
+</blockquote>
+<p>The second one has four parts: <strong>what is missing, whom you ask, since when, and what each answer will mean.</strong> The last part is the most useful. It shows that you have thought it through, and when the answer comes, anybody in the team can finish the work.</p>
+<p>Until the answer comes, the finding is <strong>open</strong>. Treat it as if it could be true. It stays in the list, it has an owner, and somebody looks at it again on a fixed day. "Cannot tell yet" without a day is a quiet way of saying "never".</p>
+<p>Three situations bring this result again and again:</p>
+<ul><li><strong>Nobody may sign in.</strong> The server belongs to a vendor, and the contract gives the bank no login. Then the vendor must supply the fact: the exact version or build, read on the host, with a date.
+</li>
+<li><strong>Nobody knows the owner.</strong> Then the first question is not about the flaw. Somebody must first find out who answers for this host.
+</li>
+<li><strong>The maker is still checking.</strong> Some makers publish for each flaw if their product is affected. There is a common form for such messages, called <strong>VEX</strong> (Vulnerability Exploitability eXchange). It has four statuses: <em>affected</em>, <em>not affected</em>, <em>fixed</em> and <em>under investigation</em>. The last one is the maker's own "cannot tell yet". The status <em>not affected</em> is only complete with a reason, just like your false positive.
+</li>
+</ul>
+<p>One more habit makes this result useful. At the end of each week, read all open findings again and ask of each: has the answer come, and did we ask the right person? If the same kind of question is open ten times, the problem is not the ten findings. Perhaps a scan cannot sign in to a group of servers. Perhaps a contract says nothing about versions. Then one conversation with the right person answers all ten, and it also answers the ones of next month.</p>
+<p>And do not wait in silence. If a fact is missing for a server that strangers can reach, tell the person who leads the work, today. She may decide to protect the server first and to learn the truth later. That is her decision, and she can take it only if she knows that the question is open.</p>
+<h2 id="6-the-same-flaw-reported-twice">6. The same flaw, reported twice</h2>
+<p>A company scans from several places. The scan from the inside signs in and knows the name of the server. The scan from the internet sees only an address. If both report the same flaw, you have two lines and one problem.</p>
+<p>To find such pairs, first turn every address into a host name, with the list of the hosts. Then compare the host <strong>and</strong> the flaw. Both must be the same.</p>
+<div class="t"><table><tr><th>Line
+</th><th>Reported for
+</th><th>Flaw
+</th><th>Is it a repeat?
+</th></tr>
+<tr><td>1
+</td><td>GMB-APP09
+</td><td>Flaw X
+</td><td>The first line
+</td></tr>
+<tr><td>2
+</td><td>10.10.2.49, which is GMB-APP09
+</td><td>Flaw X
+</td><td>Yes, of line 1
+</td></tr>
+<tr><td>3
+</td><td>GMB-APP09
+</td><td>Flaw Y
+</td><td>No. Another flaw needs its own check
+</td></tr>
+<tr><td>4
+</td><td>GMB-APP10
+</td><td>Flaw X
+</td><td>No. Another host can be in another state
+</td></tr>
+</table></div>
+<p>The flaws in this table are invented. Line 3 catches people who work fast: the same host, the same program, perhaps the same version, and still another flaw. One of the two may be repaired already, and the other may not.</p>
+<p>Do not simply delete the second line. It tells you something: this flaw can be seen from the internet. Write it into the first one.</p>
+<h2 id="worked-example">Worked example</h2>
+<p>The program, the flaw and the versions are invented.</p>
+<h3 id="finding">Finding</h3>
+<p>On Wednesday 13 January 2027 a scan reports GMB-SQL03: "Monitoring agent older than 4.8.1. A stranger on the network can read files." The scan signed in and read the list of installed programs: version 4.7.0. In the night before, the Server team installed the new version on all database servers.</p>
+<h3 id="evidence">Evidence</h3>
+<ul><li><strong>Right host:</strong> the name and the address fit the host list.
+</li>
+<li><strong>Version there:</strong> the program file has version 4.8.1, dated Wednesday 13 January, 01:40.
+</li>
+<li><strong>Running:</strong> the service "monitoring agent" was started on Wednesday at 01:41 and reports version 4.8.1.
+</li>
+<li><strong>Second copy:</strong> a search of the disk finds no other copy of the program.
+</li>
+<li><strong>The scanner's fact:</strong> the list of installed programs still shows 4.7.0. The installation program did not correct its own entry in the list.
+</li>
+</ul>
+<h3 id="decision">Decision</h3>
+<p>False positive. The version that is on the disk and running has the repair. The scanner read a label that nobody had changed, and the label was wrong. The analyst does not need to attack the agent to know this. The fact that would make the finding true again: an older program file comes back, for example when the server is restored from an old backup.</p>
+<h3 id="action">Action</h3>
+<p>She writes the result with the file version, the start time and the date of reading. She asks the Server team to correct the entry in the list, because the next scan will read the same label and report the same finding.</p>
+<h3 id="check">Check</h3>
+<p>She looks at the other database servers as well. All of them have the wrong label, and on GMB-SQL05 the program file itself is still 4.7.0: the installation did not work there. If she had rejected the finding for all servers at once, this one would have been lost. One reason is not automatically true for every host.</p>
+<h2 id="knowledge-check">Knowledge check</h2>
+<ol><li>A colleague tried to use a flaw on a test server and it did not work. He wants to close the finding on all servers. What do you say?
+</li>
+</ol>
+<p>Answer: A failed attempt proves nothing. The tool may be made for another version, and the test server may differ from the others. Read the version, what is running and the installed parts on each host. The bank also does not allow confirmation by using a flaw.</p>
+<ol start="2"><li>A finding is about a flaw in the fax part of a program. The administrator writes: "Nobody uses fax here." Is this a false positive?
+</li>
+</ol>
+<p>Answer: Not yet. "Nobody uses it" is an opinion. Ask for the list of installed parts, with a date. If fax is not in it, the finding is a false positive, with the condition that it becomes true when somebody installs this part.</p>
+<ol start="3"><li>What is wrong with the note "Cannot tell yet, waiting for vendor"?
+</li>
+</ol>
+<p>Answer: It does not say which fact is missing, since when the vendor has the question, what each answer would mean, and on which day somebody looks again.</p>
+<h2 id="key-terms">Key terms</h2>
+<ul><li><strong>Build number</strong> — The exact number of one state of Windows; the last part goes up with every update.
+</li>
+<li><strong>Exploiting</strong> — Using a vulnerability to make a system do something its owner did not intend.
+</li>
+<li><strong>Kernel</strong> — The central part of an operating system, which controls the hardware and all other programs.
+</li>
+<li><strong>Repeat</strong> — A second report of the same flaw on the same host.
+</li>
+<li><strong>VEX</strong> — Vulnerability Exploitability eXchange: a common form in which a maker says if its product is affected by a known vulnerability.
+</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<ul><li>Never use a flaw to prove it. Two of three results are bad, and the third proves nothing.
+</li>
+<li>Ask four questions: the right host, the flawed version, is it running, is the flawed part there.
+</li>
+<li>A false positive needs a proven fact and the condition that would make the finding true again.
+</li>
+<li>"Cannot tell yet" is a good result if it names the missing fact, the person, the day and the meaning of each answer.
+</li>
+<li><strong>At work this week:</strong> look at three findings that were closed as false positives. Is there a fact, a date and a condition beside each of them?
+</li>
+</ul>
+<h2 id="references">References</h2>
+<ul><li><em>Technical Guide to Information Security Testing and Assessment</em>, NIST SP 800-115 (September 2008), National Institute of Standards and Technology: <a href="https://csrc.nist.gov/pubs/sp/800/115/final">https://csrc.nist.gov/pubs/sp/800/115/final</a>
+</li>
+<li><em>Software Bill of Materials</em> (with an explanation of VEX), Cybersecurity and Infrastructure Security Agency: <a href="https://www.cisa.gov/topics/information-communications-technology-supply-chain-security/sbom">https://www.cisa.gov/topics/information-communications-technology-supply-chain-security/sbom</a>
+</li>
+<li><em>OpenVEX Specification</em>, OpenVEX project: <a href="https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md">https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md</a>
+</li>
+<li><em>What version of Windows am I running?</em>, Microsoft Learn: <a href="https://learn.microsoft.com/en-us/windows/client-management/client-tools/windows-version-search">https://learn.microsoft.com/en-us/windows/client-management/client-tools/windows-version-search</a>
+</li>
+<li><em>uname</em>, Linux manual page: <a href="https://man7.org/linux/man-pages/man1/uname.1.html">https://man7.org/linux/man-pages/man1/uname.1.html</a>
+</li>
+</ul>
+<nav class="pn" aria-label="Lessons"><a href="S04-L01.html">← S04-L01 — What the scanner really saw</a><a href="S04-L03.html">S04-L03 — Repaired, but the number looks old →</a></nav></main></body></html>
